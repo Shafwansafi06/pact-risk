@@ -575,6 +575,20 @@ Next options (each needs approval):
 
 **Validation of the harness.** A simulated verifier that always answers correctly is selected under the rule, and freezing a second time is refused (`tests/test_crossmodel.py`). So a large real gain would be detected and frozen correctly.
 
+## 22. E101a: Claude on unseen policies, symbolic arm (Shafwan, 2026-12-18)
+
+Claude's risk calls never see the policy, so the 150 cached Stage C estimates were executed under 40 counterfactual policies (8 per edit kind) with **no new model calls**. Policies were kept only if non-equivalent to illustrative-v1 over all 6,160 states and if they change the silver label of at least one of the 150 items; unlike E002, no dev data was read. Decoding is the frozen Stage C `indep-hard` configuration, and its base-policy predictions are checked against `registry/frozen/stageC_baselines.json` before scoring. Policy specs are saved in the run file, so other models (E204) can use the same set.
+
+| System (150 items, 40 policies) | mean macro-F1 | under | over | right under both policies, changed pairs | false switch |
+|---|---|---|---|---|---|
+| Claude, hard (frozen) | 0.733 ± 0.029 | 0.076 | 0.058 | 139/236 (0.59) | 0.013 |
+| Claude, probabilistic argmax | 0.683 ± 0.049 | 0.077 | 0.065 | 116/236 (0.49) | 0.017 |
+| TF-IDF, hard | 0.512 ± 0.033 | 0.121 | 0.198 | 88/236 (0.37) | 0.025 |
+
+Paired item (= group) bootstrap: Claude − TF-IDF mean macro-F1 **+0.221 [+0.095, +0.355]**, correct-switch **+0.216 [+0.095, +0.339]**. Probabilistic − hard: −0.050 [−0.126, +0.026] macro-F1, −0.097 [−0.185, −0.013] correct-switch.
+
+**Reading.** Factorised execution transfers to new policies without loss (0.733 vs 0.729 on the base policy). The remaining errors come from risk-estimate accuracy: 41 % of changed pairs are still wrong. This tests *execution* of a given DSL policy, not compilation of policy text (H4). The comparison that tests H1 on new policies, Claude Direct reading each new policy's text, is E101b. It needs a deterministic DSL-to-text renderer, applied to the base policy too so both arms read the same style of text, and about 150 calls per policy.
+
 ## References and resources
 [1] Dataset: https://huggingface.co/datasets/AgentRisk/agentrisk-data-2027 (rev 8aad17eb)
 [2] Task site: https://agentrisk-semeval.lovable.app/

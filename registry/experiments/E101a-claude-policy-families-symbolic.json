@@ -1,0 +1,31 @@
+{
+  "id": "E101a-claude-policy-families-symbolic",
+  "date": "2026-12-18",
+  "owner": "Shafwan",
+  "question": "Do Claude's policy-blind risk estimates follow 40 unseen counterfactual policies when executed symbolically?",
+  "estimator": "Claude Opus 5.5 risk (cached Stage C), vs TF-IDF grouped-OOF marginals on the same items",
+  "split": "train, Stage C items (one per scenario group); no dev data read, policies filtered on train silver only",
+  "n": 150,
+  "n_policies": 40,
+  "model_calls": 0,
+  "config": "frozen Stage C indep-hard (base predictions checked against registry/frozen/stageC_baselines.json)",
+  "findings_positive": [
+    "Claude Symbolic keeps its macro-F1 on unseen policies: mean 0.733 +- 0.029 over 40 policies vs 0.729 on the base policy",
+    "Claude - TF-IDF mean macro-F1 over policies +0.221 [+0.095, +0.355] (paired item bootstrap)",
+    "Counterfactual consistency: Claude right under both policies on 139/236 changed (policy, item) pairs vs 88/236 for TF-IDF; difference +0.216 [+0.095, +0.339]",
+    "False-switch rate (prediction changes where the label does not) 0.013, vs 0.025 for TF-IDF",
+    "Zero model calls: one cached risk estimate per item serves every policy"
+  ],
+  "findings_negative": [
+    "41% of changed pairs are still wrong; the limit is risk-estimate accuracy, not policy following",
+    "Probabilistic execution (argmax of the policy over P(z)) is worse than hard decoding: macro-F1 -0.050 [-0.126, +0.026], correct-switch -0.097 [-0.185, -0.013]",
+    "Policies are given as gold DSL, so this tests execution, not compiling policy text (that is H4, E103/E302)",
+    "No Direct comparison on the new policies yet (E101b needs model calls and a policy-to-text renderer)",
+    "Per-kind estimates rest on 8 policies and 22-74 changed pairs each"
+  ],
+  "artifacts": [
+    "runs/families_llm_C_20261218-201702.json",
+    "src/pact/families_llm.py",
+    "tests/test_families_llm.py"
+  ]
+}
