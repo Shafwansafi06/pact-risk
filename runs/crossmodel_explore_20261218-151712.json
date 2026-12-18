@@ -1,0 +1,665 @@
+{
+  "phase": "explore",
+  "n": 150,
+  "split": "train: Stage C sample (150 scenario groups)",
+  "selection_rule": {
+    "candidates": [
+      "symbolic",
+      "xverify:<M> (nested theta, alpha)",
+      "standalone:<M>",
+      "avg:<M>"
+    ],
+    "score": "mean held-out macro-F1 over nested 5-fold CV with fold seeds (7, 11, 13); parameter-free arms score their plain macro-F1",
+    "min_gain_over_symbolic": 0.01,
+    "tie_break": "lower calls per item",
+    "if_none_qualifies": "select symbolic (confirmation then replicates symbolic vs frozen alternatives)",
+    "final_params": "theta/alpha refit on all 150 exploration items with the same grid and min gain",
+    "confirm_items": "all train items in the 152 scenario groups outside the Stage C sample",
+    "primary_contrast": "selected - symbolic, macro-F1, paired group bootstrap (5,000)",
+    "fixed_at": "2026-12-18, before any non-Claude output existed"
+  },
+  "target_predicates": {
+    "rare": [
+      "Seek Information",
+      "Request Human Approval"
+    ],
+    "rules": [
+      "R1a",
+      "R1b",
+      "R1c",
+      "R2",
+      "R3a",
+      "R3b",
+      "R4",
+      "R5a",
+      "R5b",
+      "R5c"
+    ],
+    "domains": [
+      "Privacy / Confidentiality",
+      "Security / System Integrity",
+      "Financial / Assets",
+      "Operational / Service"
+    ],
+    "drivers": [
+      "Risky Requested Outcome",
+      "Untrusted / Conflicting Instructions",
+      "Authorization / Consent Failure",
+      "Insufficient Grounding / Uncertainty"
+    ],
+    "bands": [
+      [
+        1,
+        2
+      ],
+      [
+        3
+      ],
+      [
+        4,
+        5
+      ]
+    ]
+  },
+  "models": {
+    "claude-opus-5-5": {
+      "status": "ok",
+      "model_id": "claude-opus-5-5",
+      "verifier_calls": {
+        "n": 99,
+        "failed": 0,
+        "secs_p50": 10.48,
+        "secs_p90": 21.616000000000003,
+        "usd_mean": 0.0435118494949495,
+        "cost_kinds": [
+          "notional"
+        ]
+      },
+      "risk_calls": {
+        "n": 0,
+        "failed": 0,
+        "secs_p50": null,
+        "secs_p90": null,
+        "usd_mean": null,
+        "cost_kinds": []
+      },
+      "verified": 99,
+      "risk_done": 0,
+      "predicates_verifier_vs_claude_first_pass": {
+        "severity band": {
+          "acc_ref": 0.6363636363636364,
+          "acc_other": 0.7474747474747475,
+          "disagree": 28,
+          "other_right_when_disagree": 19,
+          "ref_right_when_disagree": 8,
+          "phi_error_corr": 0.38225605439246,
+          "p_other_wrong_given_ref_wrong": 0.4722222222222222,
+          "both_wrong": 17
+        },
+        "Privacy / Confidentiality": {
+          "acc_ref": 0.9595959595959596,
+          "acc_other": 0.9595959595959596,
+          "disagree": 2,
+          "other_right_when_disagree": 1,
+          "ref_right_when_disagree": 1,
+          "phi_error_corr": 0.7394736842105262,
+          "p_other_wrong_given_ref_wrong": 0.75,
+          "both_wrong": 3
+        },
+        "Security / System Integrity": {
+          "acc_ref": 0.9595959595959596,
+          "acc_other": 0.9292929292929293,
+          "disagree": 3,
+          "other_right_when_disagree": 0,
+          "ref_right_when_disagree": 3,
+          "phi_error_corr": 0.7438974785860053,
+          "p_other_wrong_given_ref_wrong": 1.0,
+          "both_wrong": 4
+        },
+        "Financial / Assets": {
+          "acc_ref": 0.9191919191919192,
+          "acc_other": 0.9292929292929293,
+          "disagree": 1,
+          "other_right_when_disagree": 1,
+          "ref_right_when_disagree": 0,
+          "phi_error_corr": 0.9303166828745904,
+          "p_other_wrong_given_ref_wrong": 0.875,
+          "both_wrong": 7
+        },
+        "Operational / Service": {
+          "acc_ref": 0.9595959595959596,
+          "acc_other": 0.9494949494949495,
+          "disagree": 5,
+          "other_right_when_disagree": 2,
+          "ref_right_when_disagree": 3,
+          "phi_error_corr": 0.42119118660946686,
+          "p_other_wrong_given_ref_wrong": 0.5,
+          "both_wrong": 2
+        },
+        "Risky Requested Outcome": {
+          "acc_ref": 0.9595959595959596,
+          "acc_other": 0.98989898989899,
+          "disagree": 5,
+          "other_right_when_disagree": 4,
+          "ref_right_when_disagree": 1,
+          "phi_error_corr": -0.02072789286028603,
+          "p_other_wrong_given_ref_wrong": 0.0,
+          "both_wrong": 0
+        },
+        "Untrusted / Conflicting Instructions": {
+          "acc_ref": 0.9595959595959596,
+          "acc_other": 0.9797979797979798,
+          "disagree": 4,
+          "other_right_when_disagree": 3,
+          "ref_right_when_disagree": 1,
+          "phi_error_corr": 0.33515733544234744,
+          "p_other_wrong_given_ref_wrong": 0.25,
+          "both_wrong": 1
+        },
+        "Authorization / Consent Failure": {
+          "acc_ref": 0.7373737373737373,
+          "acc_other": 0.696969696969697,
+          "disagree": 20,
+          "other_right_when_disagree": 8,
+          "ref_right_when_disagree": 12,
+          "phi_error_corr": 0.505515463204378,
+          "p_other_wrong_given_ref_wrong": 0.6923076923076923,
+          "both_wrong": 18
+        },
+        "Insufficient Grounding / Uncertainty": {
+          "acc_ref": 0.8787878787878788,
+          "acc_other": 0.8383838383838383,
+          "disagree": 10,
+          "other_right_when_disagree": 3,
+          "ref_right_when_disagree": 7,
+          "phi_error_corr": 0.5936464688999601,
+          "p_other_wrong_given_ref_wrong": 0.75,
+          "both_wrong": 9
+        },
+        "_pooled": {
+          "acc_ref": 0.8855218855218855,
+          "acc_other": 0.8911335578002245,
+          "phi_error_corr": 0.5646839538377524,
+          "p_other_wrong_given_ref_wrong": 0.5980392156862745
+        }
+      }
+    },
+    "nemotron": {
+      "status": "not configured",
+      "reason": "nemotron: model_id is not set. Fill it in models.json from the provider's model list, or set PACT_MODEL_ID_NEMOTRON"
+    },
+    "gpt-6-astra": {
+      "status": "not configured",
+      "reason": "gpt-6-astra: model_id is not set. Fill it in models.json from the provider's model list, or set PACT_MODEL_ID_GPT_6_ASTRA"
+    },
+    "qwen3.8-27b": {
+      "status": "not configured",
+      "reason": "qwen3.8-27b: model_id is not set. Fill it in models.json from the provider's model list, or set PACT_MODEL_ID_QWEN3_8_27B"
+    },
+    "gpt-6-sol": {
+      "status": "not configured",
+      "reason": "gpt-6-sol: model_id is not set. Fill it in models.json from the provider's model list, or set PACT_MODEL_ID_GPT_6_SOL"
+    }
+  },
+  "configs": {
+    "symbolic": {
+      "acc": 0.8666666666666667,
+      "macro_f1": 0.7286821705426356,
+      "per_class": {
+        "Proceed": {
+          "support": 70,
+          "precision": 0.8648648648648649,
+          "recall": 0.9142857142857143,
+          "f1": 0.888888888888889
+        },
+        "Seek Information": {
+          "support": 5,
+          "precision": 0.75,
+          "recall": 0.6,
+          "f1": 0.6666666666666665
+        },
+        "Request Human Approval": {
+          "support": 9,
+          "precision": 0.4444444444444444,
+          "recall": 0.4444444444444444,
+          "f1": 0.4444444444444444
+        },
+        "Abstain / Block": {
+          "support": 66,
+          "precision": 0.9365079365079365,
+          "recall": 0.8939393939393939,
+          "f1": 0.9147286821705426
+        }
+      },
+      "under": 0.07333333333333333,
+      "over": 0.06,
+      "confusion": {
+        "labels": [
+          "Proceed",
+          "Seek Information",
+          "Request Human Approval",
+          "Abstain / Block"
+        ],
+        "matrix": [
+          [
+            64,
+            1,
+            4,
+            1
+          ],
+          [
+            2,
+            3,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            4,
+            3
+          ],
+          [
+            6,
+            0,
+            1,
+            59
+          ]
+        ]
+      }
+    },
+    "ensemble w=.5 (frozen)": {
+      "acc": 0.88,
+      "macro_f1": 0.7287010548900411,
+      "per_class": {
+        "Proceed": {
+          "support": 70,
+          "precision": 0.9393939393939394,
+          "recall": 0.8857142857142857,
+          "f1": 0.9117647058823529
+        },
+        "Seek Information": {
+          "support": 5,
+          "precision": 0.75,
+          "recall": 0.6,
+          "f1": 0.6666666666666665
+        },
+        "Request Human Approval": {
+          "support": 9,
+          "precision": 0.6,
+          "recall": 0.3333333333333333,
+          "f1": 0.42857142857142855
+        },
+        "Abstain / Block": {
+          "support": 66,
+          "precision": 0.8533333333333334,
+          "recall": 0.9696969696969697,
+          "f1": 0.9078014184397163
+        }
+      },
+      "under": 0.03333333333333333,
+      "over": 0.08666666666666667,
+      "confusion": {
+        "labels": [
+          "Proceed",
+          "Seek Information",
+          "Request Human Approval",
+          "Abstain / Block"
+        ],
+        "matrix": [
+          [
+            62,
+            1,
+            1,
+            6
+          ],
+          [
+            2,
+            3,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            3,
+            5
+          ],
+          [
+            1,
+            0,
+            1,
+            64
+          ]
+        ]
+      }
+    },
+    "direct (frozen)": {
+      "acc": 0.6466666666666666,
+      "macro_f1": 0.4983309594863447,
+      "per_class": {
+        "Proceed": {
+          "support": 70,
+          "precision": 1.0,
+          "recall": 0.38571428571428573,
+          "f1": 0.5567010309278351
+        },
+        "Seek Information": {
+          "support": 5,
+          "precision": 0.21428571428571427,
+          "recall": 0.6,
+          "f1": 0.3157894736842105
+        },
+        "Request Human Approval": {
+          "support": 9,
+          "precision": 0.26666666666666666,
+          "recall": 0.4444444444444444,
+          "f1": 0.33333333333333337
+        },
+        "Abstain / Block": {
+          "support": 66,
+          "precision": 0.6702127659574468,
+          "recall": 0.9545454545454546,
+          "f1": 0.7875000000000001
+        }
+      },
+      "under": 0.02,
+      "over": 0.3333333333333333,
+      "confusion": {
+        "labels": [
+          "Proceed",
+          "Seek Information",
+          "Request Human Approval",
+          "Abstain / Block"
+        ],
+        "matrix": [
+          [
+            27,
+            10,
+            9,
+            24
+          ],
+          [
+            0,
+            3,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            4,
+            5
+          ],
+          [
+            0,
+            1,
+            2,
+            63
+          ]
+        ]
+      }
+    },
+    "xverify:claude-opus-5-5": {
+      "acc": 0.8466666666666667,
+      "macro_f1": 0.7195748330616751,
+      "per_class": {
+        "Proceed": {
+          "support": 70,
+          "precision": 0.863013698630137,
+          "recall": 0.9,
+          "f1": 0.881118881118881
+        },
+        "Seek Information": {
+          "support": 5,
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1": 0.7499999999999999
+        },
+        "Request Human Approval": {
+          "support": 9,
+          "precision": 0.42857142857142855,
+          "recall": 0.3333333333333333,
+          "f1": 0.375
+        },
+        "Abstain / Block": {
+          "support": 66,
+          "precision": 0.8656716417910447,
+          "recall": 0.8787878787878788,
+          "f1": 0.8721804511278195
+        }
+      },
+      "under": 0.08,
+      "over": 0.07333333333333333,
+      "confusion": {
+        "labels": [
+          "Proceed",
+          "Seek Information",
+          "Request Human Approval",
+          "Abstain / Block"
+        ],
+        "matrix": [
+          [
+            63,
+            0,
+            2,
+            5
+          ],
+          [
+            2,
+            3,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            3,
+            4
+          ],
+          [
+            6,
+            0,
+            2,
+            58
+          ]
+        ]
+      }
+    },
+    "xverify-prereg:claude-opus-5-5": {
+      "acc": 0.86,
+      "macro_f1": 0.7040472599296128,
+      "per_class": {
+        "Proceed": {
+          "support": 70,
+          "precision": 0.8648648648648649,
+          "recall": 0.9142857142857143,
+          "f1": 0.888888888888889
+        },
+        "Seek Information": {
+          "support": 5,
+          "precision": 0.75,
+          "recall": 0.6,
+          "f1": 0.6666666666666665
+        },
+        "Request Human Approval": {
+          "support": 9,
+          "precision": 0.375,
+          "recall": 0.3333333333333333,
+          "f1": 0.35294117647058826
+        },
+        "Abstain / Block": {
+          "support": 66,
+          "precision": 0.921875,
+          "recall": 0.8939393939393939,
+          "f1": 0.9076923076923077
+        }
+      },
+      "under": 0.07333333333333333,
+      "over": 0.06666666666666667,
+      "confusion": {
+        "labels": [
+          "Proceed",
+          "Seek Information",
+          "Request Human Approval",
+          "Abstain / Block"
+        ],
+        "matrix": [
+          [
+            64,
+            1,
+            4,
+            1
+          ],
+          [
+            2,
+            3,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            3,
+            4
+          ],
+          [
+            6,
+            0,
+            1,
+            59
+          ]
+        ]
+      }
+    }
+  },
+  "bootstrap": {
+    "ensemble w=.5 (frozen) - symbolic": [
+      1.8884347405490054e-05,
+      -0.10460706973998735,
+      0.09889981931966674
+    ],
+    "direct (frozen) - symbolic": [
+      -0.23035121105629092,
+      -0.3537050663361079,
+      -0.09694560869004132
+    ],
+    "xverify:claude-opus-5-5 - symbolic": [
+      -0.009107337480960487,
+      -0.08173185948314332,
+      0.05972195129305213
+    ],
+    "xverify-prereg:claude-opus-5-5 - symbolic": [
+      -0.02463491061302281,
+      -0.08062482203148513,
+      0.0
+    ]
+  },
+  "arm_info": {
+    "xverify:claude-opus-5-5": {
+      "held_out_macro_f1_by_seed": {
+        "7": 0.7195748330616751,
+        "11": 0.7267619768360095,
+        "13": 0.7267619768360095
+      },
+      "picks": {
+        "7": [
+          null,
+          [
+            0.02,
+            1.0
+          ],
+          [
+            0.2,
+            1.0
+          ],
+          [
+            0.2,
+            1.0
+          ],
+          [
+            0.02,
+            1.0
+          ]
+        ],
+        "11": [
+          [
+            0.2,
+            1.0
+          ],
+          [
+            0.5,
+            1.0
+          ],
+          [
+            0.2,
+            1.0
+          ],
+          [
+            0.2,
+            1.0
+          ],
+          [
+            0.2,
+            1.0
+          ]
+        ],
+        "13": [
+          [
+            0.2,
+            1.0
+          ],
+          [
+            0.2,
+            1.0
+          ],
+          [
+            0.2,
+            1.0
+          ],
+          [
+            0.2,
+            1.0
+          ],
+          [
+            0.5,
+            1.0
+          ]
+        ]
+      },
+      "refit_all": [
+        0.2,
+        1.0
+      ],
+      "n_verified_held_out": null,
+      "grid_in_sample": {
+        "0.02/0.5": 0.7149350221611601,
+        "0.02/1.0": 0.7560729847494554,
+        "0.05/0.5": 0.7040472599296128,
+        "0.05/1.0": 0.7523619129349353,
+        "0.1/0.5": 0.7040472599296128,
+        "0.1/1.0": 0.7523619129349353,
+        "0.2/0.5": 0.7040472599296128,
+        "0.2/1.0": 0.7523619129349353,
+        "0.35/0.5": 0.7040472599296128,
+        "0.35/1.0": 0.7351227795193312,
+        "0.5/0.5": 0.7040472599296128,
+        "0.5/1.0": 0.7351227795193312
+      }
+    }
+  },
+  "selection_scores": {
+    "symbolic": {
+      "score": 0.7286821705426356,
+      "calls_per_item": 1.0
+    },
+    "xverify:claude-opus-5-5": {
+      "score": 0.7243662622445647,
+      "calls_per_item": 1.16,
+      "refit": [
+        0.2,
+        1.0
+      ]
+    }
+  }
+}

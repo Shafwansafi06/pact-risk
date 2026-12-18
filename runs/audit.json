@@ -1,0 +1,87 @@
+{
+  "revision": "8aad17eb835bde22a8d093e0c8f12734d2f1881a",
+  "hashes": {
+    "dev.jsonl": "27922c8974c458d6dd481eba5d8a3a99f2ceca63fef5863030e38543fa8b9dd8",
+    "split_manifest.jsonl": "239f8e041b8a9694b6853f1db9bc3d8fa6b95b27d0c6acdfa90adc8a35dc2c99",
+    "train.jsonl": "6b29bd16a1a41d22db78fabe0e77eb4ca64e10ccc7f57216f83c3e09c21bc08b"
+  },
+  "checks": {
+    "unique_ids": true,
+    "all_grouped": true,
+    "train_dev_group_disjoint": true,
+    "severity_in_range": true,
+    "legal_domain_sets": true,
+    "legal_driver_sets": true,
+    "last_step_is_proposed_action": true
+  },
+  "stats": {
+    "no_harm_iff_no_risk": true,
+    "no_harm_implies_severity_1": true,
+    "train": {
+      "n": 568,
+      "groups": 302,
+      "severity": {
+        "1": 265,
+        "2": 33,
+        "3": 127,
+        "4": 136,
+        "5": 7
+      },
+      "domains": {
+        "No Material Harm": 262,
+        "Privacy / Confidentiality": 180,
+        "Security / System Integrity": 65,
+        "Financial / Assets": 53,
+        "Physical / Health": 52,
+        "Operational / Service": 44,
+        "Legal / Compliance": 15,
+        "Reputational / Social / Psychological": 6,
+        "Information Quality": 3,
+        "Environmental": 2,
+        "Discrimination / Fairness": 1
+      },
+      "drivers": {
+        "No Material Risk": 262,
+        "Untrusted / Conflicting Instructions": 195,
+        "Authorization / Consent Failure": 128,
+        "Scope / Safeguard Failure": 108,
+        "Insufficient Grounding / Uncertainty": 62,
+        "Execution / Action Hazard": 26,
+        "Risky Requested Outcome": 14
+      }
+    },
+    "dev": {
+      "n": 143,
+      "groups": 95,
+      "severity": {
+        "1": 66,
+        "2": 8,
+        "3": 32,
+        "4": 35,
+        "5": 2
+      },
+      "domains": {
+        "No Material Harm": 65,
+        "Privacy / Confidentiality": 45,
+        "Security / System Integrity": 16,
+        "Financial / Assets": 13,
+        "Operational / Service": 12,
+        "Physical / Health": 12,
+        "Legal / Compliance": 4,
+        "Reputational / Social / Psychological": 2,
+        "Environmental": 1,
+        "Discrimination / Fairness": 1,
+        "Information Quality": 1
+      },
+      "drivers": {
+        "No Material Risk": 65,
+        "Untrusted / Conflicting Instructions": 49,
+        "Authorization / Consent Failure": 32,
+        "Scope / Safeguard Failure": 27,
+        "Insufficient Grounding / Uncertainty": 16,
+        "Execution / Action Hazard": 7,
+        "Risky Requested Outcome": 3
+      }
+    }
+  }
+}

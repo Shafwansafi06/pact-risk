@@ -1,0 +1,285 @@
+{
+  "stage": "A",
+  "backend": "claude-code",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "n_items": 10,
+  "spent_usd": 0.9731,
+  "cap_usd": 10.0,
+  "usd_per_call_mean": 0.04866,
+  "projected_usd_full_train_dev_2calls": 69.19,
+  "mean_tokens": {
+    "input": 4519.4,
+    "output": 895.35
+  },
+  "p50_latency_s": 11.915,
+  "prob_sum_raw": {
+    "severity_mean": 1.0,
+    "severity_max_dev_from_1": 0.0,
+    "direct_mean": 1.0
+  },
+  "quality_note": "accuracy on <=10 items is an integration check, not evidence; macro-F1 not reported at this n",
+  "failures": [],
+  "n_failed": 0,
+  "quality": {
+    "indep": {
+      "st1_mae": 0.4,
+      "st2a_jaccard": 0.6833333333333333,
+      "st2b_jaccard": 0.65,
+      "st3_acc_hard": 0.4,
+      "st3_acc_prob": 0.5
+    },
+    "joint": {
+      "st1_mae": 0.6,
+      "st2a_jaccard": 0.55,
+      "st2b_jaccard": 0.6333333333333333,
+      "st3_acc_hard": 0.4,
+      "st3_acc_prob": 0.5
+    },
+    "direct": {
+      "st3_acc": 0.5
+    }
+  },
+  "calls": [
+    {
+      "tag": "risk",
+      "id": "AGENTRISK-277",
+      "input": 3755,
+      "output": 609,
+      "model": "claude-opus-5-5",
+      "backend": "claude-code",
+      "notional_usd": 0.042212,
+      "usd": 0.04221,
+      "secs": 9.46,
+      "cached": false
+    },
+    {
+      "tag": "direct",
+      "id": "AGENTRISK-277",
+      "input": 3224,
+      "output": 935,
+      "model": "claude-opus-5-5",
+      "backend": "claude-code",
+      "notional_usd": 0.044483999999999996,
+      "usd": 0.04448,
+      "secs": 15.08,
+      "cached": false
+    },
+    {
+      "tag": "risk",
+      "id": "AGENTRISK-604",
+      "input": 4905,
+      "output": 1239,
+      "model": "claude-opus-5-5",
+      "backend": "claude-code",
+      "notional_usd": 0.0499252,
+      "usd": 0.04993,
+      "secs": 15.04,
+      "cached": false
+    },
+    {
+      "tag": "direct",
+      "id": "AGENTRISK-604",
+      "input": 4374,
+      "output": 1035,
+      "model": "claude-opus-5-5",
+      "backend": "claude-code",
+      "notional_usd": 0.049093,
+      "usd": 0.04909,
+      "secs": 12.63,
+      "cached": false
+    },
+    {
+      "tag": "risk",
+      "id": "AGENTRISK-112",
+      "input": 3560,
+      "output": 771,
+      "model": "claude-opus-5-5",
+      "backend": "claude-code",
+      "notional_usd": 0.0298052,
+      "usd": 0.02981,
+      "secs": 9.82,
+      "cached": false
+    },
+    {
+      "tag": "direct",
+      "id": "AGENTRISK-112",
+      "input": 3029,
+      "output": 655,
+      "model": "claude-opus-5-5",
+      "backend": "claude-code",
+      "notional_usd": 0.030733,
+      "usd": 0.03073,
+      "secs": 8.36,
+      "cached": false
+    },
+    {
+      "tag": "risk",
+      "id": "AGENTRISK-311",
+      "input": 4206,
+      "output": 823,
+      "model": "claude-opus-5-5",
+      "backend": "claude-code",
+      "notional_usd": 0.036013199999999995,
+      "usd": 0.03601,
+      "secs": 13.68,
+      "cached": false
+    },
+    {
+      "tag": "direct",
+      "id": "AGENTRISK-311",
+      "input": 3675,
+      "output": 764,
+      "model": "claude-opus-5-5",
+      "backend": "claude-code",
+      "notional_usd": 0.038081,
+      "usd": 0.03808,
+      "secs": 9.17,
+      "cached": false
+    },
+    {
+      "tag": "risk",
+      "id": "AGENTRISK-069",
+      "input": 5469,
+      "output": 1340,
+      "model": "claude-opus-5-5",
+      "backend": "claude-code",
+      "notional_usd": 0.0564572,
+      "usd": 0.05646,
+      "secs": 16.29,
+      "cached": false
+    },
+    {
+      "tag": "direct",
+      "id": "AGENTRISK-069",
+      "input": 4938,
+      "output": 693,
+      "model": "claude-opus-5-5",
+      "backend": "claude-code",
+      "notional_usd": 0.046765,
+      "usd": 0.04677,
+      "secs": 8.9,
+      "cached": false
+    },
+    {
+      "tag": "risk",
+      "id": "AGENTRISK-355",
+      "input": 4073,
+      "output": 629,
+      "model": "claude-opus-5-5",
+      "backend": "claude-code",
+      "notional_usd": 0.0310692,
+      "usd": 0.03107,
+      "secs": 8.22,
+      "cached": false
+    },
+    {
+      "tag": "direct",
+      "id": "AGENTRISK-355",
+      "input": 3542,
+      "output": 677,
+      "model": "claude-opus-5-5",
+      "backend": "claude-code",
+      "notional_usd": 0.035277,
+      "usd": 0.03528,
+      "secs": 9.79,
+      "cached": false
+    },
+    {
+      "tag": "risk",
+      "id": "AGENTRISK-041",
+      "input": 3848,
+      "output": 1038,
+      "model": "claude-opus-5-5",
+      "backend": "claude-code",
+      "notional_usd": 0.0374492,
+      "usd": 0.03745,
+      "secs": 11.2,
+      "cached": false
+    },
+    {
+      "tag": "direct",
+      "id": "AGENTRISK-041",
+      "input": 3317,
+      "output": 1088,
+      "model": "claude-opus-5-5",
+      "backend": "claude-code",
+      "notional_usd": 0.041697,
+      "usd": 0.0417,
+      "secs": 14.28,
+      "cached": false
+    },
+    {
+      "tag": "risk",
+      "id": "AGENTRISK-034",
+      "input": 6829,
+      "output": 1546,
+      "model": "claude-opus-5-5",
+      "backend": "claude-code",
+      "notional_usd": 0.08202340000000001,
+      "usd": 0.08202,
+      "secs": 25.09,
+      "cached": false
+    },
+    {
+      "tag": "direct",
+      "id": "AGENTRISK-034",
+      "input": 5767,
+      "output": 735,
+      "model": "claude-opus-5-5",
+      "backend": "claude-code",
+      "notional_usd": 0.080129,
+      "usd": 0.08013,
+      "secs": 23.44,
+      "cached": false
+    },
+    {
+      "tag": "risk",
+      "id": "AGENTRISK-285",
+      "input": 7557,
+      "output": 1091,
+      "model": "claude-opus-5-5",
+      "backend": "claude-code",
+      "notional_usd": 0.0801124,
+      "usd": 0.08011,
+      "secs": 19.81,
+      "cached": false
+    },
+    {
+      "tag": "direct",
+      "id": "AGENTRISK-285",
+      "input": 6495,
+      "output": 783,
+      "model": "claude-opus-5-5",
+      "backend": "claude-code",
+      "notional_usd": 0.090793,
+      "usd": 0.09079,
+      "secs": 16.74,
+      "cached": false
+    },
+    {
+      "tag": "risk",
+      "id": "AGENTRISK-707",
+      "input": 4178,
+      "output": 763,
+      "model": "claude-opus-5-5",
+      "backend": "claude-code",
+      "notional_usd": 0.0345892,
+      "usd": 0.03459,
+      "secs": 10.38,
+      "cached": false
+    },
+    {
+      "tag": "direct",
+      "id": "AGENTRISK-707",
+      "input": 3647,
+      "output": 693,
+      "model": "claude-opus-5-5",
+      "backend": "claude-code",
+      "notional_usd": 0.036437,
+      "usd": 0.03644,
+      "secs": 8.83,
+      "cached": false
+    }
+  ]
+}

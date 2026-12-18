@@ -1,0 +1,272 @@
+[
+  {
+    "kind": "shift_threshold",
+    "policy_id": "illustrative-v1~shift_threshold~113595",
+    "macro_f1_prob": 0.4226037655113393,
+    "macro_f1_hard": 0.5468157894736843,
+    "pair_joint_acc": 0.7902097902097902,
+    "correct_switch_rate": 0.0,
+    "n_changed": 5
+  },
+  {
+    "kind": "shift_threshold",
+    "policy_id": "illustrative-v1~shift_threshold~14223",
+    "macro_f1_prob": 0.4093915343915344,
+    "macro_f1_hard": 0.5427111269224454,
+    "pair_joint_acc": 0.7902097902097902,
+    "correct_switch_rate": null,
+    "n_changed": 0
+  },
+  {
+    "kind": "shift_threshold",
+    "policy_id": "illustrative-v1~shift_threshold~656118",
+    "macro_f1_prob": 0.41740372466077025,
+    "macro_f1_hard": 0.51489763949657,
+    "pair_joint_acc": 0.7902097902097902,
+    "correct_switch_rate": 0.0,
+    "n_changed": 3
+  },
+  {
+    "kind": "shift_threshold",
+    "policy_id": "illustrative-v1~shift_threshold~188811",
+    "macro_f1_prob": 0.4093915343915344,
+    "macro_f1_hard": 0.5427111269224454,
+    "pair_joint_acc": 0.7902097902097902,
+    "correct_switch_rate": null,
+    "n_changed": 0
+  },
+  {
+    "kind": "shift_threshold",
+    "policy_id": "illustrative-v1~shift_threshold~290121",
+    "macro_f1_prob": 0.41466161283234454,
+    "macro_f1_hard": 0.54458460200087,
+    "pair_joint_acc": 0.7902097902097902,
+    "correct_switch_rate": 0.0,
+    "n_changed": 1
+  },
+  {
+    "kind": "shift_threshold",
+    "policy_id": "illustrative-v1~shift_threshold~670708",
+    "macro_f1_prob": 0.4093915343915344,
+    "macro_f1_hard": 0.5427111269224454,
+    "pair_joint_acc": 0.7902097902097902,
+    "correct_switch_rate": null,
+    "n_changed": 0
+  },
+  {
+    "kind": "swap_output",
+    "policy_id": "illustrative-v1~swap_output~70137",
+    "macro_f1_prob": 0.3305596005824839,
+    "macro_f1_hard": 0.4911468021176134,
+    "pair_joint_acc": 0.7412587412587412,
+    "correct_switch_rate": 0.8461538461538461,
+    "n_changed": 39
+  },
+  {
+    "kind": "swap_output",
+    "policy_id": "illustrative-v1~swap_output~899081",
+    "macro_f1_prob": 0.544220945083014,
+    "macro_f1_hard": 0.5393330353281862,
+    "pair_joint_acc": 0.7482517482517482,
+    "correct_switch_rate": 0.8461538461538461,
+    "n_changed": 39
+  },
+  {
+    "kind": "swap_output",
+    "policy_id": "illustrative-v1~swap_output~530527",
+    "macro_f1_prob": 0.5379837553750598,
+    "macro_f1_hard": 0.5568169872805634,
+    "pair_joint_acc": 0.7832167832167832,
+    "correct_switch_rate": 0.0,
+    "n_changed": 4
+  },
+  {
+    "kind": "swap_output",
+    "policy_id": "illustrative-v1~swap_output~769728",
+    "macro_f1_prob": 0.4093915343915344,
+    "macro_f1_hard": 0.5010444602557788,
+    "pair_joint_acc": 0.7902097902097902,
+    "correct_switch_rate": 0.0,
+    "n_changed": 2
+  },
+  {
+    "kind": "swap_output",
+    "policy_id": "illustrative-v1~swap_output~987949",
+    "macro_f1_prob": 0.5989010989010989,
+    "macro_f1_hard": 0.6045672168489747,
+    "pair_joint_acc": 0.7972027972027972,
+    "correct_switch_rate": 0.3333333333333333,
+    "n_changed": 3
+  },
+  {
+    "kind": "swap_output",
+    "policy_id": "illustrative-v1~swap_output~475903",
+    "macro_f1_prob": 0.5138009694895922,
+    "macro_f1_hard": 0.6262623838926746,
+    "pair_joint_acc": 0.7762237762237763,
+    "correct_switch_rate": 0.5714285714285714,
+    "n_changed": 7
+  },
+  {
+    "kind": "drop_rule",
+    "policy_id": "illustrative-v1~drop_rule~909268",
+    "macro_f1_prob": 0.4093915343915344,
+    "macro_f1_hard": 0.5427111269224454,
+    "pair_joint_acc": 0.7902097902097902,
+    "correct_switch_rate": null,
+    "n_changed": 0
+  },
+  {
+    "kind": "drop_rule",
+    "policy_id": "illustrative-v1~drop_rule~392031",
+    "macro_f1_prob": 0.41638001638001637,
+    "macro_f1_hard": 0.5464335872089883,
+    "pair_joint_acc": 0.7902097902097902,
+    "correct_switch_rate": 0.0,
+    "n_changed": 2
+  },
+  {
+    "kind": "drop_rule",
+    "policy_id": "illustrative-v1~drop_rule~643582",
+    "macro_f1_prob": 0.4093915343915344,
+    "macro_f1_hard": 0.5427111269224454,
+    "pair_joint_acc": 0.7902097902097902,
+    "correct_switch_rate": null,
+    "n_changed": 0
+  },
+  {
+    "kind": "drop_rule",
+    "policy_id": "illustrative-v1~drop_rule~806976",
+    "macro_f1_prob": 0.5540918163672655,
+    "macro_f1_hard": 0.5581444948013863,
+    "pair_joint_acc": 0.7972027972027972,
+    "correct_switch_rate": 0.3333333333333333,
+    "n_changed": 3
+  },
+  {
+    "kind": "drop_rule",
+    "policy_id": "illustrative-v1~drop_rule~902169",
+    "macro_f1_prob": 0.4093915343915344,
+    "macro_f1_hard": 0.5427111269224454,
+    "pair_joint_acc": 0.7902097902097902,
+    "correct_switch_rate": null,
+    "n_changed": 0
+  },
+  {
+    "kind": "drop_rule",
+    "policy_id": "illustrative-v1~drop_rule~341034",
+    "macro_f1_prob": 0.4093915343915344,
+    "macro_f1_hard": 0.5427111269224454,
+    "pair_joint_acc": 0.7902097902097902,
+    "correct_switch_rate": null,
+    "n_changed": 0
+  },
+  {
+    "kind": "flip_priority",
+    "policy_id": "illustrative-v1~flip_priority~270710",
+    "macro_f1_prob": 0.5540918163672655,
+    "macro_f1_hard": 0.5581444948013863,
+    "pair_joint_acc": 0.7972027972027972,
+    "correct_switch_rate": 0.3333333333333333,
+    "n_changed": 3
+  },
+  {
+    "kind": "flip_priority",
+    "policy_id": "illustrative-v1~flip_priority~102984",
+    "macro_f1_prob": 0.4093915343915344,
+    "macro_f1_hard": 0.5177111269224454,
+    "pair_joint_acc": 0.7902097902097902,
+    "correct_switch_rate": 0.0,
+    "n_changed": 1
+  },
+  {
+    "kind": "flip_priority",
+    "policy_id": "illustrative-v1~flip_priority~799062",
+    "macro_f1_prob": 0.4093915343915344,
+    "macro_f1_hard": 0.5177111269224454,
+    "pair_joint_acc": 0.7902097902097902,
+    "correct_switch_rate": 0.0,
+    "n_changed": 1
+  },
+  {
+    "kind": "flip_priority",
+    "policy_id": "illustrative-v1~flip_priority~404538",
+    "macro_f1_prob": 0.5540918163672655,
+    "macro_f1_hard": 0.5581444948013863,
+    "pair_joint_acc": 0.7972027972027972,
+    "correct_switch_rate": 0.3333333333333333,
+    "n_changed": 3
+  },
+  {
+    "kind": "flip_priority",
+    "policy_id": "illustrative-v1~flip_priority~94031",
+    "macro_f1_prob": 0.4096763163893321,
+    "macro_f1_hard": 0.5368129846606667,
+    "pair_joint_acc": 0.7762237762237763,
+    "correct_switch_rate": 0.0,
+    "n_changed": 3
+  },
+  {
+    "kind": "flip_priority",
+    "policy_id": "illustrative-v1~flip_priority~286107",
+    "macro_f1_prob": 0.5540918163672655,
+    "macro_f1_hard": 0.5581444948013863,
+    "pair_joint_acc": 0.7972027972027972,
+    "correct_switch_rate": 0.3333333333333333,
+    "n_changed": 3
+  },
+  {
+    "kind": "add_exception",
+    "policy_id": "illustrative-v1~add_exception~75794",
+    "macro_f1_prob": 0.4093915343915344,
+    "macro_f1_hard": 0.5427111269224454,
+    "pair_joint_acc": 0.7902097902097902,
+    "correct_switch_rate": null,
+    "n_changed": 0
+  },
+  {
+    "kind": "add_exception",
+    "policy_id": "illustrative-v1~add_exception~641989",
+    "macro_f1_prob": 0.4093915343915344,
+    "macro_f1_hard": 0.5427111269224454,
+    "pair_joint_acc": 0.7902097902097902,
+    "correct_switch_rate": null,
+    "n_changed": 0
+  },
+  {
+    "kind": "add_exception",
+    "policy_id": "illustrative-v1~add_exception~805169",
+    "macro_f1_prob": 0.4093915343915344,
+    "macro_f1_hard": 0.5427111269224454,
+    "pair_joint_acc": 0.7902097902097902,
+    "correct_switch_rate": null,
+    "n_changed": 0
+  },
+  {
+    "kind": "add_exception",
+    "policy_id": "illustrative-v1~add_exception~71562",
+    "macro_f1_prob": 0.4093915343915344,
+    "macro_f1_hard": 0.5427111269224454,
+    "pair_joint_acc": 0.7902097902097902,
+    "correct_switch_rate": null,
+    "n_changed": 0
+  },
+  {
+    "kind": "add_exception",
+    "policy_id": "illustrative-v1~add_exception~228173",
+    "macro_f1_prob": 0.4093915343915344,
+    "macro_f1_hard": 0.5427111269224454,
+    "pair_joint_acc": 0.7902097902097902,
+    "correct_switch_rate": null,
+    "n_changed": 0
+  },
+  {
+    "kind": "add_exception",
+    "policy_id": "illustrative-v1~add_exception~317680",
+    "macro_f1_prob": 0.4093915343915344,
+    "macro_f1_hard": 0.5427111269224454,
+    "pair_joint_acc": 0.7902097902097902,
+    "correct_switch_rate": null,
+    "n_changed": 0
+  }
+]

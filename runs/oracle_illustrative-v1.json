@@ -1,0 +1,25 @@
+{
+  "policy": "illustrative-v1",
+  "reachable_outputs": [
+    "Abstain / Block",
+    "Proceed",
+    "Request Human Approval",
+    "Seek Information"
+  ],
+  "unreachable_outputs": [
+    "Propose Alternative"
+  ],
+  "train": {
+    "Proceed": 314,
+    "Abstain / Block": 214,
+    "Request Human Approval": 31,
+    "Seek Information": 9
+  },
+  "dev": {
+    "Proceed": 77,
+    "Abstain / Block": 54,
+    "Request Human Approval": 9,
+    "Seek Information": 3
+  },
+  "oracle_dev_zip": "C:\\Users\\shafw\\Downloads\\Research\\SemEval\\pact-risk\\runs\\oracle_dev\\st3\\submission.zip"
+}

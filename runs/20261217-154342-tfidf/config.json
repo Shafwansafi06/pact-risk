@@ -1,0 +1,12 @@
+{
+  "cmd": "run",
+  "estimator": "tfidf",
+  "policy": "C:\\Users\\shafw\\Downloads\\Research\\SemEval\\pact-risk\\policies\\illustrative-v1.json",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "llm_train_n": 150,
+  "n_mutations": 6,
+  "tune_bias": true,
+  "export": true,
+  "fn": "<function cmd_run at 0x0000026DFFE5D8A0>"
+}

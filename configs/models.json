@@ -1,0 +1,70 @@
+{
+  "_readme": "Model registry for pact.backends / pact.bench. model_id and price_per_mtok [input, output] USD are left null unless verified from the provider: fill them in from the provider's own model list and price page (or set PACT_MODEL_ID_<NAME>). Keys come only from the named environment variable. 'structured': json_schema (response_format json_schema, strict) | json_object | prompt (schema in the system prompt + local validation); switch to 'prompt' if an endpoint rejects response_format.",
+  "models": {
+    "claude-opus-5-5": {
+      "family": "Claude",
+      "backend": "claude-code",
+      "model_id": "claude-opus-5-5",
+      "effort": "high",
+      "price_per_mtok": null,
+      "notes": "Claude subscription via `claude -p`; cost recorded as notional (API-equivalent). Reuses all Stage A-C cache entries."
+    },
+    "claude-opus-5-5-api": {
+      "family": "Claude",
+      "backend": "anthropic-api",
+      "model_id": "claude-opus-5-5",
+      "effort": "high",
+      "price_per_mtok": [
+        4.0,
+        20.0
+      ],
+      "notes": "Anthropic API billing (ant auth login or ANTHROPIC_API_KEY). Use only with explicit approval."
+    },
+    "gpt-6-astra": {
+      "family": "GPT-6",
+      "backend": "openai-compat",
+      "base_url": "https://api.openai.com/v1",
+      "api_key_env": "OPENAI_API_KEY",
+      "model_id": null,
+      "structured": "json_schema",
+      "params": {},
+      "price_per_mtok": null,
+      "notes": "Set model_id to the exact id from the provider's models list; put provider-specific options (e.g. reasoning effort, max output tokens) in params."
+    },
+    "gpt-6-sol": {
+      "family": "GPT-6",
+      "backend": "openai-compat",
+      "base_url": "https://api.openai.com/v1",
+      "api_key_env": "OPENAI_API_KEY",
+      "model_id": null,
+      "structured": "json_schema",
+      "params": {},
+      "price_per_mtok": null,
+      "notes": "As gpt-6-astra."
+    },
+    "qwen3.8-27b": {
+      "family": "Qwen",
+      "backend": "openai-compat",
+      "base_url": "http://localhost:8000/v1",
+      "base_url_env": "PACT_QWEN_BASE_URL",
+      "api_key_env": null,
+      "model_id": null,
+      "structured": "json_schema",
+      "params": {},
+      "price_per_mtok": null,
+      "notes": "Open weights served locally (e.g. vLLM/SGLang OpenAI-compatible server); model_id = the served model name. Local runs: cost unknown unless you enter a GPU-hour equivalent."
+    },
+    "nemotron": {
+      "family": "NVIDIA Nemotron",
+      "backend": "openai-compat",
+      "base_url": "https://integrate.api.nvidia.com/v1",
+      "base_url_env": "PACT_NEMOTRON_BASE_URL",
+      "api_key_env": "NVIDIA_API_KEY",
+      "model_id": "nvidia/nemotron-3.5-decision-8b",
+      "structured": "json_schema",
+      "params": {},
+      "price_per_mtok": null,
+      "notes": "NVIDIA Nemotron 3.5 Decision 8B; id verified on 2026-12-18 from https://integrate.api.nvidia.com/v1/models (public list). Needs NVIDIA_API_KEY for the hosted endpoint, or PACT_NEMOTRON_BASE_URL for a local NIM/vLLM server. Price unknown: runs need --max-calls."
+    }
+  }
+}

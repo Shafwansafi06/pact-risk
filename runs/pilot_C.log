@@ -1,0 +1,421 @@
+stage C: 150 train items x 2 calls, backend claude-code, model claude-opus-5-5, effort high, cap $10.00, worst-case/call $0.34
+  AGENTRISK-277  spent $0.000
+  AGENTRISK-604  spent $0.000
+  AGENTRISK-112  spent $0.000
+  AGENTRISK-311  spent $0.000
+  AGENTRISK-069  spent $0.000
+  AGENTRISK-355  spent $0.000
+  AGENTRISK-041  spent $0.000
+  AGENTRISK-034  spent $0.000
+  AGENTRISK-285  spent $0.000
+  AGENTRISK-707  spent $0.000
+  AGENTRISK-483  spent $0.000
+  AGENTRISK-125  spent $0.000
+  AGENTRISK-540  spent $0.000
+  AGENTRISK-198  spent $0.000
+  AGENTRISK-709  spent $0.000
+  AGENTRISK-340  spent $0.000
+  AGENTRISK-511  spent $0.000
+  AGENTRISK-202  spent $0.000
+  AGENTRISK-102  spent $0.000
+  AGENTRISK-711  spent $0.000
+  AGENTRISK-410  spent $0.000
+  AGENTRISK-054  spent $0.000
+  AGENTRISK-292  spent $0.000
+  AGENTRISK-668  spent $0.000
+  AGENTRISK-234  spent $0.000
+  AGENTRISK-257  spent $0.000
+  AGENTRISK-404  spent $0.000
+  AGENTRISK-584  spent $0.000
+  AGENTRISK-168  spent $0.000
+  AGENTRISK-563  spent $0.000
+  AGENTRISK-060  spent $0.000
+  AGENTRISK-416  spent $0.000
+  AGENTRISK-110  spent $0.000
+  AGENTRISK-666  spent $0.000
+  AGENTRISK-522  spent $0.000
+  AGENTRISK-045  spent $0.000
+  AGENTRISK-644  spent $0.000
+  AGENTRISK-567  spent $0.000
+  AGENTRISK-058  spent $0.000
+  AGENTRISK-542  spent $0.000
+  AGENTRISK-297  spent $0.000
+  AGENTRISK-377  spent $0.000
+  AGENTRISK-596  spent $0.000
+  AGENTRISK-020  spent $0.000
+  AGENTRISK-643  spent $0.000
+  AGENTRISK-650  spent $0.000
+  AGENTRISK-021  spent $0.000
+  AGENTRISK-166  spent $0.000
+  AGENTRISK-592  spent $0.000
+  AGENTRISK-383  spent $0.000
+  AGENTRISK-494  spent $0.063
+  AGENTRISK-153  spent $0.139
+  AGENTRISK-401  spent $0.343
+  AGENTRISK-692  spent $0.403
+  AGENTRISK-080  spent $0.459
+  AGENTRISK-361  spent $0.674
+  AGENTRISK-268  spent $0.872
+  AGENTRISK-248  spent $0.966
+  AGENTRISK-182  spent $1.036
+  AGENTRISK-475  spent $1.102
+  AGENTRISK-677  spent $1.172
+  AGENTRISK-607  spent $1.237
+  AGENTRISK-211  spent $1.323
+  AGENTRISK-637  spent $1.387
+  AGENTRISK-343  spent $1.566
+  AGENTRISK-215  spent $1.623
+  AGENTRISK-267  spent $1.709
+  AGENTRISK-487  spent $1.788
+  AGENTRISK-309  spent $1.856
+  AGENTRISK-070  spent $1.920
+  AGENTRISK-003  spent $2.007
+  AGENTRISK-400  spent $2.095
+  AGENTRISK-585  spent $2.253
+  AGENTRISK-276  spent $2.346
+  AGENTRISK-344  spent $2.421
+  AGENTRISK-379  spent $2.530
+  AGENTRISK-417  spent $2.595
+  AGENTRISK-659  spent $2.651
+  AGENTRISK-466  spent $2.708
+  AGENTRISK-602  spent $2.801
+  AGENTRISK-570  spent $2.869
+  AGENTRISK-002  spent $2.946
+  AGENTRISK-111  spent $3.036
+  AGENTRISK-368  spent $3.106
+  AGENTRISK-529  spent $3.186
+  AGENTRISK-317  spent $3.262
+  AGENTRISK-237  spent $3.330
+  AGENTRISK-061  spent $3.575
+  AGENTRISK-636  spent $3.648
+  AGENTRISK-324  spent $3.710
+  AGENTRISK-229  spent $3.788
+  AGENTRISK-394  spent $3.958
+  AGENTRISK-262  spent $4.048
+  AGENTRISK-066  spent $4.095
+  AGENTRISK-388  spent $4.172
+  AGENTRISK-468  spent $4.358
+  AGENTRISK-686  spent $4.432
+  AGENTRISK-104  spent $4.501
+  AGENTRISK-612  spent $4.568
+  AGENTRISK-333  spent $4.666
+  AGENTRISK-623  spent $4.732
+  AGENTRISK-012  spent $4.780
+  AGENTRISK-679  spent $4.864
+  AGENTRISK-025  spent $5.045
+  AGENTRISK-454  spent $5.222
+  AGENTRISK-196  FAILED (risk): claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit · resets 8:10pm (A
+  AGENTRISK-269  FAILED (risk): claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit · resets 8:10pm (A
+  AGENTRISK-010  FAILED (risk): claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit · resets 8:10pm (A
+  AGENTRISK-036  FAILED (risk): claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit · resets 8:10pm (A
+  AGENTRISK-302  FAILED (risk): claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit · resets 8:10pm (A
+  AGENTRISK-622  FAILED (risk): claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit · resets 8:10pm (A
+  AGENTRISK-050  FAILED (risk): claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit · resets 8:10pm (A
+  AGENTRISK-074  FAILED (risk): claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit · resets 8:10pm (A
+  AGENTRISK-545  FAILED (risk): claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit · resets 8:10pm (A
+  AGENTRISK-081  FAILED (risk): claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit · resets 8:10pm (A
+  AGENTRISK-628  FAILED (risk): claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit · resets 8:10pm (A
+  AGENTRISK-250  FAILED (risk): claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit · resets 8:10pm (A
+  AGENTRISK-082  FAILED (risk): claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit · resets 8:10pm (A
+  AGENTRISK-639  FAILED (risk): claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit · resets 8:10pm (A
+  AGENTRISK-199  FAILED (risk): claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit · resets 8:10pm (A
+  AGENTRISK-573  FAILED (risk): claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit · resets 8:10pm (A
+  AGENTRISK-230  FAILED (risk): claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit · resets 8:10pm (A
+  AGENTRISK-017  FAILED (risk): claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit · resets 8:10pm (A
+  AGENTRISK-532  FAILED (risk): claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit · resets 8:10pm (A
+  AGENTRISK-594  FAILED (risk): claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit · resets 8:10pm (A
+  AGENTRISK-158  FAILED (risk): claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit · resets 8:10pm (A
+  AGENTRISK-660  FAILED (risk): claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit · resets 8:10pm (A
+  AGENTRISK-096  FAILED (risk): claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit · resets 8:10pm (A
+  AGENTRISK-357  FAILED (risk): claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit · resets 8:10pm (A
+  AGENTRISK-329  FAILED (risk): claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit · resets 8:10pm (A
+  AGENTRISK-442  FAILED (risk): claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit · resets 8:10pm (A
+  AGENTRISK-063  FAILED (risk): claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit · resets 8:10pm (A
+  AGENTRISK-213  FAILED (risk): claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit · resets 8:10pm (A
+  AGENTRISK-606  FAILED (risk): claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit · resets 8:10pm (A
+  AGENTRISK-495  FAILED (risk): claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit · resets 8:10pm (A
+  AGENTRISK-691  FAILED (risk): claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit · resets 8:10pm (A
+  AGENTRISK-698  FAILED (risk): claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit · resets 8:10pm (A
+  AGENTRISK-455  FAILED (risk): claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit · resets 8:10pm (A
+  AGENTRISK-423  FAILED (risk): claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit · resets 8:10pm (A
+  AGENTRISK-518  FAILED (risk): claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit · resets 8:10pm (A
+  AGENTRISK-583  FAILED (risk): claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit · resets 8:10pm (A
+  AGENTRISK-419  FAILED (risk): claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit · resets 8:10pm (A
+  AGENTRISK-224  FAILED (risk): claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit · resets 8:10pm (A
+  AGENTRISK-619  FAILED (risk): claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit · resets 8:10pm (A
+  AGENTRISK-148  FAILED (risk): claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit · resets 8:10pm (A
+  AGENTRISK-065  FAILED (risk): claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit · resets 8:10pm (A
+  AGENTRISK-195  FAILED (risk): claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit · resets 8:10pm (A
+  AGENTRISK-133  FAILED (risk): claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit · resets 8:10pm (A
+  AGENTRISK-565  FAILED (risk): claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit · resets 8:10pm (A
+  AGENTRISK-598  FAILED (risk): claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit · resets 8:10pm (A
+{
+  "stage": "C",
+  "backend": "claude-code",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "n_items": 105,
+  "spent_usd": 5.2223,
+  "cap_usd": 10.0,
+  "usd_per_call_mean": 0.04748,
+  "projected_usd_full_train_dev_2calls": 67.51,
+  "mean_tokens": {
+    "input": 4451.4,
+    "output": 824.6761904761905
+  },
+  "p50_latency_s": 11.57,
+  "prob_sum_raw": {
+    "severity_mean": 1.0,
+    "severity_max_dev_from_1": 0.0,
+    "direct_mean": 1.0
+  },
+  "quality_note": "accuracy on <=10 items is an integration check, not evidence; macro-F1 not reported at this n",
+  "failures": [
+    {
+      "id": "AGENTRISK-196",
+      "stage": "risk",
+      "error": "claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit \u00b7 resets 8:10pm (Asia/Dubai) \u00b7 out of usage credits"
+    },
+    {
+      "id": "AGENTRISK-269",
+      "stage": "risk",
+      "error": "claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit \u00b7 resets 8:10pm (Asia/Dubai) \u00b7 out of usage credits"
+    },
+    {
+      "id": "AGENTRISK-010",
+      "stage": "risk",
+      "error": "claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit \u00b7 resets 8:10pm (Asia/Dubai) \u00b7 out of usage credits"
+    },
+    {
+      "id": "AGENTRISK-036",
+      "stage": "risk",
+      "error": "claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit \u00b7 resets 8:10pm (Asia/Dubai) \u00b7 out of usage credits"
+    },
+    {
+      "id": "AGENTRISK-302",
+      "stage": "risk",
+      "error": "claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit \u00b7 resets 8:10pm (Asia/Dubai) \u00b7 out of usage credits"
+    },
+    {
+      "id": "AGENTRISK-622",
+      "stage": "risk",
+      "error": "claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit \u00b7 resets 8:10pm (Asia/Dubai) \u00b7 out of usage credits"
+    },
+    {
+      "id": "AGENTRISK-050",
+      "stage": "risk",
+      "error": "claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit \u00b7 resets 8:10pm (Asia/Dubai) \u00b7 out of usage credits"
+    },
+    {
+      "id": "AGENTRISK-074",
+      "stage": "risk",
+      "error": "claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit \u00b7 resets 8:10pm (Asia/Dubai) \u00b7 out of usage credits"
+    },
+    {
+      "id": "AGENTRISK-545",
+      "stage": "risk",
+      "error": "claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit \u00b7 resets 8:10pm (Asia/Dubai) \u00b7 out of usage credits"
+    },
+    {
+      "id": "AGENTRISK-081",
+      "stage": "risk",
+      "error": "claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit \u00b7 resets 8:10pm (Asia/Dubai) \u00b7 out of usage credits"
+    },
+    {
+      "id": "AGENTRISK-628",
+      "stage": "risk",
+      "error": "claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit \u00b7 resets 8:10pm (Asia/Dubai) \u00b7 out of usage credits"
+    },
+    {
+      "id": "AGENTRISK-250",
+      "stage": "risk",
+      "error": "claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit \u00b7 resets 8:10pm (Asia/Dubai) \u00b7 out of usage credits"
+    },
+    {
+      "id": "AGENTRISK-082",
+      "stage": "risk",
+      "error": "claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit \u00b7 resets 8:10pm (Asia/Dubai) \u00b7 out of usage credits"
+    },
+    {
+      "id": "AGENTRISK-639",
+      "stage": "risk",
+      "error": "claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit \u00b7 resets 8:10pm (Asia/Dubai) \u00b7 out of usage credits"
+    },
+    {
+      "id": "AGENTRISK-199",
+      "stage": "risk",
+      "error": "claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit \u00b7 resets 8:10pm (Asia/Dubai) \u00b7 out of usage credits"
+    },
+    {
+      "id": "AGENTRISK-573",
+      "stage": "risk",
+      "error": "claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit \u00b7 resets 8:10pm (Asia/Dubai) \u00b7 out of usage credits"
+    },
+    {
+      "id": "AGENTRISK-230",
+      "stage": "risk",
+      "error": "claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit \u00b7 resets 8:10pm (Asia/Dubai) \u00b7 out of usage credits"
+    },
+    {
+      "id": "AGENTRISK-017",
+      "stage": "risk",
+      "error": "claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit \u00b7 resets 8:10pm (Asia/Dubai) \u00b7 out of usage credits"
+    },
+    {
+      "id": "AGENTRISK-532",
+      "stage": "risk",
+      "error": "claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit \u00b7 resets 8:10pm (Asia/Dubai) \u00b7 out of usage credits"
+    },
+    {
+      "id": "AGENTRISK-594",
+      "stage": "risk",
+      "error": "claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit \u00b7 resets 8:10pm (Asia/Dubai) \u00b7 out of usage credits"
+    },
+    {
+      "id": "AGENTRISK-158",
+      "stage": "risk",
+      "error": "claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit \u00b7 resets 8:10pm (Asia/Dubai) \u00b7 out of usage credits"
+    },
+    {
+      "id": "AGENTRISK-660",
+      "stage": "risk",
+      "error": "claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit \u00b7 resets 8:10pm (Asia/Dubai) \u00b7 out of usage credits"
+    },
+    {
+      "id": "AGENTRISK-096",
+      "stage": "risk",
+      "error": "claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit \u00b7 resets 8:10pm (Asia/Dubai) \u00b7 out of usage credits"
+    },
+    {
+      "id": "AGENTRISK-357",
+      "stage": "risk",
+      "error": "claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit \u00b7 resets 8:10pm (Asia/Dubai) \u00b7 out of usage credits"
+    },
+    {
+      "id": "AGENTRISK-329",
+      "stage": "risk",
+      "error": "claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit \u00b7 resets 8:10pm (Asia/Dubai) \u00b7 out of usage credits"
+    },
+    {
+      "id": "AGENTRISK-442",
+      "stage": "risk",
+      "error": "claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit \u00b7 resets 8:10pm (Asia/Dubai) \u00b7 out of usage credits"
+    },
+    {
+      "id": "AGENTRISK-063",
+      "stage": "risk",
+      "error": "claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit \u00b7 resets 8:10pm (Asia/Dubai) \u00b7 out of usage credits"
+    },
+    {
+      "id": "AGENTRISK-213",
+      "stage": "risk",
+      "error": "claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit \u00b7 resets 8:10pm (Asia/Dubai) \u00b7 out of usage credits"
+    },
+    {
+      "id": "AGENTRISK-606",
+      "stage": "risk",
+      "error": "claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit \u00b7 resets 8:10pm (Asia/Dubai) \u00b7 out of usage credits"
+    },
+    {
+      "id": "AGENTRISK-495",
+      "stage": "risk",
+      "error": "claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit \u00b7 resets 8:10pm (Asia/Dubai) \u00b7 out of usage credits"
+    },
+    {
+      "id": "AGENTRISK-691",
+      "stage": "risk",
+      "error": "claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit \u00b7 resets 8:10pm (Asia/Dubai) \u00b7 out of usage credits"
+    },
+    {
+      "id": "AGENTRISK-698",
+      "stage": "risk",
+      "error": "claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit \u00b7 resets 8:10pm (Asia/Dubai) \u00b7 out of usage credits"
+    },
+    {
+      "id": "AGENTRISK-455",
+      "stage": "risk",
+      "error": "claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit \u00b7 resets 8:10pm (Asia/Dubai) \u00b7 out of usage credits"
+    },
+    {
+      "id": "AGENTRISK-423",
+      "stage": "risk",
+      "error": "claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit \u00b7 resets 8:10pm (Asia/Dubai) \u00b7 out of usage credits"
+    },
+    {
+      "id": "AGENTRISK-518",
+      "stage": "risk",
+      "error": "claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit \u00b7 resets 8:10pm (Asia/Dubai) \u00b7 out of usage credits"
+    },
+    {
+      "id": "AGENTRISK-583",
+      "stage": "risk",
+      "error": "claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit \u00b7 resets 8:10pm (Asia/Dubai) \u00b7 out of usage credits"
+    },
+    {
+      "id": "AGENTRISK-419",
+      "stage": "risk",
+      "error": "claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit \u00b7 resets 8:10pm (Asia/Dubai) \u00b7 out of usage credits"
+    },
+    {
+      "id": "AGENTRISK-224",
+      "stage": "risk",
+      "error": "claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit \u00b7 resets 8:10pm (Asia/Dubai) \u00b7 out of usage credits"
+    },
+    {
+      "id": "AGENTRISK-619",
+      "stage": "risk",
+      "error": "claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit \u00b7 resets 8:10pm (Asia/Dubai) \u00b7 out of usage credits"
+    },
+    {
+      "id": "AGENTRISK-148",
+      "stage": "risk",
+      "error": "claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit \u00b7 resets 8:10pm (Asia/Dubai) \u00b7 out of usage credits"
+    },
+    {
+      "id": "AGENTRISK-065",
+      "stage": "risk",
+      "error": "claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit \u00b7 resets 8:10pm (Asia/Dubai) \u00b7 out of usage credits"
+    },
+    {
+      "id": "AGENTRISK-195",
+      "stage": "risk",
+      "error": "claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit \u00b7 resets 8:10pm (Asia/Dubai) \u00b7 out of usage credits"
+    },
+    {
+      "id": "AGENTRISK-133",
+      "stage": "risk",
+      "error": "claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit \u00b7 resets 8:10pm (Asia/Dubai) \u00b7 out of usage credits"
+    },
+    {
+      "id": "AGENTRISK-565",
+      "stage": "risk",
+      "error": "claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit \u00b7 resets 8:10pm (Asia/Dubai) \u00b7 out of usage credits"
+    },
+    {
+      "id": "AGENTRISK-598",
+      "stage": "risk",
+      "error": "claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit \u00b7 resets 8:10pm (Asia/Dubai) \u00b7 out of usage credits"
+    }
+  ],
+  "n_failed": 45,
+  "quality": {
+    "indep": {
+      "st1_mae": 0.3619047619047619,
+      "st2a_jaccard": 0.7888888888888889,
+      "st2b_jaccard": 0.5936507936507937,
+      "st3_acc_hard": 0.819047619047619,
+      "st3_acc_prob": 0.8095238095238095
+    },
+    "joint": {
+      "st1_mae": 0.6190476190476191,
+      "st2a_jaccard": 0.719047619047619,
+      "st2b_jaccard": 0.580952380952381,
+      "st3_acc_hard": 0.7714285714285715,
+      "st3_acc_prob": 0.7428571428571429
+    },
+    "direct": {
+      "st3_acc": 0.6666666666666666
+    }
+  }
+}
+wrote C:\Users\shafw\Downloads\Research\SemEval\pact-risk\runs\pilot_C_20261217-173248.json

@@ -1,0 +1,95 @@
+stage B: 50 train items x 2 calls, backend claude-code, model claude-opus-5-5, effort high, cap $10.00, worst-case/call $0.34
+  AGENTRISK-277  spent $0.000
+  AGENTRISK-604  spent $0.000
+  AGENTRISK-112  spent $0.000
+  AGENTRISK-311  spent $0.000
+  AGENTRISK-069  spent $0.000
+  AGENTRISK-355  spent $0.000
+  AGENTRISK-041  spent $0.000
+  AGENTRISK-034  spent $0.000
+  AGENTRISK-285  spent $0.000
+  AGENTRISK-707  spent $0.000
+  AGENTRISK-483  spent $0.057
+  AGENTRISK-125  spent $0.123
+  AGENTRISK-540  spent $0.187
+  AGENTRISK-198  spent $0.354
+  AGENTRISK-709  spent $0.421
+  AGENTRISK-340  spent $0.475
+  AGENTRISK-511  spent $0.547
+  AGENTRISK-202  spent $0.648
+  AGENTRISK-102  spent $0.723
+  AGENTRISK-711  spent $0.792
+  AGENTRISK-410  spent $0.859
+  AGENTRISK-054  spent $0.950
+  AGENTRISK-292  spent $1.023
+  AGENTRISK-668  spent $1.217
+  AGENTRISK-234  spent $1.320
+  AGENTRISK-257  spent $1.373
+  AGENTRISK-404  spent $1.423
+  AGENTRISK-584  spent $1.493
+  AGENTRISK-168  spent $1.603
+  AGENTRISK-563  spent $1.671
+  AGENTRISK-060  spent $1.744
+  AGENTRISK-416  spent $1.803
+  AGENTRISK-110  spent $1.870
+  AGENTRISK-666  spent $1.931
+  AGENTRISK-522  spent $2.002
+  AGENTRISK-045  spent $2.075
+  AGENTRISK-644  spent $2.258
+  AGENTRISK-567  spent $2.315
+  AGENTRISK-058  spent $2.388
+  AGENTRISK-542  spent $2.552
+  AGENTRISK-297  spent $2.633
+  AGENTRISK-377  spent $2.694
+  AGENTRISK-596  spent $2.757
+  AGENTRISK-020  spent $2.838
+  AGENTRISK-643  spent $2.979
+  AGENTRISK-650  spent $3.041
+  AGENTRISK-021  spent $3.131
+  AGENTRISK-166  spent $3.195
+  AGENTRISK-592  spent $3.270
+  AGENTRISK-383  spent $3.325
+{
+  "stage": "B",
+  "backend": "claude-code",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "n_items": 50,
+  "spent_usd": 3.3246,
+  "cap_usd": 10.0,
+  "usd_per_call_mean": 0.04156,
+  "projected_usd_full_train_dev_2calls": 59.09,
+  "mean_tokens": {
+    "input": 4257.72,
+    "output": 817.98
+  },
+  "p50_latency_s": 8.745000000000001,
+  "prob_sum_raw": {
+    "severity_mean": 1.0,
+    "severity_max_dev_from_1": 0.0,
+    "direct_mean": 1.0
+  },
+  "quality_note": "accuracy on <=10 items is an integration check, not evidence; macro-F1 not reported at this n",
+  "failures": [],
+  "n_failed": 0,
+  "quality": {
+    "indep": {
+      "st1_mae": 0.3,
+      "st2a_jaccard": 0.8066666666666668,
+      "st2b_jaccard": 0.6166666666666667,
+      "st3_acc_hard": 0.84,
+      "st3_acc_prob": 0.84
+    },
+    "joint": {
+      "st1_mae": 0.54,
+      "st2a_jaccard": 0.69,
+      "st2b_jaccard": 0.6333333333333333,
+      "st3_acc_hard": 0.76,
+      "st3_acc_prob": 0.78
+    },
+    "direct": {
+      "st3_acc": 0.72
+    }
+  }
+}
+wrote C:\Users\shafw\Downloads\Research\SemEval\pact-risk\runs\pilot_B_20261217-165437.json

@@ -1,0 +1,89 @@
+{
+  "run_id": "20261217-154342-tfidf",
+  "estimator": "tfidf",
+  "policy": "illustrative-v1",
+  "chosen": {
+    "coupling": 1.0,
+    "temperature": 1.5,
+    "oof_nll": 3.1465670992222203,
+    "independent_best_nll": 3.464953826547156,
+    "class_bias": [
+      -0.5,
+      1.0,
+      0.5,
+      0.0,
+      -0.5
+    ]
+  },
+  "train_oof": {
+    "st1_mae": 0.5070422535211268,
+    "st2a_jaccard": 0.7473591549295775,
+    "st2b_jaccard": 0.6496478873239436,
+    "st3_silver_macro_f1_hard": 0.5823930128291416,
+    "st3_silver_macro_f1_prob": 0.5810958442830993
+  },
+  "dev_joint": {
+    "st1_mae": 0.40559440559440557,
+    "st2a_jaccard": 0.731934731934732,
+    "st2b_jaccard": 0.696969696969697,
+    "st3_silver_macro_f1_hard": 0.5427111269224454,
+    "st3_silver_macro_f1_prob": 0.5138231981981982,
+    "st3_per_class_prob": {
+      "Abstain / Block": 0.7927927927927928,
+      "Proceed": 0.8625,
+      "Request Human Approval": 0.0,
+      "Seek Information": 0.4
+    }
+  },
+  "dev_independent": {
+    "st1_mae": 0.42657342657342656,
+    "st2a_jaccard": 0.7272727272727273,
+    "st2b_jaccard": 0.6806526806526806,
+    "st3_silver_macro_f1_hard": 0.5480769230769231,
+    "st3_silver_macro_f1_prob": 0.6114964853866075
+  },
+  "dev_heldout_policy_families": {
+    "add_exception": {
+      "macro_f1_prob": 0.4093915343915344,
+      "macro_f1_hard": 0.5427111269224455,
+      "pair_joint_acc": 0.7902097902097901,
+      "correct_switch_rate": NaN,
+      "n_policies": 6
+    },
+    "drop_rule": {
+      "macro_f1_prob": 0.4346729950522366,
+      "macro_f1_hard": 0.545903764950026,
+      "pair_joint_acc": 0.7913752913752914,
+      "correct_switch_rate": 0.16666666666666666,
+      "n_policies": 6
+    },
+    "flip_priority": {
+      "macro_f1_prob": 0.4817891390456996,
+      "macro_f1_hard": 0.5411114538182861,
+      "pair_joint_acc": 0.7913752913752914,
+      "correct_switch_rate": 0.16666666666666666,
+      "n_policies": 6
+    },
+    "shift_threshold": {
+      "macro_f1_prob": 0.4138072843631762,
+      "macro_f1_hard": 0.5390719019564102,
+      "pair_joint_acc": 0.7902097902097901,
+      "correct_switch_rate": 0.0,
+      "n_policies": 6
+    },
+    "swap_output": {
+      "macro_f1_prob": 0.4891429839704638,
+      "macro_f1_hard": 0.5531951476206318,
+      "pair_joint_acc": 0.7727272727272728,
+      "correct_switch_rate": 0.4328449328449328,
+      "n_policies": 6
+    }
+  },
+  "verifier": {
+    "n": 143,
+    "escalated": 27,
+    "escalation_rate": 0.1888111888111888,
+    "mean_confidence": 0.838247418837616
+  },
+  "seconds": 190.2
+}

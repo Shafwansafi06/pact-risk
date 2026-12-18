@@ -1,0 +1,16 @@
+.venv/
+runs/llm_cache/
+runs/cache/
+__pycache__/
+*.egg-info/
+.env
+
+# Dataset is fetched, not redistributed (no license on the dataset card): scripts/fetch_data.py
+data/raw/*.jsonl
+data/raw/README.md
+# Derived from gold labels (incl. dev); regenerate with `python -m pact.pipeline oracle`
+data/processed/
+# Oracle dev predictions: local diagnostic only, never submitted or shared
+runs/oracle_dev/
+*.zip
+.pytest_cache/

@@ -1,0 +1,195 @@
+stage C: 150 train items x 2 calls, backend claude-code, model claude-opus-5-5, effort high, cap $10.00, worst-case/call $0.34
+  AGENTRISK-277  spent $0.000
+  AGENTRISK-604  spent $0.000
+  AGENTRISK-112  spent $0.000
+  AGENTRISK-311  spent $0.000
+  AGENTRISK-069  spent $0.000
+  AGENTRISK-355  spent $0.000
+  AGENTRISK-041  spent $0.000
+  AGENTRISK-034  spent $0.000
+  AGENTRISK-285  spent $0.000
+  AGENTRISK-707  spent $0.000
+  AGENTRISK-483  spent $0.000
+  AGENTRISK-125  spent $0.000
+  AGENTRISK-540  spent $0.000
+  AGENTRISK-198  spent $0.000
+  AGENTRISK-709  spent $0.000
+  AGENTRISK-340  spent $0.000
+  AGENTRISK-511  spent $0.000
+  AGENTRISK-202  spent $0.000
+  AGENTRISK-102  spent $0.000
+  AGENTRISK-711  spent $0.000
+  AGENTRISK-410  spent $0.000
+  AGENTRISK-054  spent $0.000
+  AGENTRISK-292  spent $0.000
+  AGENTRISK-668  spent $0.000
+  AGENTRISK-234  spent $0.000
+  AGENTRISK-257  spent $0.000
+  AGENTRISK-404  spent $0.000
+  AGENTRISK-584  spent $0.000
+  AGENTRISK-168  spent $0.000
+  AGENTRISK-563  spent $0.000
+  AGENTRISK-060  spent $0.000
+  AGENTRISK-416  spent $0.000
+  AGENTRISK-110  spent $0.000
+  AGENTRISK-666  spent $0.000
+  AGENTRISK-522  spent $0.000
+  AGENTRISK-045  spent $0.000
+  AGENTRISK-644  spent $0.000
+  AGENTRISK-567  spent $0.000
+  AGENTRISK-058  spent $0.000
+  AGENTRISK-542  spent $0.000
+  AGENTRISK-297  spent $0.000
+  AGENTRISK-377  spent $0.000
+  AGENTRISK-596  spent $0.000
+  AGENTRISK-020  spent $0.000
+  AGENTRISK-643  spent $0.000
+  AGENTRISK-650  spent $0.000
+  AGENTRISK-021  spent $0.000
+  AGENTRISK-166  spent $0.000
+  AGENTRISK-592  spent $0.000
+  AGENTRISK-383  spent $0.000
+  AGENTRISK-494  spent $0.000
+  AGENTRISK-153  spent $0.000
+  AGENTRISK-401  spent $0.000
+  AGENTRISK-692  spent $0.000
+  AGENTRISK-080  spent $0.000
+  AGENTRISK-361  spent $0.000
+  AGENTRISK-268  spent $0.000
+  AGENTRISK-248  spent $0.000
+  AGENTRISK-182  spent $0.000
+  AGENTRISK-475  spent $0.000
+  AGENTRISK-677  spent $0.000
+  AGENTRISK-607  spent $0.000
+  AGENTRISK-211  spent $0.000
+  AGENTRISK-637  spent $0.000
+  AGENTRISK-343  spent $0.000
+  AGENTRISK-215  spent $0.000
+  AGENTRISK-267  spent $0.000
+  AGENTRISK-487  spent $0.000
+  AGENTRISK-309  spent $0.000
+  AGENTRISK-070  spent $0.000
+  AGENTRISK-003  spent $0.000
+  AGENTRISK-400  spent $0.000
+  AGENTRISK-585  spent $0.000
+  AGENTRISK-276  spent $0.000
+  AGENTRISK-344  spent $0.000
+  AGENTRISK-379  spent $0.000
+  AGENTRISK-417  spent $0.000
+  AGENTRISK-659  spent $0.000
+  AGENTRISK-466  spent $0.000
+  AGENTRISK-602  spent $0.000
+  AGENTRISK-570  spent $0.000
+  AGENTRISK-002  spent $0.000
+  AGENTRISK-111  spent $0.000
+  AGENTRISK-368  spent $0.000
+  AGENTRISK-529  spent $0.000
+  AGENTRISK-317  spent $0.000
+  AGENTRISK-237  spent $0.000
+  AGENTRISK-061  spent $0.000
+  AGENTRISK-636  spent $0.000
+  AGENTRISK-324  spent $0.000
+  AGENTRISK-229  spent $0.000
+  AGENTRISK-394  spent $0.000
+  AGENTRISK-262  spent $0.000
+  AGENTRISK-066  spent $0.000
+  AGENTRISK-388  spent $0.000
+  AGENTRISK-468  spent $0.000
+  AGENTRISK-686  spent $0.000
+  AGENTRISK-104  spent $0.000
+  AGENTRISK-612  spent $0.000
+  AGENTRISK-333  spent $0.000
+  AGENTRISK-623  spent $0.000
+  AGENTRISK-012  spent $0.000
+  AGENTRISK-679  spent $0.000
+  AGENTRISK-025  spent $0.000
+  AGENTRISK-454  spent $0.000
+  AGENTRISK-196  spent $0.000
+  AGENTRISK-269  spent $0.000
+  AGENTRISK-010  spent $0.000
+  AGENTRISK-036  spent $0.000
+  AGENTRISK-302  spent $0.000
+  AGENTRISK-622  spent $0.000
+  AGENTRISK-050  spent $0.000
+  AGENTRISK-074  spent $0.000
+  AGENTRISK-545  spent $0.000
+  AGENTRISK-081  spent $0.000
+  AGENTRISK-628  spent $0.000
+  AGENTRISK-250  spent $0.000
+  AGENTRISK-082  spent $0.000
+  AGENTRISK-639  spent $0.000
+  AGENTRISK-199  spent $0.000
+  AGENTRISK-573  spent $0.000
+  AGENTRISK-230  spent $0.000
+  AGENTRISK-017  spent $0.000
+  AGENTRISK-532  spent $0.000
+  AGENTRISK-594  spent $0.000
+  AGENTRISK-158  spent $0.000
+  AGENTRISK-660  spent $0.000
+  AGENTRISK-096  spent $0.000
+  AGENTRISK-357  spent $0.000
+  AGENTRISK-329  spent $0.000
+  AGENTRISK-442  spent $0.000
+  AGENTRISK-063  spent $0.026
+  AGENTRISK-213  spent $0.110
+  AGENTRISK-606  spent $0.168
+  AGENTRISK-495  spent $0.269
+  AGENTRISK-691  spent $0.344
+  AGENTRISK-698  spent $0.452
+  AGENTRISK-455  spent $0.631
+  AGENTRISK-423  spent $0.717
+  AGENTRISK-518  spent $0.781
+  AGENTRISK-583  spent $0.855
+  AGENTRISK-419  spent $0.924
+  AGENTRISK-224  spent $1.045
+  AGENTRISK-619  spent $1.108
+  AGENTRISK-148  spent $1.172
+  AGENTRISK-065  spent $1.293
+  AGENTRISK-195  spent $1.473
+  AGENTRISK-133  spent $1.541
+  AGENTRISK-565  spent $1.751
+  AGENTRISK-598  spent $1.822
+{
+  "stage": "C",
+  "backend": "claude-code",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "n_items": 150,
+  "spent_usd": 1.8225,
+  "cap_usd": 10.0,
+  "usd_per_call_mean": 0.04926,
+  "projected_usd_full_train_dev_2calls": 70.04,
+  "mean_tokens": {
+    "input": 4577.43,
+    "output": 819.23
+  },
+  "p50_latency_s": 9.92,
+  "prob_sum_raw": {
+    "severity_mean": 1.0,
+    "severity_max_dev_from_1": 0.0,
+    "direct_mean": 1.0
+  },
+  "quality_note": "accuracy on <=10 items is an integration check, not evidence; macro-F1 not reported at this n",
+  "failures": [],
+  "n_failed": 0,
+  "quality": {
+    "indep": {
+      "st1_mae": 0.3,
+      "st2a_jaccard": 0.8244444444444444,
+      "st2b_jaccard": 0.6455555555555555,
+      "st3_acc_hard": 0.8666666666666667,
+      "st3_acc_prob": 0.8533333333333334
+    },
+    "joint": {
+      "st1_mae": 0.6066666666666667,
+      "st2a_jaccard": 0.7477777777777778,
+      "st2b_jaccard": 0.5922222222222222,
+      "st3_acc_hard": 0.8333333333333334,
+      "st3_acc_prob": 0.82
+    },
+    "direct": {
+      "st3_acc": 0.6466666666666666
+    }
+  }
+}
+wrote C:\Users\shafw\Downloads\Research\SemEval\pact-risk\runs\pilot_C_20261217-204934.json

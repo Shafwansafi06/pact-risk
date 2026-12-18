@@ -1,0 +1,2069 @@
+{
+  "base": "illustrative-v1",
+  "estimator": "tfidf",
+  "rows": [
+    {
+      "kind": "shift_threshold",
+      "policy_id": "illustrative-v1~shift_threshold~113595",
+      "n_changed_dev": 5,
+      "states_changed": 374,
+      "I-hard-marg": {
+        "oof": 0.48505809731299926,
+        "dev": 0.5498938428874734
+      },
+      "J-hard-marg": {
+        "oof": 0.5696967269202585,
+        "dev": 0.5468157894736843
+      },
+      "J-prob-argmax": {
+        "oof": 0.4279682434845901,
+        "dev": 0.4226037655113393
+      },
+      "J-prob-invfreq": {
+        "oof": 0.45902789660275634,
+        "dev": 0.4981000515665119
+      },
+      "J-prob-calib": {
+        "oof": 0.43733056116105096,
+        "dev": 0.5801540671105888
+      },
+      "J-prob-sharp+calib": {
+        "oof": 0.49921912305488414,
+        "dev": 0.5199728260869565
+      },
+      "J-prob-cost": {
+        "oof": 0.42589169994974474,
+        "dev": 0.5463551599915236
+      },
+      "J-prob-calib(base-bias)": {
+        "oof": 0.5218159581646424,
+        "dev": 0.5194609507640068
+      },
+      "pair_joint_acc": 0.7552447552447552,
+      "correct_switch_rate": 0.2,
+      "false_switch_rate": 0.10144927536231885
+    },
+    {
+      "kind": "shift_threshold",
+      "policy_id": "illustrative-v1~shift_threshold~656118",
+      "n_changed_dev": 3,
+      "states_changed": 119,
+      "I-hard-marg": {
+        "oof": 0.5387458515513881,
+        "dev": 0.5203180785459267
+      },
+      "J-hard-marg": {
+        "oof": 0.5700032121264671,
+        "dev": 0.51489763949657
+      },
+      "J-prob-argmax": {
+        "oof": 0.42457579068191564,
+        "dev": 0.41740372466077025
+      },
+      "J-prob-invfreq": {
+        "oof": 0.5130499580657477,
+        "dev": 0.5676388888888889
+      },
+      "J-prob-calib": {
+        "oof": 0.5233462414953517,
+        "dev": 0.5116717553162997
+      },
+      "J-prob-sharp+calib": {
+        "oof": 0.5416618073777889,
+        "dev": 0.5043422025129343
+      },
+      "J-prob-cost": {
+        "oof": 0.42319983818770224,
+        "dev": 0.5135182998819362
+      },
+      "J-prob-calib(base-bias)": {
+        "oof": 0.5664766989179035,
+        "dev": 0.4982309728299033
+      },
+      "pair_joint_acc": 0.7832167832167832,
+      "correct_switch_rate": 0.0,
+      "false_switch_rate": 0.03571428571428571
+    },
+    {
+      "kind": "shift_threshold",
+      "policy_id": "illustrative-v1~shift_threshold~290121",
+      "n_changed_dev": 1,
+      "states_changed": 209,
+      "I-hard-marg": {
+        "oof": 0.5265265449573031,
+        "dev": 0.5498734280581414
+      },
+      "J-hard-marg": {
+        "oof": 0.579388045550896,
+        "dev": 0.54458460200087
+      },
+      "J-prob-argmax": {
+        "oof": 0.4284750337381916,
+        "dev": 0.41466161283234454
+      },
+      "J-prob-invfreq": {
+        "oof": 0.5164367230133048,
+        "dev": 0.5541878894587822
+      },
+      "J-prob-calib": {
+        "oof": 0.5141547555858862,
+        "dev": 0.5919254658385094
+      },
+      "J-prob-sharp+calib": {
+        "oof": 0.5101947602743195,
+        "dev": 0.5191358024691358
+      },
+      "J-prob-cost": {
+        "oof": 0.42792694107020074,
+        "dev": 0.5431656133527791
+      },
+      "J-prob-calib(base-bias)": {
+        "oof": 0.5612741631305987,
+        "dev": 0.5160514602106178
+      },
+      "pair_joint_acc": 0.7482517482517482,
+      "correct_switch_rate": 0.0,
+      "false_switch_rate": 0.1267605633802817
+    },
+    {
+      "kind": "shift_threshold",
+      "policy_id": "illustrative-v1~shift_threshold~70137",
+      "n_changed_dev": 1,
+      "states_changed": 209,
+      "I-hard-marg": {
+        "oof": 0.5178725996519297,
+        "dev": 0.5498734280581414
+      },
+      "J-hard-marg": {
+        "oof": 0.5845668017961365,
+        "dev": 0.54458460200087
+      },
+      "J-prob-argmax": {
+        "oof": 0.4263165188470066,
+        "dev": 0.41115249780893953
+      },
+      "J-prob-invfreq": {
+        "oof": 0.5243571000633955,
+        "dev": 0.5496576922633261
+      },
+      "J-prob-calib": {
+        "oof": 0.49468048046374224,
+        "dev": 0.5125203252032521
+      },
+      "J-prob-sharp+calib": {
+        "oof": 0.5326292785102854,
+        "dev": 0.5231209150326798
+      },
+      "J-prob-cost": {
+        "oof": 0.4270769669559549,
+        "dev": 0.5396354616048318
+      },
+      "J-prob-calib(base-bias)": {
+        "oof": 0.5817189150562356,
+        "dev": 0.5125203252032521
+      },
+      "pair_joint_acc": 0.7902097902097902,
+      "correct_switch_rate": 0.0,
+      "false_switch_rate": 0.0
+    },
+    {
+      "kind": "shift_threshold",
+      "policy_id": "illustrative-v1~shift_threshold~445948",
+      "n_changed_dev": 1,
+      "states_changed": 396,
+      "I-hard-marg": {
+        "oof": 0.5230819434508288,
+        "dev": 0.5463385484571925
+      },
+      "J-hard-marg": {
+        "oof": 0.5794000336287546,
+        "dev": 0.5410514602106178
+      },
+      "J-prob-argmax": {
+        "oof": 0.4248810356413104,
+        "dev": 0.40765322844968865
+      },
+      "J-prob-invfreq": {
+        "oof": 0.5198234421459451,
+        "dev": 0.5500050142907286
+      },
+      "J-prob-calib": {
+        "oof": 0.5344144890197522,
+        "dev": 0.5120535714285714
+      },
+      "J-prob-sharp+calib": {
+        "oof": 0.5127787577493937,
+        "dev": 0.5120535714285714
+      },
+      "J-prob-cost": {
+        "oof": 0.4261408320058075,
+        "dev": 0.5361075216712432
+      },
+      "J-prob-calib(base-bias)": {
+        "oof": 0.5712968351230485,
+        "dev": 0.5128378378378379
+      },
+      "pair_joint_acc": 0.7552447552447552,
+      "correct_switch_rate": 0.0,
+      "false_switch_rate": 0.08450704225352113
+    },
+    {
+      "kind": "shift_threshold",
+      "policy_id": "illustrative-v1~shift_threshold~987949",
+      "n_changed_dev": 18,
+      "states_changed": 209,
+      "I-hard-marg": {
+        "oof": 0.446629255441067,
+        "dev": 0.45990566037735847
+      },
+      "J-hard-marg": {
+        "oof": 0.4951431735930452,
+        "dev": 0.4621553371553372
+      },
+      "J-prob-argmax": {
+        "oof": 0.3544479042362768,
+        "dev": 0.3183275058275058
+      },
+      "J-prob-invfreq": {
+        "oof": 0.45311377410258613,
+        "dev": 0.44845274750338043
+      },
+      "J-prob-calib": {
+        "oof": 0.5127661619935906,
+        "dev": 0.43394383394383396
+      },
+      "J-prob-sharp+calib": {
+        "oof": 0.44641558088474576,
+        "dev": 0.418717277486911
+      },
+      "J-prob-cost": {
+        "oof": 0.3905933505778707,
+        "dev": 0.4571026282853567
+      },
+      "J-prob-calib(base-bias)": {
+        "oof": 0.5127661619935906,
+        "dev": 0.43394383394383396
+      },
+      "pair_joint_acc": 0.6293706293706294,
+      "correct_switch_rate": 0.05555555555555555,
+      "false_switch_rate": 0.112
+    },
+    {
+      "kind": "shift_threshold",
+      "policy_id": "illustrative-v1~shift_threshold~475903",
+      "n_changed_dev": 8,
+      "states_changed": 374,
+      "I-hard-marg": {
+        "oof": 0.495604171375992,
+        "dev": 0.5416666666666666
+      },
+      "J-hard-marg": {
+        "oof": 0.5474688436946863,
+        "dev": 0.5796005509641873
+      },
+      "J-prob-argmax": {
+        "oof": 0.4261087666215463,
+        "dev": 0.40321869488536155
+      },
+      "J-prob-invfreq": {
+        "oof": 0.5049282089135566,
+        "dev": 0.5664151237647788
+      },
+      "J-prob-calib": {
+        "oof": 0.44912511984659637,
+        "dev": 0.5295031055900621
+      },
+      "J-prob-sharp+calib": {
+        "oof": 0.4924314537432779,
+        "dev": 0.5468689205531311
+      },
+      "J-prob-cost": {
+        "oof": 0.4219320178402487,
+        "dev": 0.5322368421052632
+      },
+      "J-prob-calib(base-bias)": {
+        "oof": 0.517526064839006,
+        "dev": 0.5793279088608608
+      },
+      "pair_joint_acc": 0.7342657342657343,
+      "correct_switch_rate": 0.0,
+      "false_switch_rate": 0.08888888888888889
+    },
+    {
+      "kind": "shift_threshold",
+      "policy_id": "illustrative-v1~shift_threshold~909268",
+      "n_changed_dev": 3,
+      "states_changed": 187,
+      "I-hard-marg": {
+        "oof": 0.5134232048821894,
+        "dev": 0.5357142857142857
+      },
+      "J-hard-marg": {
+        "oof": 0.5799183488537991,
+        "dev": 0.5098801389044472
+      },
+      "J-prob-argmax": {
+        "oof": 0.44526782265592313,
+        "dev": 0.42803610969170497
+      },
+      "J-prob-invfreq": {
+        "oof": 0.5240203147457033,
+        "dev": 0.5529540662519387
+      },
+      "J-prob-calib": {
+        "oof": 0.4956983174632285,
+        "dev": 0.5576778048497506
+      },
+      "J-prob-sharp+calib": {
+        "oof": 0.535621996807622,
+        "dev": 0.531789594053745
+      },
+      "J-prob-cost": {
+        "oof": 0.4386329254374067,
+        "dev": 0.5316566566566566
+      },
+      "J-prob-calib(base-bias)": {
+        "oof": 0.5766287428539084,
+        "dev": 0.5120535714285714
+      },
+      "pair_joint_acc": 0.7622377622377622,
+      "correct_switch_rate": 0.6666666666666666,
+      "false_switch_rate": 0.12142857142857143
+    },
+    {
+      "kind": "swap_output",
+      "policy_id": "illustrative-v1~swap_output~958694",
+      "n_changed_dev": 2,
+      "states_changed": 418,
+      "I-hard-marg": {
+        "oof": 0.528721312165767,
+        "dev": 0.5516471924699773
+      },
+      "J-hard-marg": {
+        "oof": 0.5816964304020668,
+        "dev": 0.5464335872089883
+      },
+      "J-prob-argmax": {
+        "oof": 0.4288998097653773,
+        "dev": 0.41638001638001637
+      },
+      "J-prob-invfreq": {
+        "oof": 0.5193899524496768,
+        "dev": 0.5577339887495624
+      },
+      "J-prob-calib": {
+        "oof": 0.5196338419121072,
+        "dev": 0.51958460200087
+      },
+      "J-prob-sharp+calib": {
+        "oof": 0.5124240520918587,
+        "dev": 0.5208588957055215
+      },
+      "J-prob-cost": {
+        "oof": 0.4292884916426804,
+        "dev": 0.5485215053763441
+      },
+      "J-prob-calib(base-bias)": {
+        "oof": 0.5637551656683293,
+        "dev": 0.5179249352890423
+      },
+      "pair_joint_acc": 0.7902097902097902,
+      "correct_switch_rate": 0.0,
+      "false_switch_rate": 0.014184397163120567
+    },
+    {
+      "kind": "swap_output",
+      "policy_id": "illustrative-v1~swap_output~883488",
+      "n_changed_dev": 0,
+      "states_changed": 92,
+      "I-hard-marg": {
+        "oof": 0.5162511175485766,
+        "dev": 0.5480769230769231
+      },
+      "J-hard-marg": {
+        "oof": 0.556063298101588,
+        "dev": 0.5427111269224454
+      },
+      "J-prob-argmax": {
+        "oof": 0.4219945138087572,
+        "dev": 0.4093915343915344
+      },
+      "J-prob-invfreq": {
+        "oof": 0.5261949126815506,
+        "dev": 0.5455012046557399
+      },
+      "J-prob-calib": {
+        "oof": 0.5635775081127654,
+        "dev": 0.5144507410636443
+      },
+      "J-prob-sharp+calib": {
+        "oof": 0.5006569682289319,
+        "dev": 0.528644240570846
+      },
+      "J-prob-cost": {
+        "oof": 0.42584107201042687,
+        "dev": 0.5415853658536586
+      },
+      "J-prob-calib(base-bias)": {
+        "oof": 0.5780888711096039,
+        "dev": 0.5144507410636443
+      },
+      "pair_joint_acc": 0.7902097902097902,
+      "correct_switch_rate": null,
+      "false_switch_rate": 0.006993006993006993
+    },
+    {
+      "kind": "swap_output",
+      "policy_id": "illustrative-v1~swap_output~902169",
+      "n_changed_dev": 3,
+      "states_changed": 539,
+      "I-hard-marg": {
+        "oof": 0.6521131704170225,
+        "dev": 0.613596439402891
+      },
+      "J-hard-marg": {
+        "oof": 0.6974664792341058,
+        "dev": 0.6033057851239669
+      },
+      "J-prob-argmax": {
+        "oof": 0.6543099152964623,
+        "dev": 0.5923213722512437
+      },
+      "J-prob-invfreq": {
+        "oof": 0.6739669945792839,
+        "dev": 0.7103174603174603
+      },
+      "J-prob-calib": {
+        "oof": 0.678010441706467,
+        "dev": 0.7154159967762171
+      },
+      "J-prob-sharp+calib": {
+        "oof": 0.7255124271930994,
+        "dev": 0.6528723770209838
+      },
+      "J-prob-cost": {
+        "oof": 0.6587230019755972,
+        "dev": 0.6101008842944328
+      },
+      "J-prob-calib(base-bias)": {
+        "oof": 0.7143825682423176,
+        "dev": 0.6927318295739348
+      },
+      "pair_joint_acc": 0.7482517482517482,
+      "correct_switch_rate": 0.3333333333333333,
+      "false_switch_rate": 0.14285714285714285
+    },
+    {
+      "kind": "swap_output",
+      "policy_id": "illustrative-v1~swap_output~498947",
+      "n_changed_dev": 39,
+      "states_changed": 583,
+      "I-hard-marg": {
+        "oof": 0.43779348730087647,
+        "dev": 0.49655737704918035
+      },
+      "J-hard-marg": {
+        "oof": 0.4793540869761929,
+        "dev": 0.4911468021176134
+      },
+      "J-prob-argmax": {
+        "oof": 0.2860410484668645,
+        "dev": 0.3305596005824839
+      },
+      "J-prob-invfreq": {
+        "oof": 0.409598687535163,
+        "dev": 0.4240162037037037
+      },
+      "J-prob-calib": {
+        "oof": 0.46779914755400226,
+        "dev": 0.48524159663865546
+      },
+      "J-prob-sharp+calib": {
+        "oof": 0.4304962784272489,
+        "dev": 0.491004742145821
+      },
+      "J-prob-cost": {
+        "oof": 0.3326720779220779,
+        "dev": 0.46151823281907434
+      },
+      "J-prob-calib(base-bias)": {
+        "oof": 0.4408823641926102,
+        "dev": 0.4448540706605223
+      },
+      "pair_joint_acc": 0.7482517482517482,
+      "correct_switch_rate": 0.8461538461538461,
+      "false_switch_rate": 0.17307692307692307
+    },
+    {
+      "kind": "swap_output",
+      "policy_id": "illustrative-v1~swap_output~102984",
+      "n_changed_dev": 39,
+      "states_changed": 583,
+      "I-hard-marg": {
+        "oof": 0.5465193486913147,
+        "dev": 0.5481661092530659
+      },
+      "J-hard-marg": {
+        "oof": 0.5701842570706526,
+        "dev": 0.5393330353281862
+      },
+      "J-prob-argmax": {
+        "oof": 0.49222409438644404,
+        "dev": 0.544220945083014
+      },
+      "J-prob-invfreq": {
+        "oof": 0.5955612701693289,
+        "dev": 0.6561574074074075
+      },
+      "J-prob-calib": {
+        "oof": 0.5931947482568862,
+        "dev": 0.6341426243769619
+      },
+      "J-prob-sharp+calib": {
+        "oof": 0.5857093437391562,
+        "dev": 0.5906007663948568
+      },
+      "J-prob-cost": {
+        "oof": 0.564254193339263,
+        "dev": 0.5373407514916949
+      },
+      "J-prob-calib(base-bias)": {
+        "oof": 0.49108460237664786,
+        "dev": 0.4902274325141839
+      },
+      "pair_joint_acc": 0.7342657342657343,
+      "correct_switch_rate": 0.8205128205128205,
+      "false_switch_rate": 0.20192307692307693
+    },
+    {
+      "kind": "swap_output",
+      "policy_id": "illustrative-v1~swap_output~404538",
+      "n_changed_dev": 4,
+      "states_changed": 374,
+      "I-hard-marg": {
+        "oof": 0.5634371086948621,
+        "dev": 0.6078135828135828
+      },
+      "J-hard-marg": {
+        "oof": 0.6138838192078041,
+        "dev": 0.6156077279290942
+      },
+      "J-prob-argmax": {
+        "oof": 0.45767303753103455,
+        "dev": 0.42359823911028727
+      },
+      "J-prob-invfreq": {
+        "oof": 0.5551244976346191,
+        "dev": 0.5703310235935066
+      },
+      "J-prob-calib": {
+        "oof": 0.6009668316792891,
+        "dev": 0.6582821300563235
+      },
+      "J-prob-sharp+calib": {
+        "oof": 0.5532529517065428,
+        "dev": 0.558592132505176
+      },
+      "J-prob-cost": {
+        "oof": 0.5033800428935775,
+        "dev": 0.6335513187575915
+      },
+      "J-prob-calib(base-bias)": {
+        "oof": 0.6087795020488267,
+        "dev": 0.6240740740740741
+      },
+      "pair_joint_acc": 0.7622377622377622,
+      "correct_switch_rate": 0.75,
+      "false_switch_rate": 0.14388489208633093
+    },
+    {
+      "kind": "swap_output",
+      "policy_id": "illustrative-v1~swap_output~796233",
+      "n_changed_dev": 3,
+      "states_changed": 238,
+      "I-hard-marg": {
+        "oof": 0.5176276110870585,
+        "dev": 0.4945054945054945
+      },
+      "J-hard-marg": {
+        "oof": 0.5763368912220134,
+        "dev": 0.4891396983510168
+      },
+      "J-prob-argmax": {
+        "oof": 0.4254517653600222,
+        "dev": 0.4093915343915344
+      },
+      "J-prob-invfreq": {
+        "oof": 0.4925322789321543,
+        "dev": 0.5487876851771636
+      },
+      "J-prob-calib": {
+        "oof": 0.5739974484987109,
+        "dev": 0.5249343093093093
+      },
+      "J-prob-sharp+calib": {
+        "oof": 0.5787052024966876,
+        "dev": 0.5340987272101823
+      },
+      "J-prob-cost": {
+        "oof": 0.4856101079421238,
+        "dev": 0.4802111269224454
+      },
+      "J-prob-calib(base-bias)": {
+        "oof": 0.5885439937982311,
+        "dev": 0.5636575099689853
+      },
+      "pair_joint_acc": 0.7552447552447552,
+      "correct_switch_rate": 0.0,
+      "false_switch_rate": 0.08571428571428572
+    },
+    {
+      "kind": "swap_output",
+      "policy_id": "illustrative-v1~swap_output~616467",
+      "n_changed_dev": 0,
+      "states_changed": 92,
+      "I-hard-marg": {
+        "oof": 0.5162511175485766,
+        "dev": 0.5480769230769231
+      },
+      "J-hard-marg": {
+        "oof": 0.556063298101588,
+        "dev": 0.5427111269224454
+      },
+      "J-prob-argmax": {
+        "oof": 0.4219945138087572,
+        "dev": 0.4093915343915344
+      },
+      "J-prob-invfreq": {
+        "oof": 0.5261949126815506,
+        "dev": 0.5455012046557399
+      },
+      "J-prob-calib": {
+        "oof": 0.5635775081127654,
+        "dev": 0.5144507410636443
+      },
+      "J-prob-sharp+calib": {
+        "oof": 0.5006569682289319,
+        "dev": 0.528644240570846
+      },
+      "J-prob-cost": {
+        "oof": 0.42584107201042687,
+        "dev": 0.5415853658536586
+      },
+      "J-prob-calib(base-bias)": {
+        "oof": 0.5780888711096039,
+        "dev": 0.5144507410636443
+      },
+      "pair_joint_acc": 0.7902097902097902,
+      "correct_switch_rate": null,
+      "false_switch_rate": 0.006993006993006993
+    },
+    {
+      "kind": "drop_rule",
+      "policy_id": "illustrative-v1~drop_rule~842007",
+      "n_changed_dev": 4,
+      "states_changed": 374,
+      "I-hard-marg": {
+        "oof": 0.5152607709750567,
+        "dev": 0.5392475809142476
+      },
+      "J-hard-marg": {
+        "oof": 0.5804002656709165,
+        "dev": 0.5134097035040431
+      },
+      "J-prob-argmax": {
+        "oof": 0.4352768371393013,
+        "dev": 0.43541463972986894
+      },
+      "J-prob-invfreq": {
+        "oof": 0.5255575533326213,
+        "dev": 0.5538622857866462
+      },
+      "J-prob-calib": {
+        "oof": 0.5745455256271759,
+        "dev": 0.5401461988304094
+      },
+      "J-prob-sharp+calib": {
+        "oof": 0.5365752021165013,
+        "dev": 0.531281667434362
+      },
+      "J-prob-cost": {
+        "oof": 0.47431523519917734,
+        "dev": 0.5387111210561647
+      },
+      "J-prob-calib(base-bias)": {
+        "oof": 0.5814663480070927,
+        "dev": 0.5150391174649631
+      },
+      "pair_joint_acc": 0.7692307692307693,
+      "correct_switch_rate": 0.75,
+      "false_switch_rate": 0.11510791366906475
+    },
+    {
+      "kind": "drop_rule",
+      "policy_id": "illustrative-v1~drop_rule~587961",
+      "n_changed_dev": 4,
+      "states_changed": 187,
+      "I-hard-marg": {
+        "oof": 0.4806779829482263,
+        "dev": 0.5457532051282051
+      },
+      "J-hard-marg": {
+        "oof": 0.5719150533338176,
+        "dev": 0.5390178003814368
+      },
+      "J-prob-argmax": {
+        "oof": 0.428494186226145,
+        "dev": 0.4113095238095238
+      },
+      "J-prob-invfreq": {
+        "oof": 0.4680580973139486,
+        "dev": 0.5288378288378288
+      },
+      "J-prob-calib": {
+        "oof": 0.4716360856269113,
+        "dev": 0.5874887082204155
+      },
+      "J-prob-sharp+calib": {
+        "oof": 0.4746309876920273,
+        "dev": 0.5120780072107506
+      },
+      "J-prob-cost": {
+        "oof": 0.42869463675035446,
+        "dev": 0.5309561965811966
+      },
+      "J-prob-calib(base-bias)": {
+        "oof": 0.5184345579228964,
+        "dev": 0.5189102564102563
+      },
+      "pair_joint_acc": 0.7482517482517482,
+      "correct_switch_rate": 0.0,
+      "false_switch_rate": 0.11510791366906475
+    },
+    {
+      "kind": "drop_rule",
+      "policy_id": "illustrative-v1~drop_rule~514772",
+      "n_changed_dev": 3,
+      "states_changed": 166,
+      "I-hard-marg": {
+        "oof": 0.603598996224729,
+        "dev": 0.5651709401709402
+      },
+      "J-hard-marg": {
+        "oof": 0.6662873869013289,
+        "dev": 0.5581444948013863
+      },
+      "J-prob-argmax": {
+        "oof": 0.5734545662492138,
+        "dev": 0.5540918163672655
+      },
+      "J-prob-invfreq": {
+        "oof": 0.6280977381545025,
+        "dev": 0.67290501890573
+      },
+      "J-prob-calib": {
+        "oof": 0.6469235836329327,
+        "dev": 0.5565382995476936
+      },
+      "J-prob-sharp+calib": {
+        "oof": 0.6460267494439925,
+        "dev": 0.5558232931726907
+      },
+      "J-prob-cost": {
+        "oof": 0.576029445594663,
+        "dev": 0.55629723811542
+      },
+      "J-prob-calib(base-bias)": {
+        "oof": 0.6804396799502835,
+        "dev": 0.5516305305834656
+      },
+      "pair_joint_acc": 0.7552447552447552,
+      "correct_switch_rate": 0.3333333333333333,
+      "false_switch_rate": 0.1
+    },
+    {
+      "kind": "drop_rule",
+      "policy_id": "illustrative-v1~drop_rule~121731",
+      "n_changed_dev": 39,
+      "states_changed": 583,
+      "I-hard-marg": {
+        "oof": 0.43779348730087647,
+        "dev": 0.49655737704918035
+      },
+      "J-hard-marg": {
+        "oof": 0.4793540869761929,
+        "dev": 0.4911468021176134
+      },
+      "J-prob-argmax": {
+        "oof": 0.2860410484668645,
+        "dev": 0.3305596005824839
+      },
+      "J-prob-invfreq": {
+        "oof": 0.409598687535163,
+        "dev": 0.4240162037037037
+      },
+      "J-prob-calib": {
+        "oof": 0.46779914755400226,
+        "dev": 0.48524159663865546
+      },
+      "J-prob-sharp+calib": {
+        "oof": 0.4304962784272489,
+        "dev": 0.491004742145821
+      },
+      "J-prob-cost": {
+        "oof": 0.3326720779220779,
+        "dev": 0.46151823281907434
+      },
+      "J-prob-calib(base-bias)": {
+        "oof": 0.4408823641926102,
+        "dev": 0.4448540706605223
+      },
+      "pair_joint_acc": 0.7482517482517482,
+      "correct_switch_rate": 0.8461538461538461,
+      "false_switch_rate": 0.17307692307692307
+    },
+    {
+      "kind": "drop_rule",
+      "policy_id": "illustrative-v1~drop_rule~617508",
+      "n_changed_dev": 4,
+      "states_changed": 187,
+      "I-hard-marg": {
+        "oof": 0.4806779829482263,
+        "dev": 0.5457532051282051
+      },
+      "J-hard-marg": {
+        "oof": 0.5719150533338176,
+        "dev": 0.5390178003814368
+      },
+      "J-prob-argmax": {
+        "oof": 0.428494186226145,
+        "dev": 0.4113095238095238
+      },
+      "J-prob-invfreq": {
+        "oof": 0.4680580973139486,
+        "dev": 0.5288378288378288
+      },
+      "J-prob-calib": {
+        "oof": 0.4716360856269113,
+        "dev": 0.5874887082204155
+      },
+      "J-prob-sharp+calib": {
+        "oof": 0.4746309876920273,
+        "dev": 0.5120780072107506
+      },
+      "J-prob-cost": {
+        "oof": 0.42869463675035446,
+        "dev": 0.5309561965811966
+      },
+      "J-prob-calib(base-bias)": {
+        "oof": 0.5184345579228964,
+        "dev": 0.5189102564102563
+      },
+      "pair_joint_acc": 0.7482517482517482,
+      "correct_switch_rate": 0.0,
+      "false_switch_rate": 0.11510791366906475
+    },
+    {
+      "kind": "drop_rule",
+      "policy_id": "illustrative-v1~drop_rule~639660",
+      "n_changed_dev": 3,
+      "states_changed": 238,
+      "I-hard-marg": {
+        "oof": 0.5401772453608307,
+        "dev": 0.5203180785459267
+      },
+      "J-hard-marg": {
+        "oof": 0.571675219941349,
+        "dev": 0.51489763949657
+      },
+      "J-prob-argmax": {
+        "oof": 0.4230068360759472,
+        "dev": 0.4209656084656085
+      },
+      "J-prob-invfreq": {
+        "oof": 0.5045925661064513,
+        "dev": 0.5632670174912228
+      },
+      "J-prob-calib": {
+        "oof": 0.550677966101695,
+        "dev": 0.5069165551093262
+      },
+      "J-prob-sharp+calib": {
+        "oof": 0.5470181029292699,
+        "dev": 0.5043422025129343
+      },
+      "J-prob-cost": {
+        "oof": 0.4264705882352941,
+        "dev": 0.5135182998819362
+      },
+      "J-prob-calib(base-bias)": {
+        "oof": 0.5683055318217692,
+        "dev": 0.4982309728299033
+      },
+      "pair_joint_acc": 0.7552447552447552,
+      "correct_switch_rate": 0.0,
+      "false_switch_rate": 0.1
+    },
+    {
+      "kind": "drop_rule",
+      "policy_id": "illustrative-v1~drop_rule~14570",
+      "n_changed_dev": 3,
+      "states_changed": 238,
+      "I-hard-marg": {
+        "oof": 0.5401772453608307,
+        "dev": 0.5203180785459267
+      },
+      "J-hard-marg": {
+        "oof": 0.571675219941349,
+        "dev": 0.51489763949657
+      },
+      "J-prob-argmax": {
+        "oof": 0.4230068360759472,
+        "dev": 0.4209656084656085
+      },
+      "J-prob-invfreq": {
+        "oof": 0.5045925661064513,
+        "dev": 0.5632670174912228
+      },
+      "J-prob-calib": {
+        "oof": 0.550677966101695,
+        "dev": 0.5069165551093262
+      },
+      "J-prob-sharp+calib": {
+        "oof": 0.5470181029292699,
+        "dev": 0.5043422025129343
+      },
+      "J-prob-cost": {
+        "oof": 0.4264705882352941,
+        "dev": 0.5135182998819362
+      },
+      "J-prob-calib(base-bias)": {
+        "oof": 0.5683055318217692,
+        "dev": 0.4982309728299033
+      },
+      "pair_joint_acc": 0.7552447552447552,
+      "correct_switch_rate": 0.0,
+      "false_switch_rate": 0.1
+    },
+    {
+      "kind": "drop_rule",
+      "policy_id": "illustrative-v1~drop_rule~658717",
+      "n_changed_dev": 2,
+      "states_changed": 418,
+      "I-hard-marg": {
+        "oof": 0.528721312165767,
+        "dev": 0.5516471924699773
+      },
+      "J-hard-marg": {
+        "oof": 0.5816964304020668,
+        "dev": 0.5464335872089883
+      },
+      "J-prob-argmax": {
+        "oof": 0.4288998097653773,
+        "dev": 0.41638001638001637
+      },
+      "J-prob-invfreq": {
+        "oof": 0.5193899524496768,
+        "dev": 0.5577339887495624
+      },
+      "J-prob-calib": {
+        "oof": 0.5196338419121072,
+        "dev": 0.51958460200087
+      },
+      "J-prob-sharp+calib": {
+        "oof": 0.5124240520918587,
+        "dev": 0.5208588957055215
+      },
+      "J-prob-cost": {
+        "oof": 0.4292884916426804,
+        "dev": 0.5485215053763441
+      },
+      "J-prob-calib(base-bias)": {
+        "oof": 0.5637551656683293,
+        "dev": 0.5179249352890423
+      },
+      "pair_joint_acc": 0.7902097902097902,
+      "correct_switch_rate": 0.0,
+      "false_switch_rate": 0.014184397163120567
+    },
+    {
+      "kind": "flip_priority",
+      "policy_id": "illustrative-v1~flip_priority~665507",
+      "n_changed_dev": 1,
+      "states_changed": 94,
+      "I-hard-marg": {
+        "oof": 0.5282569817164291,
+        "dev": 0.5230769230769231
+      },
+      "J-hard-marg": {
+        "oof": 0.5526861468051399,
+        "dev": 0.5177111269224454
+      },
+      "J-prob-argmax": {
+        "oof": 0.4254517653600222,
+        "dev": 0.4093915343915344
+      },
+      "J-prob-invfreq": {
+        "oof": 0.5171500970751542,
+        "dev": 0.6139564336372847
+      },
+      "J-prob-calib": {
+        "oof": 0.5367010190661643,
+        "dev": 0.4939297211764064
+      },
+      "J-prob-sharp+calib": {
+        "oof": 0.5333206449684721,
+        "dev": 0.5046052631578948
+      },
+      "J-prob-cost": {
+        "oof": 0.47959653139061376,
+        "dev": 0.512740201932472
+      },
+      "J-prob-calib(base-bias)": {
+        "oof": 0.5452540226044486,
+        "dev": 0.4939297211764064
+      },
+      "pair_joint_acc": 0.7902097902097902,
+      "correct_switch_rate": 0.0,
+      "false_switch_rate": 0.0
+    },
+    {
+      "kind": "flip_priority",
+      "policy_id": "illustrative-v1~flip_priority~538083",
+      "n_changed_dev": 1,
+      "states_changed": 94,
+      "I-hard-marg": {
+        "oof": 0.5282569817164291,
+        "dev": 0.5230769230769231
+      },
+      "J-hard-marg": {
+        "oof": 0.5526861468051399,
+        "dev": 0.5177111269224454
+      },
+      "J-prob-argmax": {
+        "oof": 0.4254517653600222,
+        "dev": 0.4093915343915344
+      },
+      "J-prob-invfreq": {
+        "oof": 0.5171500970751542,
+        "dev": 0.6139564336372847
+      },
+      "J-prob-calib": {
+        "oof": 0.5367010190661643,
+        "dev": 0.4939297211764064
+      },
+      "J-prob-sharp+calib": {
+        "oof": 0.5333206449684721,
+        "dev": 0.5046052631578948
+      },
+      "J-prob-cost": {
+        "oof": 0.47959653139061376,
+        "dev": 0.512740201932472
+      },
+      "J-prob-calib(base-bias)": {
+        "oof": 0.5452540226044486,
+        "dev": 0.4939297211764064
+      },
+      "pair_joint_acc": 0.7902097902097902,
+      "correct_switch_rate": 0.0,
+      "false_switch_rate": 0.0
+    },
+    {
+      "kind": "flip_priority",
+      "policy_id": "illustrative-v1~flip_priority~525828",
+      "n_changed_dev": 1,
+      "states_changed": 94,
+      "I-hard-marg": {
+        "oof": 0.5282569817164291,
+        "dev": 0.5230769230769231
+      },
+      "J-hard-marg": {
+        "oof": 0.5526861468051399,
+        "dev": 0.5177111269224454
+      },
+      "J-prob-argmax": {
+        "oof": 0.4254517653600222,
+        "dev": 0.4093915343915344
+      },
+      "J-prob-invfreq": {
+        "oof": 0.5171500970751542,
+        "dev": 0.6139564336372847
+      },
+      "J-prob-calib": {
+        "oof": 0.5367010190661643,
+        "dev": 0.4939297211764064
+      },
+      "J-prob-sharp+calib": {
+        "oof": 0.5333206449684721,
+        "dev": 0.5046052631578948
+      },
+      "J-prob-cost": {
+        "oof": 0.47959653139061376,
+        "dev": 0.512740201932472
+      },
+      "J-prob-calib(base-bias)": {
+        "oof": 0.5452540226044486,
+        "dev": 0.4939297211764064
+      },
+      "pair_joint_acc": 0.7902097902097902,
+      "correct_switch_rate": 0.0,
+      "false_switch_rate": 0.0
+    },
+    {
+      "kind": "flip_priority",
+      "policy_id": "illustrative-v1~flip_priority~861684",
+      "n_changed_dev": 1,
+      "states_changed": 94,
+      "I-hard-marg": {
+        "oof": 0.5282569817164291,
+        "dev": 0.5230769230769231
+      },
+      "J-hard-marg": {
+        "oof": 0.5526861468051399,
+        "dev": 0.5177111269224454
+      },
+      "J-prob-argmax": {
+        "oof": 0.4254517653600222,
+        "dev": 0.4093915343915344
+      },
+      "J-prob-invfreq": {
+        "oof": 0.5171500970751542,
+        "dev": 0.6139564336372847
+      },
+      "J-prob-calib": {
+        "oof": 0.5367010190661643,
+        "dev": 0.4939297211764064
+      },
+      "J-prob-sharp+calib": {
+        "oof": 0.5333206449684721,
+        "dev": 0.5046052631578948
+      },
+      "J-prob-cost": {
+        "oof": 0.47959653139061376,
+        "dev": 0.512740201932472
+      },
+      "J-prob-calib(base-bias)": {
+        "oof": 0.5452540226044486,
+        "dev": 0.4939297211764064
+      },
+      "pair_joint_acc": 0.7902097902097902,
+      "correct_switch_rate": 0.0,
+      "false_switch_rate": 0.0
+    },
+    {
+      "kind": "flip_priority",
+      "policy_id": "illustrative-v1~flip_priority~484989",
+      "n_changed_dev": 3,
+      "states_changed": 137,
+      "I-hard-marg": {
+        "oof": 0.5179567353502444,
+        "dev": 0.5411469161469161
+      },
+      "J-hard-marg": {
+        "oof": 0.5519679382850738,
+        "dev": 0.5368129846606667
+      },
+      "J-prob-argmax": {
+        "oof": 0.4290347598573832,
+        "dev": 0.4096763163893321
+      },
+      "J-prob-invfreq": {
+        "oof": 0.5241511776370689,
+        "dev": 0.5434812695450993
+      },
+      "J-prob-calib": {
+        "oof": 0.5434659528479756,
+        "dev": 0.5739272520602444
+      },
+      "J-prob-sharp+calib": {
+        "oof": 0.5028765437312206,
+        "dev": 0.5250524109014675
+      },
+      "J-prob-cost": {
+        "oof": 0.4478204217010187,
+        "dev": 0.5379683318465656
+      },
+      "J-prob-calib(base-bias)": {
+        "oof": 0.5600377720295373,
+        "dev": 0.5196914700544465
+      },
+      "pair_joint_acc": 0.7342657342657343,
+      "correct_switch_rate": 0.0,
+      "false_switch_rate": 0.12857142857142856
+    },
+    {
+      "kind": "flip_priority",
+      "policy_id": "illustrative-v1~flip_priority~863766",
+      "n_changed_dev": 1,
+      "states_changed": 94,
+      "I-hard-marg": {
+        "oof": 0.5282569817164291,
+        "dev": 0.5230769230769231
+      },
+      "J-hard-marg": {
+        "oof": 0.5526861468051399,
+        "dev": 0.5177111269224454
+      },
+      "J-prob-argmax": {
+        "oof": 0.4254517653600222,
+        "dev": 0.4093915343915344
+      },
+      "J-prob-invfreq": {
+        "oof": 0.5171500970751542,
+        "dev": 0.6139564336372847
+      },
+      "J-prob-calib": {
+        "oof": 0.5367010190661643,
+        "dev": 0.4939297211764064
+      },
+      "J-prob-sharp+calib": {
+        "oof": 0.5333206449684721,
+        "dev": 0.5046052631578948
+      },
+      "J-prob-cost": {
+        "oof": 0.47959653139061376,
+        "dev": 0.512740201932472
+      },
+      "J-prob-calib(base-bias)": {
+        "oof": 0.5452540226044486,
+        "dev": 0.4939297211764064
+      },
+      "pair_joint_acc": 0.7902097902097902,
+      "correct_switch_rate": 0.0,
+      "false_switch_rate": 0.0
+    },
+    {
+      "kind": "flip_priority",
+      "policy_id": "illustrative-v1~flip_priority~483518",
+      "n_changed_dev": 3,
+      "states_changed": 137,
+      "I-hard-marg": {
+        "oof": 0.5179567353502444,
+        "dev": 0.5411469161469161
+      },
+      "J-hard-marg": {
+        "oof": 0.5519679382850738,
+        "dev": 0.5368129846606667
+      },
+      "J-prob-argmax": {
+        "oof": 0.4290347598573832,
+        "dev": 0.4096763163893321
+      },
+      "J-prob-invfreq": {
+        "oof": 0.5241511776370689,
+        "dev": 0.5434812695450993
+      },
+      "J-prob-calib": {
+        "oof": 0.5434659528479756,
+        "dev": 0.5739272520602444
+      },
+      "J-prob-sharp+calib": {
+        "oof": 0.5028765437312206,
+        "dev": 0.5250524109014675
+      },
+      "J-prob-cost": {
+        "oof": 0.4478204217010187,
+        "dev": 0.5379683318465656
+      },
+      "J-prob-calib(base-bias)": {
+        "oof": 0.5600377720295373,
+        "dev": 0.5196914700544465
+      },
+      "pair_joint_acc": 0.7342657342657343,
+      "correct_switch_rate": 0.0,
+      "false_switch_rate": 0.12857142857142856
+    },
+    {
+      "kind": "flip_priority",
+      "policy_id": "illustrative-v1~flip_priority~945092",
+      "n_changed_dev": 1,
+      "states_changed": 94,
+      "I-hard-marg": {
+        "oof": 0.5282569817164291,
+        "dev": 0.5230769230769231
+      },
+      "J-hard-marg": {
+        "oof": 0.5526861468051399,
+        "dev": 0.5177111269224454
+      },
+      "J-prob-argmax": {
+        "oof": 0.4254517653600222,
+        "dev": 0.4093915343915344
+      },
+      "J-prob-invfreq": {
+        "oof": 0.5171500970751542,
+        "dev": 0.6139564336372847
+      },
+      "J-prob-calib": {
+        "oof": 0.5367010190661643,
+        "dev": 0.4939297211764064
+      },
+      "J-prob-sharp+calib": {
+        "oof": 0.5333206449684721,
+        "dev": 0.5046052631578948
+      },
+      "J-prob-cost": {
+        "oof": 0.47959653139061376,
+        "dev": 0.512740201932472
+      },
+      "J-prob-calib(base-bias)": {
+        "oof": 0.5452540226044486,
+        "dev": 0.4939297211764064
+      },
+      "pair_joint_acc": 0.7902097902097902,
+      "correct_switch_rate": 0.0,
+      "false_switch_rate": 0.0
+    },
+    {
+      "kind": "add_exception",
+      "policy_id": "illustrative-v1~add_exception~282013",
+      "n_changed_dev": 0,
+      "states_changed": 166,
+      "I-hard-marg": {
+        "oof": 0.49233545635643367,
+        "dev": 0.5494830438378826
+      },
+      "J-hard-marg": {
+        "oof": 0.6021970034871462,
+        "dev": 0.5441460055096419
+      },
+      "J-prob-argmax": {
+        "oof": 0.4210272873194221,
+        "dev": 0.40719026548672566
+      },
+      "J-prob-invfreq": {
+        "oof": 0.5392755910690211,
+        "dev": 0.5464564057754508
+      },
+      "J-prob-calib": {
+        "oof": 0.543285990701727,
+        "dev": 0.5580953477660064
+      },
+      "J-prob-sharp+calib": {
+        "oof": 0.5334184133905204,
+        "dev": 0.553644240570846
+      },
+      "J-prob-cost": {
+        "oof": 0.4483443845407035,
+        "dev": 0.41801713319146616
+      },
+      "J-prob-calib(base-bias)": {
+        "oof": 0.502611243896887,
+        "dev": 0.5394507410636442
+      },
+      "pair_joint_acc": 0.7552447552447552,
+      "correct_switch_rate": null,
+      "false_switch_rate": 0.13986013986013987
+    },
+    {
+      "kind": "add_exception",
+      "policy_id": "illustrative-v1~add_exception~26586",
+      "n_changed_dev": 1,
+      "states_changed": 104,
+      "I-hard-marg": {
+        "oof": 0.5151187137512767,
+        "dev": 0.5494830438378826
+      },
+      "J-hard-marg": {
+        "oof": 0.5782519254611064,
+        "dev": 0.5441460055096419
+      },
+      "J-prob-argmax": {
+        "oof": 0.4239666089760966,
+        "dev": 0.4107142857142857
+      },
+      "J-prob-invfreq": {
+        "oof": 0.5341188570956905,
+        "dev": 0.565369510214871
+      },
+      "J-prob-calib": {
+        "oof": 0.5749078131553899,
+        "dev": 0.5120248297077565
+      },
+      "J-prob-sharp+calib": {
+        "oof": 0.5136967032967032,
+        "dev": 0.5227097130242826
+      },
+      "J-prob-cost": {
+        "oof": 0.425158153841952,
+        "dev": 0.5391530054644809
+      },
+      "J-prob-calib(base-bias)": {
+        "oof": 0.5745226803525503,
+        "dev": 0.5120248297077565
+      },
+      "pair_joint_acc": 0.7902097902097902,
+      "correct_switch_rate": 0.0,
+      "false_switch_rate": 0.0
+    },
+    {
+      "kind": "add_exception",
+      "policy_id": "illustrative-v1~add_exception~159932",
+      "n_changed_dev": 0,
+      "states_changed": 152,
+      "I-hard-marg": {
+        "oof": 0.5313990907217488,
+        "dev": 0.5494830438378826
+      },
+      "J-hard-marg": {
+        "oof": 0.5924462307627942,
+        "dev": 0.5441460055096419
+      },
+      "J-prob-argmax": {
+        "oof": 0.422484984984985,
+        "dev": 0.4093915343915344
+      },
+      "J-prob-invfreq": {
+        "oof": 0.5301020934536289,
+        "dev": 0.5480223677032188
+      },
+      "J-prob-calib": {
+        "oof": 0.5925106038742403,
+        "dev": 0.5355963878430731
+      },
+      "J-prob-sharp+calib": {
+        "oof": 0.5040591509241027,
+        "dev": 0.5462719298245614
+      },
+      "J-prob-cost": {
+        "oof": 0.46154496015591845,
+        "dev": 0.5391530054644809
+      },
+      "J-prob-calib(base-bias)": {
+        "oof": 0.5925106038742403,
+        "dev": 0.5355963878430731
+      },
+      "pair_joint_acc": 0.7902097902097902,
+      "correct_switch_rate": null,
+      "false_switch_rate": 0.006993006993006993
+    },
+    {
+      "kind": "add_exception",
+      "policy_id": "illustrative-v1~add_exception~783237",
+      "n_changed_dev": 0,
+      "states_changed": 242,
+      "I-hard-marg": {
+        "oof": 0.5159424369802718,
+        "dev": 0.5480769230769231
+      },
+      "J-hard-marg": {
+        "oof": 0.5527063884543574,
+        "dev": 0.5427111269224454
+      },
+      "J-prob-argmax": {
+        "oof": 0.42292369411013475,
+        "dev": 0.4093915343915344
+      },
+      "J-prob-invfreq": {
+        "oof": 0.5107417584875306,
+        "dev": 0.5473314031701468
+      },
+      "J-prob-calib": {
+        "oof": 0.460959323471312,
+        "dev": 0.5355963878430731
+      },
+      "J-prob-sharp+calib": {
+        "oof": 0.5268194193644,
+        "dev": 0.5212719298245614
+      },
+      "J-prob-cost": {
+        "oof": 0.46557240370627795,
+        "dev": 0.5430171331914662
+      },
+      "J-prob-calib(base-bias)": {
+        "oof": 0.5381333906734976,
+        "dev": 0.5355963878430731
+      },
+      "pair_joint_acc": 0.7902097902097902,
+      "correct_switch_rate": null,
+      "false_switch_rate": 0.006993006993006993
+    },
+    {
+      "kind": "add_exception",
+      "policy_id": "illustrative-v1~add_exception~822288",
+      "n_changed_dev": 0,
+      "states_changed": 14,
+      "I-hard-marg": {
+        "oof": 0.5164449841901458,
+        "dev": 0.5480769230769231
+      },
+      "J-hard-marg": {
+        "oof": 0.5823930128291416,
+        "dev": 0.5427111269224454
+      },
+      "J-prob-argmax": {
+        "oof": 0.4249776363144646,
+        "dev": 0.4093915343915344
+      },
+      "J-prob-invfreq": {
+        "oof": 0.5236981829116332,
+        "dev": 0.5455012046557399
+      },
+      "J-prob-calib": {
+        "oof": 0.49255609463969674,
+        "dev": 0.510596387843073
+      },
+      "J-prob-sharp+calib": {
+        "oof": 0.5308135412974122,
+        "dev": 0.5212719298245614
+      },
+      "J-prob-cost": {
+        "oof": 0.4266078291330817,
+        "dev": 0.5377402019324721
+      },
+      "J-prob-calib(base-bias)": {
+        "oof": 0.5792230041926506,
+        "dev": 0.510596387843073
+      },
+      "pair_joint_acc": 0.7902097902097902,
+      "correct_switch_rate": null,
+      "false_switch_rate": 0.0
+    },
+    {
+      "kind": "add_exception",
+      "policy_id": "illustrative-v1~add_exception~778301",
+      "n_changed_dev": 3,
+      "states_changed": 166,
+      "I-hard-marg": {
+        "oof": 0.6213880968340266,
+        "dev": 0.6153846153846154
+      },
+      "J-hard-marg": {
+        "oof": 0.6632477887397795,
+        "dev": 0.6045672168489747
+      },
+      "J-prob-argmax": {
+        "oof": 0.5666898695995174,
+        "dev": 0.5989010989010989
+      },
+      "J-prob-invfreq": {
+        "oof": 0.6512226512226512,
+        "dev": 0.7025465926874377
+      },
+      "J-prob-calib": {
+        "oof": 0.630123421056687,
+        "dev": 0.7534892937862185
+      },
+      "J-prob-sharp+calib": {
+        "oof": 0.6750855226555627,
+        "dev": 0.6093149540517961
+      },
+      "J-prob-cost": {
+        "oof": 0.6390142945971415,
+        "dev": 0.5998230549050222
+      },
+      "J-prob-calib(base-bias)": {
+        "oof": 0.6655259522976945,
+        "dev": 0.5950808980764783
+      },
+      "pair_joint_acc": 0.7412587412587412,
+      "correct_switch_rate": 0.3333333333333333,
+      "false_switch_rate": 0.17142857142857143
+    },
+    {
+      "kind": "add_exception",
+      "policy_id": "illustrative-v1~add_exception~157991",
+      "n_changed_dev": 1,
+      "states_changed": 162,
+      "I-hard-marg": {
+        "oof": 0.5140773551520296,
+        "dev": 0.5509074259074259
+      },
+      "J-hard-marg": {
+        "oof": 0.5714553258078293,
+        "dev": 0.5436955550591914
+      },
+      "J-prob-argmax": {
+        "oof": 0.42407904383792827,
+        "dev": 0.40719026548672566
+      },
+      "J-prob-invfreq": {
+        "oof": 0.5166854300347197,
+        "dev": 0.5544238293575665
+      },
+      "J-prob-calib": {
+        "oof": 0.5544559823350915,
+        "dev": 0.5111849452758543
+      },
+      "J-prob-sharp+calib": {
+        "oof": 0.5121077741011748,
+        "dev": 0.5314220183486239
+      },
+      "J-prob-cost": {
+        "oof": 0.43860053828997925,
+        "dev": 0.5405847728022884
+      },
+      "J-prob-calib(base-bias)": {
+        "oof": 0.5712710870581523,
+        "dev": 0.5111849452758543
+      },
+      "pair_joint_acc": 0.7832167832167832,
+      "correct_switch_rate": 0.0,
+      "false_switch_rate": 0.014084507042253521
+    },
+    {
+      "kind": "add_exception",
+      "policy_id": "illustrative-v1~add_exception~318132",
+      "n_changed_dev": 0,
+      "states_changed": 152,
+      "I-hard-marg": {
+        "oof": 0.5313990907217488,
+        "dev": 0.5494830438378826
+      },
+      "J-hard-marg": {
+        "oof": 0.5924462307627942,
+        "dev": 0.5441460055096419
+      },
+      "J-prob-argmax": {
+        "oof": 0.422484984984985,
+        "dev": 0.4093915343915344
+      },
+      "J-prob-invfreq": {
+        "oof": 0.5301020934536289,
+        "dev": 0.5480223677032188
+      },
+      "J-prob-calib": {
+        "oof": 0.5925106038742403,
+        "dev": 0.5355963878430731
+      },
+      "J-prob-sharp+calib": {
+        "oof": 0.5040591509241027,
+        "dev": 0.5462719298245614
+      },
+      "J-prob-cost": {
+        "oof": 0.46154496015591845,
+        "dev": 0.5391530054644809
+      },
+      "J-prob-calib(base-bias)": {
+        "oof": 0.5925106038742403,
+        "dev": 0.5355963878430731
+      },
+      "pair_joint_acc": 0.7902097902097902,
+      "correct_switch_rate": null,
+      "false_switch_rate": 0.006993006993006993
+    }
+  ],
+  "aggregate": {
+    "add_exception": {
+      "n_policies": 8,
+      "I-hard-marg|oof": [
+        0.5297631530884602,
+        0.036452374853829704
+      ],
+      "I-hard-marg|dev": [
+        0.5575472578496772,
+        0.021876779832660995
+      ],
+      "J-hard-marg|oof": [
+        0.5918929882881186,
+        0.03047110970688246
+      ],
+      "J-hard-marg|dev": [
+        0.551283630973953,
+        0.020147822029596526
+      ],
+      "J-prob-argmax|oof": [
+        0.4410792637659417,
+        0.04748991736638397
+      ],
+      "J-prob-argmax|dev": [
+        0.4326952566443717,
+        0.06282993724586046
+      ],
+      "J-prob-invfreq|oof": [
+        0.541993332216063,
+        0.04218279267962657
+      ],
+      "J-prob-invfreq|dev": [
+        0.5697092101584563,
+        0.05057960436039904
+      ],
+      "J-prob-calib|oof": [
+        0.5551637291385481,
+        0.052122607728968776
+      ],
+      "J-prob-calib|dev": [
+        0.556522495988516,
+        0.07604015593929897
+      ],
+      "J-prob-sharp+calib|oof": [
+        0.5375074594942473,
+        0.0530956228481614
+      ],
+      "J-prob-sharp+calib|dev": [
+        0.5440223306617242,
+        0.02741802835201346
+      ],
+      "J-prob-cost|oof": [
+        0.4707984405526216,
+        0.06526089397766939
+      ],
+      "J-prob-cost|dev": [
+        0.5320801640520196,
+        0.047399276392044457
+      ],
+      "J-prob-calib(base-bias)|oof": [
+        0.5770385707774891,
+        0.043883638255819084
+      ],
+      "J-prob-calib(base-bias)|dev": [
+        0.5343908706870032,
+        0.02578316724310558
+      ],
+      "pair_joint_acc": 0.7788461538461539,
+      "correct_switch_rate": 0.1111111111111111,
+      "false_switch_rate": 0.04329402991374823
+    },
+    "drop_rule": {
+      "n_policies": 8,
+      "I-hard-marg|oof": [
+        0.5158856279105679,
+        0.046926118163018955
+      ],
+      "I-hard-marg|dev": [
+        0.5355957072440761,
+        0.02044148169211749
+      ],
+      "J-hard-marg|oof": [
+        0.5743648395626048,
+        0.046895425445039586
+      ],
+      "J-hard-marg|dev": [
+        0.5271206834235056,
+        0.020613904958488985
+      ],
+      "J-prob-argmax|oof": [
+        0.4283342882781177,
+        0.07194841433474565
+      ],
+      "J-prob-argmax|dev": [
+        0.4251245422012374,
+        0.057198931102471144
+      ],
+      "J-prob-invfreq|oof": [
+        0.5034931572890954,
+        0.05873214946106905
+      ],
+      "J-prob-invfreq|dev": [
+        0.5490908987254681,
+        0.06353481643626652
+      ],
+      "J-prob-calib|oof": [
+        0.5316912752729288,
+        0.0583917779006539
+      ],
+      "J-prob-calib|dev": [
+        0.536290152959639,
+        0.03584356233730625
+      ],
+      "J-prob-sharp+calib|oof": [
+        0.5211025579152744,
+        0.06102531781814422
+      ],
+      "J-prob-sharp+calib|dev": [
+        0.5164761272382206,
+        0.018602939228679245
+      ],
+      "J-prob-cost|oof": [
+        0.44032946254123695,
+        0.06318268036188976
+      ],
+      "J-prob-cost|dev": [
+        0.5242496362866587,
+        0.027569945137015488
+      ],
+      "J-prob-calib(base-bias)|oof": [
+        0.5550029671634559,
+        0.0637996924005965
+      ],
+      "J-prob-calib(base-bias)|dev": [
+        0.507966389059789,
+        0.028434159127559713
+      ],
+      "pair_joint_acc": 0.7587412587412588,
+      "correct_switch_rate": 0.24118589743589744,
+      "false_switch_rate": 0.10407313265590475
+    },
+    "flip_priority": {
+      "n_policies": 8,
+      "I-hard-marg|oof": [
+        0.5256819201248829,
+        0.00446013750917713
+      ],
+      "I-hard-marg|dev": [
+        0.5275944213444214,
+        0.007824536522411355
+      ],
+      "J-hard-marg|oof": [
+        0.5525065946751234,
+        0.0003109934117958339
+      ],
+      "J-hard-marg|dev": [
+        0.5224865913570007,
+        0.008271347030388034
+      ],
+      "J-prob-argmax|oof": [
+        0.42634751398436244,
+        0.0015514821281672373
+      ],
+      "J-prob-argmax|dev": [
+        0.40946272989098387,
+        0.0001233142223166416
+      ],
+      "J-prob-invfreq|oof": [
+        0.5189003672156329,
+        0.0030315568102797464
+      ],
+      "J-prob-invfreq|dev": [
+        0.5963376426142384,
+        0.030516641219854694
+      ],
+      "J-prob-calib|oof": [
+        0.5383922525116172,
+        0.002929302254984065
+      ],
+      "J-prob-calib|dev": [
+        0.5139291038973659,
+        0.03463994699271697
+      ],
+      "J-prob-sharp+calib|oof": [
+        0.5257096196591593,
+        0.01318268253342253
+      ],
+      "J-prob-sharp+calib|dev": [
+        0.509717050093788,
+        0.008853874690433812
+      ],
+      "J-prob-cost|oof": [
+        0.471652503968215,
+        0.01375945911231508
+      ],
+      "J-prob-cost|dev": [
+        0.5190472344109954,
+        0.010924100697789554
+      ],
+      "J-prob-calib(base-bias)|oof": [
+        0.5489499599607208,
+        0.006401551282655226
+      ],
+      "J-prob-calib(base-bias)|dev": [
+        0.5003701583959164,
+        0.011155164487148999
+      ],
+      "pair_joint_acc": 0.7762237762237763,
+      "correct_switch_rate": 0.0,
+      "false_switch_rate": 0.03214285714285714
+    },
+    "shift_threshold": {
+      "n_policies": 8,
+      "I-hard-marg|oof": [
+        0.5058677085779621,
+        0.027506515294643992
+      ],
+      "I-hard-marg|dev": [
+        0.5316979923456484,
+        0.028734287520637627
+      ],
+      "J-hard-marg|oof": [
+        0.5631981482705054,
+        0.027902126584489182
+      ],
+      "J-hard-marg|dev": [
+        0.5304462650258229,
+        0.03264340782495053
+      ],
+      "J-prob-argmax|oof": [
+        0.4197551394883451,
+        0.02547635515972833
+      ],
+      "J-prob-argmax|dev": [
+        0.40288214245845677,
+        0.03281017113229973
+      ],
+      "J-prob-invfreq|oof": [
+        0.5018446772066245,
+        0.027105755796160515
+      ],
+      "J-prob-invfreq|dev": [
+        0.5359264342485419,
+        0.03877482419051555
+      ],
+      "J-prob-calib|oof": [
+        0.49518951587864984,
+        0.03253867648678714
+      ],
+      "J-prob-calib|dev": [
+        0.5286812411601085,
+        0.04649316276809929
+      ],
+      "J-prob-sharp+calib|oof": [
+        0.5088690948002896,
+        0.028801971169234025
+      ],
+      "J-prob-sharp+calib|dev": [
+        0.5095001387030081,
+        0.036324830758173006
+      ],
+      "J-prob-cost|oof": [
+        0.422674321503117,
+        0.01300977726551123
+      ],
+      "J-prob-cost|dev": [
+        0.5249722729436987,
+        0.027299646232486662
+      ],
+      "J-prob-calib(base-bias)|oof": [
+        0.5511879425098667,
+        0.026905596022389927
+      ],
+      "J-prob-calib(base-bias)|dev": [
+        0.5105533576348605,
+        0.03686412887841113
+      ],
+      "pair_joint_acc": 0.7447552447552447,
+      "correct_switch_rate": 0.11527777777777778,
+      "false_switch_rate": 0.08384357837848347
+    },
+    "swap_output": {
+      "n_policies": 8,
+      "I-hard-marg|oof": [
+        0.5348392841817569,
+        0.056069177928553
+      ],
+      "I-hard-marg|dev": [
+        0.5510550052060048,
+        0.040815499676200157
+      ],
+      "J-hard-marg|oof": [
+        0.5788810700395014,
+        0.05736358510516255
+      ],
+      "J-hard-marg|dev": [
+        0.5462986112379695,
+        0.042480455000409756
+      ],
+      "J-prob-argmax|oof": [
+        0.4485735873029649,
+        0.09556869261690452
+      ],
+      "J-prob-argmax|dev": [
+        0.4419068470727061,
+        0.07877933915715148
+      ],
+      "J-prob-invfreq|oof": [
+        0.537320438332916,
+        0.07182369226968778
+      ],
+      "J-prob-invfreq|dev": [
+        0.5697932722825355,
+        0.07923377141944554
+      ],
+      "J-prob-calib|oof": [
+        0.5700946844791241,
+        0.05727495670795112
+      ],
+      "J-prob-calib|dev": [
+        0.5708128426607033,
+        0.07982527268360771
+      ],
+      "J-prob-sharp+calib|oof": [
+        0.5484267740140572,
+        0.08174434250630638
+      ],
+      "J-prob-sharp+calib|dev": [
+        0.5506645152655292,
+        0.0471647009017197
+      ],
+      "J-prob-cost|oof": [
+        0.4782012574670217,
+        0.09336517626722488
+      ],
+      "J-prob-cost|dev": [
+        0.5443018189211125,
+        0.05401012590468389
+      ],
+      "J-prob-calib(base-bias)|oof": [
+        0.5704507423182713,
+        0.07563174898341185
+      ],
+      "J-prob-calib(base-bias)|dev": [
+        0.5452964167760039,
+        0.07420715710042376
+      ],
+      "pair_joint_acc": 0.7648601398601398,
+      "correct_switch_rate": 0.4583333333333333,
+      "false_switch_rate": 0.09695334147586177
+    },
+    "ALL": {
+      "n_policies": 40,
+      "I-hard-marg|oof": [
+        0.522407538776726,
+        0.03996640177812965
+      ],
+      "I-hard-marg|dev": [
+        0.5406980767979656,
+        0.02870239601205489
+      ],
+      "J-hard-marg|oof": [
+        0.5721687281671708,
+        0.04025635703470685
+      ],
+      "J-hard-marg|dev": [
+        0.5355271564036503,
+        0.029665789844082566
+      ],
+      "J-prob-argmax|oof": [
+        0.43281795856394645,
+        0.05960837113924002
+      ],
+      "J-prob-argmax|dev": [
+        0.4224143036535512,
+        0.05575711034112252
+      ],
+      "J-prob-invfreq|oof": [
+        0.5207103944520662,
+        0.05003177035183353
+      ],
+      "J-prob-invfreq|dev": [
+        0.564171491605848,
+        0.059042106593042175
+      ],
+      "J-prob-calib|oof": [
+        0.5381062914561736,
+        0.0522904010479642
+      ],
+      "J-prob-calib|dev": [
+        0.5412471673332664,
+        0.06137865500680769
+      ],
+      "J-prob-sharp+calib|oof": [
+        0.5283231011766055,
+        0.05505387137744462
+      ],
+      "J-prob-sharp+calib|dev": [
+        0.526076032392454,
+        0.03544406553554918
+      ],
+      "J-prob-cost|oof": [
+        0.45673119720644245,
+        0.06266905526746194
+      ],
+      "J-prob-cost|dev": [
+        0.5289302253228969,
+        0.03786805633230851
+      ],
+      "J-prob-calib(base-bias)|oof": [
+        0.5605260365459607,
+        0.05119394550836109
+      ],
+      "J-prob-calib(base-bias)|dev": [
+        0.5197154385107146,
+        0.04456311363957822
+      ],
+      "pair_joint_acc": 0.7646853146853146,
+      "correct_switch_rate": 0.17984977984977984,
+      "false_switch_rate": 0.07206138791337106
+    }
+  },
+  "seconds": 49.5
+}
