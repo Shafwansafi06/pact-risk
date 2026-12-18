@@ -1,0 +1,18 @@
+{
+  "id": "E003-claude-stageA",
+  "date": "2026-12-17",
+  "question": "Integration check of the Claude risk + Direct calls (subscription backend)",
+  "estimator": "Claude Opus 5.5, effort high, prompt v0.3.2",
+  "split": "train pilot sample",
+  "n": 10,
+  "findings_positive": [
+    "0 failures after schema reorder (A10) and cache-key fix (A11)"
+  ],
+  "findings_negative": [
+    "n=10 is not evidence; first prompt version failed on AGENTRISK-285 (structured-output retries)"
+  ],
+  "artifacts": [
+    "runs/pilot_A_20261217-163643.json",
+    "PROPOSAL_v0.3.md#16"
+  ]
+}

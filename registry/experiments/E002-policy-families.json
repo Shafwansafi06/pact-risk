@@ -1,0 +1,18 @@
+{
+  "id": "E002-policy-families",
+  "date": "2026-12-17",
+  "question": "Does the pipeline follow unseen policies (40 mutated, non-equivalent policies)?",
+  "estimator": "TF-IDF+LR",
+  "split": "train OOF; silver labels per mutated policy",
+  "n": 568,
+  "findings_positive": [
+    "Compiled-policy execution adapts with no retraining; per-policy decision rules fixed audit A2"
+  ],
+  "findings_negative": [
+    "Correct-switch rate only 0.18 with the weak estimator"
+  ],
+  "artifacts": [
+    "runs/families_tfidf_20261217-160832.json",
+    "PROPOSAL_v0.3.md#7.2"
+  ]
+}

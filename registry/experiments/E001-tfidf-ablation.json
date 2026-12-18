@@ -1,0 +1,20 @@
+{
+  "id": "E001-tfidf-ablation",
+  "date": "2026-12-17",
+  "question": "Do joint estimation, probabilistic execution and decision calibration improve ST3 macro-F1 (E1-E6)?",
+  "estimator": "TF-IDF+LR, grouped 5-fold OOF, seeds 42/123/2027",
+  "split": "train OOF (568 items, 302 groups); silver ST3",
+  "n": 568,
+  "findings_positive": [
+    "Calibrated decision rule E6 - E4: +0.067 [+0.019, +0.109]",
+    "Joint vs independent (hard): +0.066 OOF"
+  ],
+  "findings_negative": [
+    "Probabilistic argmax vs hard (joint): -0.157 [-0.236, -0.059]; recall 0 on Approval and Seek",
+    "Earlier pipeline 0.611 figure was an artefact of bias reuse (audit A1) and is withdrawn"
+  ],
+  "artifacts": [
+    "runs/ablation_tfidf_20261217-160736.json",
+    "PROPOSAL_v0.3.md#7.1"
+  ]
+}

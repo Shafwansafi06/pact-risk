@@ -41,7 +41,7 @@ Set `PYTHONIOENCODING=utf-8` on Windows.
 | `registry/frozen/E007_selection.json` | (created by `pact.crossmodel select`) the selected arm, model id, θ/α, prompt hashes and code hash |
 
 Later experiments call `registry.check_frozen` and stop if they do not reproduce the frozen predictions exactly.
-`registry/experiments.jsonl` is append-only; each entry lists positive and negative findings, the split, n and its artefacts.
+`registry/experiments/` holds one write-once file per experiment (E0xx shared, E1xx Shafwan, E2xx Harsh, E3xx Dishank); each entry lists positive and negative findings, the split, n and its artefacts.
 
 ## 5. Command sequence
 ```

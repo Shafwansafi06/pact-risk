@@ -1,0 +1,25 @@
+{
+  "id": "E007a-crossmodel-protocol",
+  "date": "2026-12-18",
+  "question": "Cross-model predicate verification: protocol freeze and Claude self-verification reference (non-Claude models pending credentials)",
+  "split": "train: Stage C sample (150 groups) for exploration; 152 untouched groups (370 items) reserved for one confirmation",
+  "n": 150,
+  "status": "exploration infrastructure complete; 0 of 4 non-Claude models run",
+  "findings_positive": [
+    "Claude self-verification reference: pooled predicate accuracy 0.886 -> 0.891, error phi 0.56, P(verifier wrong | first pass wrong) 0.60, which sets the bar for cross-model verifiers",
+    "Harness reproduces E006 exactly; positive control (perfect simulated verifier) is selected and frozen; double freeze refused",
+    "A13 fixed: process-tree kill on timeout, tested with a hung grandchild",
+    "Nemotron 3.5 Decision 8B id verified from NVIDIA's public model list: nvidia/nemotron-3.5-decision-8b"
+  ],
+  "findings_negative": [
+    "No non-Claude model evaluated yet: NVIDIA_API_KEY and OPENAI_API_KEY unset, no local Qwen/Nemotron server",
+    "Confirmation set has only 2 Seek Information items, so Seek F1 there is uninformative",
+    "GPT-6 Astra/Sol and Qwen3.8-27B model ids still unknown (not guessed)"
+  ],
+  "artifacts": [
+    "runs/crossmodel_explore_20261218-151712.json",
+    "src/pact/crossmodel.py",
+    "PROPOSAL_v0.3.md#21",
+    "REPRODUCIBILITY.md"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "E004-claude-stageB",
+  "date": "2026-12-17",
+  "question": "Symbolic vs Direct vs ensemble with Claude risk estimates",
+  "estimator": "Claude Opus 5.5",
+  "split": "train pilot sample",
+  "n": 50,
+  "findings_positive": [
+    "Ensemble - Direct +0.239 [+0.09, +0.38]",
+    "Claude MAE 0.30, ST2a Jaccard 0.81"
+  ],
+  "findings_negative": [
+    "Ensemble - Symbolic +0.102 [+0.021, +0.236] did NOT replicate at n=150 (E005)",
+    "Joint coupling and bias tuning did not help Claude"
+  ],
+  "artifacts": [
+    "runs/pilot_B_20261217-165437.json",
+    "PROPOSAL_v0.3.md#17"
+  ]
+}

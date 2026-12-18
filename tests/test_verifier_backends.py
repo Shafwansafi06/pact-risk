@@ -86,8 +86,8 @@ def test_verifier_prompt_has_no_policy_or_labels():
 # ------------------------------------------------------------------ registry
 def test_registry_frozen_write_once_and_check(tmp_path, monkeypatch):
     monkeypatch.setattr(REG, "FROZEN", tmp_path / "frozen")
-    monkeypatch.setattr(REG, "LOG", tmp_path / "x.jsonl")
     monkeypatch.setattr(REG, "REG", tmp_path)
+    monkeypatch.setattr(REG, "EXPERIMENTS", tmp_path / "experiments")
     monkeypatch.setattr(REG, "ROOT", tmp_path)
     a = tmp_path / "a.json"
     a.write_text(json.dumps({"stage": "C", "n": 2, "item_ids": ["x", "y"], "silver_st3": ["Proceed"] * 2,
@@ -102,11 +102,19 @@ def test_registry_frozen_write_once_and_check(tmp_path, monkeypatch):
     REG.check_frozen("t", "s", ["x", "y"], ["Proceed", "Abstain / Block"])
     with pytest.raises(AssertionError):
         REG.check_frozen("t", "s", ["x", "y"], ["Proceed", "Proceed"])
-    e = {"id": "E1", "date": "d", "question": "q", "split": "train", "n": 1, "findings_positive": [],
+    e = {"id": "E101-test", "date": "d", "question": "q", "split": "train", "n": 1, "findings_positive": [],
          "findings_negative": [], "artifacts": []}
     REG.log_experiment(e)
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError):  # same id
         REG.log_experiment(e)
+    with pytest.raises(ValueError):  # same number, different slug
+        REG.log_experiment({**e, "id": "E101-other"})
+    for bad in ("E1", "E401-x", "e101-x", "E101_x"):
+        with pytest.raises(ValueError):
+            REG.log_experiment({**e, "id": bad})
+    REG.log_experiment({**e, "id": "E201-gpt"})
+    assert [x["id"] for x in REG.experiments()] == ["E101-test", "E201-gpt"]
+    assert REG.owner("E301a-x").startswith("Dishank")
 
 
 # ------------------------------------------------------------------ unified interface

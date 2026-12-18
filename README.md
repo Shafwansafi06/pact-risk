@@ -8,7 +8,7 @@
 >   apart from a few clearly labelled early TF-IDF dev diagnostics.
 > * Nothing has been submitted to Codabench.
 > * The full research plan and every result are in [`PROPOSAL_v0.3.md`](PROPOSAL_v0.3.md). How to rebuild every number is in
->   [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md), and the experiment log is in [`registry/experiments.jsonl`](registry/experiments.jsonl).
+>   [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md), and the experiment log is in [`registry/experiments/`](registry/experiments/) (one file per experiment).
 
 ---
 
@@ -482,7 +482,7 @@ PROPOSAL_v0.3.md          research plan, every result, audit log (A1-A13), decis
 REPRODUCIBILITY.md        data pins, item sets, caching, frozen artefacts, command order
 configs/models.json       model registry for the unified backend (no keys)
 policies/                 ST3 dev policy: text (.md) and compiled DSL (.json)
-registry/                 experiments.jsonl (append-only), frozen/ (write-once baselines)
+registry/                 experiments/ (one file per experiment), frozen/ (write-once baselines)
 runs/                     result JSONs and logs of every experiment; llm_cache/ (418 Claude outputs) and
                           cache/ (TF-IDF OOF marginals) for call-free reproduction; no dev oracle
 scripts/fetch_data.py     pinned, hash-verified dataset download

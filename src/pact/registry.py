@@ -3,8 +3,10 @@
   python -m pact.registry freeze --name stageC_baselines --analysis runs/pilot_analysis_C_<ts>.json
   python -m pact.registry list
 
-* ``registry/experiments.jsonl``  one JSON object per experiment, append-only. Every entry has
-  positive AND negative findings, the data split, n, and the artifacts it came from.
+* ``registry/experiments/<id>.json``  one file per experiment, created once and never edited.
+  Every entry has positive AND negative findings, the data split, n, and the artifacts it came
+  from. One file each (not one shared log) so parallel branches never conflict on the registry.
+  IDs are ``E<3 digits><optional letter>-<slug>``; the hundreds digit names the owner (OWNERS).
 * ``registry/frozen/<name>.json``  per-item predictions and metrics of a configuration set,
   with hashes of the code, policy and model outputs that produced them. Write-once: freezing
   an existing name is refused, and later experiments must reproduce the frozen predictions
@@ -15,6 +17,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import time
 from pathlib import Path
 
@@ -22,7 +25,10 @@ from .data import ROOT
 
 REG = ROOT / "registry"
 FROZEN = REG / "frozen"
-LOG = REG / "experiments.jsonl"
+EXPERIMENTS = REG / "experiments"
+ID_RE = re.compile(r"^E(\d)\d\d[a-z]?-[A-Za-z0-9][A-Za-z0-9-]*$")
+OWNERS = {"0": "shared (before the split)", "1": "Shafwan (Claude)", "2": "Harsh (GPT long runs)",
+          "3": "Dishank (policy language and NLP)"}
 
 
 def _sha(path: Path) -> str:
@@ -76,16 +82,31 @@ def check_frozen(name: str, config: str, item_ids, labels) -> None:
         raise AssertionError(f"{name}/{config}: {bad} predictions differ from the frozen baseline")
 
 
-def log_experiment(entry: dict) -> None:
+def owner(exp_id: str) -> str:
+    m = ID_RE.match(exp_id)
+    if not m or m.group(1) not in OWNERS:
+        raise ValueError(f"bad experiment id {exp_id!r}: use E<3 digits>[letter]-<slug>, "
+                         f"E1xx Shafwan, E2xx Harsh, E3xx Dishank")
+    return OWNERS[m.group(1)]
+
+
+def log_experiment(entry: dict) -> Path:
     for k in ("id", "date", "question", "split", "n", "findings_positive", "findings_negative", "artifacts"):
         if k not in entry:
             raise ValueError(f"registry entry needs '{k}'")
-    REG.mkdir(parents=True, exist_ok=True)
-    existing = {json.loads(l)["id"] for l in LOG.read_text(encoding="utf-8").splitlines() if l.strip()} if LOG.exists() else set()
-    if entry["id"] in existing:
-        raise ValueError(f"registry already has {entry['id']}; entries are append-only")
-    with LOG.open("a", encoding="utf-8") as fh:
-        fh.write(json.dumps(entry, ensure_ascii=False) + "\n")
+    owner(entry["id"])
+    num = entry["id"].split("-", 1)[0]
+    EXPERIMENTS.mkdir(parents=True, exist_ok=True)
+    if any(p.name.split("-", 1)[0] == num for p in EXPERIMENTS.glob("E*.json")):
+        raise ValueError(f"registry already has an entry numbered {num}; entries are never edited, use a new id")
+    out = EXPERIMENTS / f"{entry['id']}.json"
+    with out.open("x", encoding="utf-8") as fh:  # exclusive create: never overwrite
+        fh.write(json.dumps(entry, indent=2, ensure_ascii=False) + "\n")
+    return out
+
+
+def experiments() -> list[dict]:
+    return [json.loads(p.read_text(encoding="utf-8")) for p in sorted(EXPERIMENTS.glob("E*.json"))]
 
 
 def main(argv=None):
@@ -100,9 +121,8 @@ def main(argv=None):
     if a.cmd == "freeze":
         print("wrote", freeze(a.name, a.analysis.resolve(), a.note))
     else:
-        for l in LOG.read_text(encoding="utf-8").splitlines() if LOG.exists() else []:
-            e = json.loads(l)
-            print(f"{e['id']:28s} {e['date']}  n={e['n']:<5} {e['question'][:70]}")
+        for e in experiments():
+            print(f"{e['id']:32s} {e['date']}  {owner(e['id']).split(' ')[0]:8s} n={e['n']:<5} {e['question'][:60]}")
 
 
 if __name__ == "__main__":

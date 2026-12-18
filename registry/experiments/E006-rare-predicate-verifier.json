@@ -1,0 +1,40 @@
+{
+  "id": "E006-rare-predicate-verifier",
+  "date": "2026-12-18",
+  "question": "Does a predicate-targeted second Claude call on rare-output candidates improve ST3 over the frozen Symbolic baseline?",
+  "estimator": "Claude Opus 5.5 first pass + verifier prompt rv0.1 (policy-derived predicates, no policy/labels shown)",
+  "split": "train pilot sample (Stage C, one item per scenario group); nested 5-fold CV x 3 seeds; no dev",
+  "n": 150,
+  "baseline": "registry/frozen/stageC_baselines.json (claude-indep-hard, reproduced exactly)",
+  "preregistered": {
+    "theta": 0.1,
+    "alpha": 0.5
+  },
+  "cost": {
+    "verifier_calls": 99,
+    "notional_usd": 4.31,
+    "usd_per_call": 0.044,
+    "p50_secs": 10.5
+  },
+  "findings_positive": [
+    "Oracle-predicate upper bound on triggered items: +0.180 [+0.093, +0.285], so the trigger targets the right items",
+    "Verifier severity-band accuracy 0.75 vs 0.64 first pass (19/28 disagreements right)",
+    "Policy-derived predicate questions, frozen-baseline check and per-arm cost/latency all work as designed"
+  ],
+  "findings_negative": [
+    "Preregistered verifier - Symbolic: -0.025 [-0.081, +0.000]",
+    "Nested (theta, alpha) - Symbolic: -0.009 [-0.082, +0.060]; held-out 0.720/0.727/0.727 over 3 fold seeds",
+    "Approval F1 falls 0.44 -> 0.35 under the preregistered setting",
+    "Verifier no better on policy-critical drivers (Authorization 0.70 vs 0.74; Insufficient Grounding 0.84 vs 0.88): correlated errors",
+    "Exploratory severity-only fusion: -0.004 [-0.074, +0.067]",
+    "Adds nothing to the w=.5 ensemble (+0.000)",
+    "Post-hoc all-candidates alpha=1: +0.027 [-0.057, +0.119], not significant and not preregistered"
+  ],
+  "decision": "Verifier not adopted; competition configuration unchanged (Symbolic primary, w=.5 ensemble secondary)",
+  "artifacts": [
+    "runs/verifier_eval_C_20261218-130731.json",
+    "runs/verifier_C_call.log",
+    "runs/verifier_C_call2.log",
+    "PROPOSAL_v0.3.md#19"
+  ]
+}
