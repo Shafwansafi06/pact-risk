@@ -1,6 +1,6 @@
 .venv/
-runs/llm_cache/
-runs/cache/
+# runs/llm_cache/ (Claude outputs) and runs/cache/ (TF-IDF OOF marginals) ARE committed:
+# collaborators reproduce every analysis from them without new model calls.
 __pycache__/
 *.egg-info/
 .env

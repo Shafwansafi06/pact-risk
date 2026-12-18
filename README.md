@@ -444,10 +444,13 @@ Rules for model access:
 * Model ids and prices are never guessed. An unset id fails loudly, and an unknown price is logged as "unknown", not $0.
 * Runs of unpriced models require `--max-calls`.
 
-### Caching
+### Caching (included)
 * Every model response is cached in `runs/llm_cache/`, keyed by backend, model, parameters, prompt version, prompts and schema.
-* The cache is **not** in this repository. A fresh clone therefore re-calls the models to rebuild Claude results.
-* Analyses that only read the cache will report missing items until then.
+* **The cache is committed:** 418 Claude Opus 5.5 outputs (Stage A–C risk + Direct, E006 verifier). `runs/cache/` holds the TF-IDF out-of-fold marginals.
+* After `python scripts/fetch_data.py`, every Claude analysis reproduces from the cache with **no model calls and no usage**:
+  `python -m pact.pilot_analysis --stage C`, `python -m pact.verifier_eval --stage C`, `python -m pact.crossmodel explore`.
+* New calls add new cache files. Commit them so collaborators share them, and **never edit or delete existing ones**: the frozen baselines depend on them.
+* The cached rationales paraphrase AgentRisk trajectories, so keep the repository private while the dataset has no stated license.
 
 ---
 
@@ -480,7 +483,8 @@ REPRODUCIBILITY.md        data pins, item sets, caching, frozen artefacts, comma
 configs/models.json       model registry for the unified backend (no keys)
 policies/                 ST3 dev policy: text (.md) and compiled DSL (.json)
 registry/                 experiments.jsonl (append-only), frozen/ (write-once baselines)
-runs/                     result JSONs and logs of every experiment (no model outputs, no dev oracle)
+runs/                     result JSONs and logs of every experiment; llm_cache/ (418 Claude outputs) and
+                          cache/ (TF-IDF OOF marginals) for call-free reproduction; no dev oracle
 scripts/fetch_data.py     pinned, hash-verified dataset download
 src/pact/                 the package (see section 3)
 tests/                    54 tests: metrics, policy semantics, exhaustive reference check,

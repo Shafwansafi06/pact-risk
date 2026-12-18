@@ -22,7 +22,8 @@ Set `PYTHONIOENCODING=utf-8` on Windows.
 ## 3. Model calls and caching
 * All model calls go through `pact.backends` (or the original `estimators.llm` classes, which share their cache keys).
   Outputs are cached in `runs/llm_cache/` under sha256(backend, model, effort/params, prompt version, task tag,
-  system prompt, user prompt, schema). The cache is **not** in version control; rerunning without it repeats the calls.
+  system prompt, user prompt, schema). The cache **is in version control** (418 Claude outputs), so every Claude analysis
+  reproduces without model calls once the data is fetched. Append new entries; never edit or delete existing ones.
 * Claude: `claude -p` on the Claude subscription (`ANTHROPIC_API_KEY`/`ANTHROPIC_AUTH_TOKEN` are removed from the child
   environment); the cost recorded is notional (API-equivalent).
 * Other models: `configs/models.json`. Keys come only from the environment variables it names; they are never
