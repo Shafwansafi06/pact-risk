@@ -1,0 +1,26 @@
+{
+  "id": "E005-claude-stageC",
+  "date": "2026-12-17",
+  "question": "Replicate E004 at n=150; choose the competition configuration",
+  "estimator": "Claude Opus 5.5",
+  "split": "train pilot sample (one item per scenario group)",
+  "n": 150,
+  "findings_positive": [
+    "Symbolic (indep, hard) - Direct: +0.230 [+0.097, +0.354]",
+    "Ensemble w=.5 halves under-intervention 0.07 -> 0.03 at equal macro-F1",
+    "Claude symbolic - TF-IDF symbolic: +0.216 [+0.069, +0.374]"
+  ],
+  "findings_negative": [
+    "Ensemble - Symbolic: +0.004 [-0.102, +0.103] (Stage B gain not replicated)",
+    "Probabilistic argmax - hard: -0.075 [-0.167, +0.018]",
+    "Inverse-frequency - hard: -0.134 [-0.242, -0.021]",
+    "Joint - independent: +0.008 (no material gain)",
+    "Approval F1 0.44 (n=9) and Seek F1 0.67 (n=5) remain the bottleneck"
+  ],
+  "frozen": "registry/frozen/stageC_baselines.json",
+  "artifacts": [
+    "runs/pilot_analysis_C_20261217-221139.json",
+    "registry/frozen/stageC_baselines.json",
+    "PROPOSAL_v0.3.md#18"
+  ]
+}
