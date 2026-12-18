@@ -113,33 +113,28 @@ def _cached(direct, e, text) -> bool:
     return (direct.cache_dir / f"{h}.json").exists()
 
 
-def cmd_call(args):
-    pr, items = _prereg()
-    direct = L.LLMDirectIntervention(workers=1, backend="claude-code")
-    todo = [(r, e) for r in pr["policies"] for e in items if not _cached(direct, e, r["text"])]
-    print(f"{len(todo)} Direct calls not yet cached (of {len(items) * len(pr['policies'])}); "
-          f"this run: up to {args.max_calls} calls, notional cap ${args.cap_usd:.2f}, {args.workers} workers")
-    if args.dry_run or not todo:
-        return
-    todo = todo[:args.max_calls]
-    spent, done, failed, t0 = 0.0, 0, [], time.time()
-    log = OUT / f"families_direct_calls_{time.strftime('%Y%m%d-%H%M%S')}.jsonl"
-    stop = False
+LIMIT_MARKERS = ("hit your", "usage limit", "out of usage credits", "api_error=429", "rate limit")
 
-    def one(r, e):
-        return direct.predict([e], r["text"])[1][0]
 
+def _is_limit(msg: str) -> bool:
+    m = msg.lower()
+    return any(k in m for k in LIMIT_MARKERS)
+
+
+def _batch(args, pr, items, direct, log):
+    """One pass. Returns (done, failed, spent, hit_limit). Item-major order, so a partial run
+    leaves complete items (all policies) to analyse."""
+    todo = [(r, e) for e in items for r in pr["policies"] if not _cached(direct, e, r["text"])][:args.max_calls]
+    spent, done, failed, t0, stop, hit = 0.0, 0, [], time.time(), False, False
     with ThreadPoolExecutor(args.workers) as ex, log.open("a", encoding="utf-8") as fh:
-        pending = {}
-        it = iter(todo)
+        pending, it = {}, iter(todo)
 
         def submit():
             try:
                 r, e = next(it)
             except StopIteration:
-                return False
-            pending[ex.submit(one, r, e)] = (r, e)
-            return True
+                return
+            pending[ex.submit(lambda: direct.predict([e], r["text"])[1][0])] = (r, e)
 
         for _ in range(args.workers):
             submit()
@@ -155,19 +150,53 @@ def cmd_call(args):
                 fh.write(json.dumps({"policy": r["kind"], "id": e.example_id, "usd": round(c, 5),
                                      "secs": u.get("secs"), "in": u.get("input"), "out": u.get("output")}) + "\n")
             except Exception as err:  # noqa: BLE001 - a failed call is logged, never cached
-                failed.append((r["kind"], e.example_id, str(err)[:200]))
-                fh.write(json.dumps({"policy": r["kind"], "id": e.example_id, "error": str(err)[:300]}) + "\n")
+                msg = str(err)
+                failed.append((r["kind"], e.example_id, msg[:200]))
+                fh.write(json.dumps({"policy": r["kind"], "id": e.example_id, "error": msg[:300]}) + "\n")
+                if _is_limit(msg) and not stop:
+                    print(f"usage limit reached: {msg[:160]}", flush=True)
+                    stop = hit = True
             fh.flush()
             if done and done % 25 == 0:
                 print(f"  {done} done, {len(failed)} failed, notional ${spent:.2f}, {time.time() - t0:.0f}s", flush=True)
             if spent >= args.cap_usd and not stop:
-                print(f"notional cap reached (${spent:.2f}); finishing in-flight calls")
+                print(f"notional cap reached (${spent:.2f}); finishing in-flight calls", flush=True)
                 stop = True
             if not stop:
                 submit()
-    print(f"finished: {done} calls, {len(failed)} failed, notional ${spent:.2f}, {time.time() - t0:.0f}s; log {log}")
-    for f in failed[:10]:
-        print("  failed", f)
+    return done, failed, spent, hit
+
+
+def cmd_call(args):
+    pr, items = _prereg()
+    direct = L.LLMDirectIntervention(workers=1, backend="claude-code")
+    remaining = lambda: sum(not _cached(direct, e, r["text"]) for e in items for r in pr["policies"])
+    print(f"{remaining()} Direct calls not yet cached (of {len(items) * len(pr['policies'])}); "
+          f"per pass: up to {args.max_calls} calls, notional cap ${args.cap_usd:.2f}, {args.workers} workers; "
+          f"wait on usage limit: {args.wait_on_limit}", flush=True)
+    if args.dry_run:
+        return
+    log = OUT / f"families_direct_calls_{time.strftime('%Y%m%d-%H%M%S')}.jsonl"
+    total_spent, deadline = 0.0, time.time() + args.max_hours * 3600
+    while remaining():
+        done, failed, spent, hit = _batch(args, pr, items, direct, log)
+        total_spent += spent
+        print(f"pass: {done} calls, {len(failed)} failed, notional ${spent:.2f} (total ${total_spent:.2f}); "
+              f"{remaining()} left", flush=True)
+        if not hit:
+            if failed and not done:
+                print("only failures, none of them usage limits: stopping", flush=True)
+                break
+            if not failed or args.max_calls <= done + len(failed):
+                break
+            continue  # retry the transient failures once more in a new pass
+        if not args.wait_on_limit or time.time() + args.limit_wait > deadline:
+            print("stopping at the usage limit; rerun the same command to resume from the cache", flush=True)
+            break
+        print(f"waiting {args.limit_wait // 60} min for the usage window to reset "
+              f"({time.strftime('%H:%M')})", flush=True)
+        time.sleep(args.limit_wait)
+    print(f"finished; {remaining()} calls left; log {log}", flush=True)
 
 
 def cmd_analyse(args):
@@ -304,6 +333,9 @@ def main(argv=None):
     c.add_argument("--cap-usd", type=float, default=40.0)
     c.add_argument("--workers", type=int, default=3)
     c.add_argument("--dry-run", action="store_true")
+    c.add_argument("--wait-on-limit", action="store_true", help="sleep and resume when the subscription limit hits")
+    c.add_argument("--limit-wait", type=int, default=1800, help="seconds between resume attempts")
+    c.add_argument("--max-hours", type=float, default=30.0)
     a = sub.add_parser("analyse")
     a.add_argument("--boot", type=int, default=5000)
     args = ap.parse_args(argv)

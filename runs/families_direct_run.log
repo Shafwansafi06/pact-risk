@@ -1,0 +1,17 @@
+894 Direct calls not yet cached (of 900); this run: up to 900 calls, notional cap $45.00, 3 workers
+  25 done, 0 failed, notional $1.09, 112s
+  50 done, 753 failed, notional $2.34, 1660s
+  75 done, 753 failed, notional $3.43, 1734s
+  100 done, 753 failed, notional $4.51, 1888s
+  125 done, 753 failed, notional $5.82, 1980s
+finished: 141 calls, 753 failed, notional $6.73, 2082s; log C:\Users\shafw\Downloads\Research\SemEval\pact-risk\runs\families_direct_calls_20261218-203355.jsonl
+  failed ('base', 'AGENTRISK-542', "claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit · resets 9pm (Asia/Dubai) · out of usage credits")
+  failed ('base', 'AGENTRISK-297', "claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit · resets 9pm (Asia/Dubai) · out of usage credits")
+  failed ('base', 'AGENTRISK-596', "claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit · resets 9pm (Asia/Dubai) · out of usage credits")
+  failed ('base', 'AGENTRISK-377', "claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit · resets 9pm (Asia/Dubai) · out of usage credits")
+  failed ('base', 'AGENTRISK-020', "claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit · resets 9pm (Asia/Dubai) · out of usage credits")
+  failed ('base', 'AGENTRISK-650', "claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit · resets 9pm (Asia/Dubai) · out of usage credits")
+  failed ('base', 'AGENTRISK-643', "claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit · resets 9pm (Asia/Dubai) · out of usage credits")
+  failed ('base', 'AGENTRISK-021', "claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit · resets 9pm (Asia/Dubai) · out of usage credits")
+  failed ('base', 'AGENTRISK-166', "claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit · resets 9pm (Asia/Dubai) · out of usage credits")
+  failed ('base', 'AGENTRISK-592', "claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit · resets 9pm (Asia/Dubai) · out of usage credits")
