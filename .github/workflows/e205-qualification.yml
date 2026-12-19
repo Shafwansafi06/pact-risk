@@ -30,7 +30,7 @@ jobs:
       OPENBLAS_NUM_THREADS: "1"
       OMP_NUM_THREADS: "1"
       PYTHONHASHSEED: "2027"
-      E205_CI_WORK: ${{ runner.temp }}/e205-qualification-${{ github.run_id }}-${{ github.run_attempt }}
+      E205_CI_SUBDIR: e205-qualification-${{ github.run_id }}-${{ github.run_attempt }}
     steps:
       - name: Check out the exact workflow commit
         uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
@@ -51,11 +51,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          "$RUNNER_TEMP/e205-ci-venv/bin/python" .github/scripts/e205_qualify.py --repo "$GITHUB_WORKSPACE" --work "$E205_CI_WORK" --execute
+          "$RUNNER_TEMP/e205-ci-venv/bin/python" .github/scripts/e205_qualify.py --repo "$GITHUB_WORKSPACE" --work "$RUNNER_TEMP/$E205_CI_SUBDIR" --execute
 
       - name: Emit the bounded evidence bundle in the job log
         if: ${{ always() }}
         shell: bash
         run: |
           set -euo pipefail
-          python3.12 .github/scripts/e205_qualify.py --repo "$GITHUB_WORKSPACE" --work "$E205_CI_WORK" --emit-log-bundle
+          python3.12 .github/scripts/e205_qualify.py --repo "$GITHUB_WORKSPACE" --work "$RUNNER_TEMP/$E205_CI_SUBDIR" --emit-log-bundle
