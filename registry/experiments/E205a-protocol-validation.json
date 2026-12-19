@@ -1,0 +1,26 @@
+{
+  "id": "E205a-protocol-validation",
+  "date": "2026-12-19",
+  "owner": "Harsh",
+  "question": "Can E205 enforce independent selection, frozen provenance and resumable once-only confirmation?",
+  "split": "Synthetic fixture: 20 exploration groups and 8 confirmation examples; E005/E006 cache-only unchanged",
+  "n": 20,
+  "status": "simulated protocol validation; no live inference or real selection",
+  "findings_positive": [
+    "75 existing and new tests passed with live inference blocked",
+    "Synthetic reserve-label perturbation left the trigger and selection unchanged",
+    "Synthetic protocol refused incomplete coverage, resumed, finalized once and rejected drift",
+    "Historical E005 matched all 2,850 predictions; E006 matched 99/99 verifier responses and reported scientific results"
+  ],
+  "findings_negative": [
+    "The historical 370-item complement is exposed and ineligible as a fresh E205 lockbox",
+    "Live model availability and performance remain unmeasured; actual E205 selection is pending",
+    "The archived audit regressions target legacy fixtures and historical calibration; the E205-specific invariant tests supersede them for the corrected path"
+  ],
+  "artifacts": [
+    "tests/test_e205_protocol.py",
+    "docs/E205-protocol-integrity.md",
+    "docs/E205-preregistration-draft.md",
+    "docs/E205-local-feasibility.md"
+  ]
+}
