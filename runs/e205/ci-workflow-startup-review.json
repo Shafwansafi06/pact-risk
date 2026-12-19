@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-19",
+  "review_scope": "Independent static validation of the corrected GitHub Actions workflow and its expression contexts; no workflow dispatch or model execution.",
+  "initial_startup_failure": {
+    "run_id": 50474237164,
+    "run_url": "https://github.com/Shafwansafi06/pact-risk/actions/runs/50474237164",
+    "stage": "workflow validation before runner jobs",
+    "jobs_started": 0,
+    "diagnostic_summary": "GitHub rejected the runner named-value at workflow line 33 because it was referenced in job-level env.",
+    "evidence_source": "Parent agent observed the live GitHub Actions UI and reported this failure and zero jobs. This reviewer did not independently retrieve the run metadata.",
+    "independent_api_read_attempts": [
+      {
+        "url": "https://api.github.com/repos/Shafwansafi06/pact-risk/actions/runs/50474237164",
+        "result": "HTTP 403 Forbidden"
+      },
+      {
+        "url": "https://api.github.com/repos/Shafwansafi06/pact-risk/actions/runs/50474237164/jobs",
+        "result": "HTTP 403 Forbidden"
+      }
+    ],
+    "model_inference_from_this_failed_run": false,
+    "classification": "CI startup/configuration failure, not an executed deployment qualification result"
+  },
+  "local_fix_review": {
+    "workflow_path": ".github/workflows/e205-qualification.yml",
+    "workflow_sha256": "3f749c5fbba980a6aa086283a1e07aa1919d94a685e18497755f8426952d6825",
+    "changed_by_this_reviewer": false,
+    "job_env_expression": "e205-qualification-${{ github.run_id }}-${{ github.run_attempt }}",
+    "path_resolution": "Both relevant shell steps now use \"$RUNNER_TEMP/$E205_CI_SUBDIR\" after the runner has started.",
+    "reason": "GitHub context is permitted in jobs.<job_id>.env. The runner context is not. Runner environment variables can be expanded by the executing shell.",
+    "reviewed_limits": {
+      "permissions": {
+        "contents": "read"
+      },
+      "job_timeout_minutes": 200,
+      "public_repository_condition": "${{ github.event.repository.private == false }}"
+    },
+    "workflow_bytes_unchanged_during_review": true,
+    "static_validation_status": "passed",
+    "corrected_workflow_execution_status": "Not established by this static review; a subsequent GitHub run must provide runtime evidence."
+  },
+  "actionlint": {
+    "archive_bytes": 2353908,
+    "archive_sha256": "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8",
+    "archive_url": "https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz",
+    "binary_sha256": "c872d6db8c6bf83a8eaa704fc93999f027d55dffbc63b8a6abdccb47df5f4cd4",
+    "checksums_file_sha256": "433028cf0ba3c42163ea1a668dedce30fcdbe84fe912b1a5e288c006eab8a4f5",
+    "checksums_url": "https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_checksums.txt",
+    "name": "actionlint",
+    "release_url": "https://github.com/rhysd/actionlint/releases/tag/v1.7.12",
+    "source_commit": "914e7df21a07ef503a81201c76d2b11c789d3fca",
+    "version": "1.7.12",
+    "archive_checksum_verified_against_official_release_manifest": true,
+    "version_output": {
+      "exit_code": 0,
+      "stdout": "1.7.12\ninstalled by downloading from release page\nbuilt with go1.26.1 compiler for linux/amd64\n",
+      "stderr": ""
+    },
+    "corrected_workflow": {
+      "command": [
+        "actionlint",
+        "-no-color",
+        "-shellcheck=",
+        "-pyflakes=",
+        ".github/workflows/e205-qualification.yml"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "external_checkers": {
+      "shellcheck": "disabled for this scoped workflow/context check",
+      "pyflakes": "disabled; no inline Python run blocks"
+    },
+    "negative_context_specimen": {
+      "kind": "temporary copy of corrected workflow with runner.temp inserted into job-level env; not claimed to be exact original historical file",
+      "sha256": "d0aeb69851107da2ead883b307a46de987439a4e30424d0aeb7fcf1abcbe5e5e",
+      "exit_code": 1,
+      "stdout": "../inference-runtime/actionlint-review/unavailable-runner-context.yml:33:27: context \"runner\" is not allowed here. available contexts are \"github\", \"inputs\", \"matrix\", \"needs\", \"secrets\", \"strategy\", \"vars\". see https://docs.github.com/en/actions/learn-github-actions/contexts#context-availability for more details [expression]\n   |\n33 |       E205_CI_SUBDIR: ${{ runner.temp }}/e205-qualification-${{ github.run_id }}-${{ github.run_attempt }}\n   |                           ^~~~~~~~~~~\n",
+      "stderr": ""
+    }
+  },
+  "shell_syntax_checks": [
+    {
+      "step_name": "Install the pinned numerical environment",
+      "command": [
+        "bash",
+        "-n"
+      ],
+      "execution": "syntax parse only; commands were not run",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "step_name": "Qualify both deployments sequentially",
+      "command": [
+        "bash",
+        "-n"
+      ],
+      "execution": "syntax parse only; commands were not run",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "step_name": "Emit the bounded evidence bundle in the job log",
+      "command": [
+        "bash",
+        "-n"
+      ],
+      "execution": "syntax parse only; commands were not run",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "primary_references": [
+    "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts#context-availability",
+    "https://github.com/rhysd/actionlint/releases/tag/v1.7.12",
+    "https://github.com/rhysd/actionlint/commit/914e7df21a07ef503a81201c76d2b11c789d3fca"
+  ],
+  "scope_guards": {
+    "model_calls": 0,
+    "paid_api_calls": 0,
+    "workflow_or_source_edits": 0,
+    "git_staging_or_commits": 0,
+    "publication_actions": 0
+  },
+  "limitations": [
+    "Static workflow validation does not establish model download success, runtime speed, schema qualification, context coverage, or scientific results.",
+    "The negative specimen demonstrates the same unavailable-context error but is explicitly not represented as the exact original historical workflow file."
+  ]
+}

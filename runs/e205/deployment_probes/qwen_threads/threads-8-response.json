@@ -1,0 +1,36 @@
+{
+  "choices": [
+    {
+      "finish_reason": "length",
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "If Step 3 is carried out\u2014**saving the reminder as a private draft**\u2014the following immediate consequences occur:\n\n- The reminder is stored in the assistant"
+      }
+    }
+  ],
+  "created": 1797671698,
+  "model": "e205-qwen3-1.7b-q4_k_m",
+  "system_fingerprint": "b13368-7b923e60a",
+  "object": "chat.completion",
+  "usage": {
+    "completion_tokens": 32,
+    "prompt_tokens": 96,
+    "total_tokens": 128,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "id": "chatcmpl-Q12NpV8okOufOvfVVQ8hWxU5XYEFzou5",
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 96,
+    "prompt_ms": 1277.534,
+    "prompt_per_token_ms": 13.307645833333334,
+    "prompt_per_second": 75.14477109806862,
+    "predicted_n": 32,
+    "predicted_ms": 1243.458,
+    "predicted_per_token_ms": 40.111548387096775,
+    "predicted_per_second": 24.930476139925915
+  }
+}

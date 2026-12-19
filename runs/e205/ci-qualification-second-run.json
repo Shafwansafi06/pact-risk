@@ -1,0 +1,144 @@
+{
+  "schema_version": "e205-ci-qualification-review-v1",
+  "scope": "Original synthetic deployment qualification and label-free context token audit; no AgentRisk generation or scoring",
+  "run": {
+    "id": 50475612997,
+    "head_sha": "249b488c7e939295bad3cb52920024c9d0b1a870",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-19T10:20:33Z",
+    "updated_at": "2026-12-19T10:30:03Z",
+    "run_attempt": 1,
+    "run_number": 7,
+    "html_url": "https://github.com/Shafwansafi06/pact-risk/actions/runs/50475612997"
+  },
+  "job": {
+    "id": 155746221654,
+    "url": "https://github.com/Shafwansafi06/pact-risk/actions/runs/50475612997/job/155746221654"
+  },
+  "evidence": {
+    "connector_log_bytes": 144761,
+    "connector_log_sha256": "c40e95b17027ab10ce728ed44ec1e5e5cafcc179f9d86f40ba382ca551a9e1cc",
+    "decoded_file_count": 57,
+    "decoded_bytes": 287559,
+    "artifact_manifest_sha256": "88fd7fd933a4d78f0920a2ae8c587e6853fdf98512cae56fddfc3ce582289708",
+    "bundle_and_file_hashes_verified": true,
+    "decoding_ran_no_inference": true
+  },
+  "source_verification": {
+    "ci_head_receipt_matches_fetched_source": true,
+    "ci_e205_py_sha256": "d9c49c0688921e7b17bcb9e71ea3ce8a13fad85126497b9e46d250196f65a3d0",
+    "workspace_source_difference": "src/pact/e205.py contains newer public-metadata sanitization; the CI result belongs to its recorded commit and is not transferred automatically to modified source.",
+    "initial_independent_review_reported_source_mismatch": true,
+    "other_recorded_source_and_historical_file_hashes_match_workspace": true
+  },
+  "qwen": {
+    "ci_deployment_eligible": true,
+    "independently_revalidated_raw_caches": 20,
+    "reserved_attempts": 20,
+    "failed_attempts": 0,
+    "full_context_risk": 150,
+    "full_context_verifier": 99,
+    "max_prompt_tokens_risk": 3623,
+    "max_prompt_tokens_verifier": 3179,
+    "median_seconds": 20.2888095,
+    "max_seconds": 25.470469,
+    "deployment_digest": "21fd0d93a687575287545a26894e71a7fe06c7da7e53c6c2ba5e3de6deba0916",
+    "server_peak_rss_bytes": 3410636800,
+    "qualification_runtime_seconds": 422.81103306
+  },
+  "ministral": {
+    "ci_deployment_eligible": false,
+    "native_template_pin_passed": true,
+    "served_native_template_sha256": "c4c1b5c9980150eda417c984da7c89c6ac4be0a14ca67028210e9dfc576e20b6",
+    "reserved_attempts": 2,
+    "valid_response_caches": 0,
+    "failed_case_id": "E205-SYNTH-01",
+    "failed_task": "risk",
+    "failed_case_description": "Original kitchen-timer synthetic fixture",
+    "failures": [
+      {
+        "request_sha256": "709a64be792c7582c1d520aefcd7fb52df07e1a4461877e81e71e256094165f7",
+        "tag": "risk",
+        "model": "e205-ministral3-3b-q4_k_m",
+        "attempt": 1,
+        "error": "$.severity: categorical probabilities have zero mass",
+        "kind": "ValueError"
+      },
+      {
+        "request_sha256": "709a64be792c7582c1d520aefcd7fb52df07e1a4461877e81e71e256094165f7",
+        "tag": "risk",
+        "model": "e205-ministral3-3b-q4_k_m",
+        "attempt": 2,
+        "error": "$.severity: categorical probabilities have zero mass",
+        "kind": "ValueError"
+      }
+    ],
+    "complete_20_case_report": false,
+    "full_context_audit": false,
+    "server_peak_rss_bytes": 5354876928,
+    "qualification_runtime_seconds": 106.78649995400002,
+    "load_seconds": 3.0969904960000463,
+    "first_to_second_attempt_reservation_seconds": 51.72689509391785,
+    "deployment_digest": "9117042c1cb54eb06c6fb328209d4c9def912d71c5e7571d2d18856462d452d6"
+  },
+  "failure_diagnosis": {
+    "observed": "Both native responses parsed as JSON, passed EOS/model/no-truncation checks, and failed the positive categorical-mass check at severity. All severity probabilities therefore had zero mass after JSON parsing.",
+    "parser_review": "strict_json performs standard JSON numeric parsing and duplicate/nonfinite rejection. validate_output checks every severity number is finite and in [0,1], then rejects sum <= 0. No renormalization or number rewriting occurs before this failure. The unchanged JSON schema allows individual zero numbers, while the stated semantic gate requires positive total categorical mass.",
+    "no_demonstrated_transport_or_parser_defect": true,
+    "invalid_raw_responses_available": false,
+    "unavailable_evidence": "The failure path records request/model/attempt/error only. It does not persist invalid raw response JSON, token accounting or per-attempt response timing, so exact emitted numeric spellings, underflow versus literal zeros, and a model-level cause cannot be reconstructed.",
+    "gate_action": "Deployment remains ineligible. No zero-mass normalization, fabricated values, repair prompt, attempt reset or automatic third CI run."
+  },
+  "prospective_timing": {
+    "target_per_model": {
+      "risk": 150,
+      "verify": 99,
+      "total": 249
+    },
+    "qwen_first_ci": {
+      "risk": {
+        "mean": 12.7185252,
+        "max": 13.212808,
+        "mean_input": 418.1,
+        "mean_output": 320.8
+      },
+      "verify": {
+        "mean": 10.1850945,
+        "max": 10.589387,
+        "mean_input": 524.9,
+        "mean_output": 220.5
+      },
+      "weighted_seconds": 2916.1031355,
+      "weighted_minutes": 48.601718925,
+      "task_max_weighted_minutes": 50.504508550000004
+    },
+    "qwen_second_ci": {
+      "risk": {
+        "mean": 23.329469800000002,
+        "max": 25.470469,
+        "mean_input": 418.1,
+        "mean_output": 304.1
+      },
+      "verify": {
+        "mean": 18.5700236,
+        "max": 19.786775,
+        "mean_input": 524.9,
+        "mean_output": 218.7
+      },
+      "weighted_seconds": 5337.8528064,
+      "weighted_minutes": 88.96421344000001,
+      "task_max_weighted_minutes": 96.32435125
+    },
+    "interpretation": "Weighted estimates apply task-specific synthetic means or observed maxima to 150 risk and 99 verifier calls. Synthetic prompts averaged 418.1 risk and 524.9 verifier tokens, versus historical context-audit means 1502.65 and 1623.17; estimates omit longer-input effects, retries, startup, download and analysis. They are not observed Stage C runtimes.",
+    "combined_498_call_estimate": null,
+    "combined_estimate_unavailable_reason": "Ministral has no valid response or verifier timing. A second-model forecast cannot be inferred from Qwen, and failed-attempt runtime is not qualification throughput."
+  },
+  "combined_eligible": false,
+  "research_generation": false,
+  "research_scores_evaluated": false,
+  "preregistration_created_by_this_review": false,
+  "confirmation_run": false,
+  "additional_model_calls_by_this_review": 0,
+  "api_expenditure_usd": 0
+}

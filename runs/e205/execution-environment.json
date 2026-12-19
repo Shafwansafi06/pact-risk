@@ -1,0 +1,38 @@
+{
+  "observed_at_utc": "2026-12-19T09:21:13Z",
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "architecture": "x86_64",
+  "cpu_model": "AMD EPYC 7763 64-Core Processor",
+  "logical_cpus": 9,
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "dedicated_cpu_quota": "not established",
+  "memory": {
+    "MemTotal_bytes": 10451402752,
+    "MemAvailable_bytes": 7760457728
+  },
+  "disk_free_bytes_at_observation": 15928385536,
+  "nvidia_smi_available": false,
+  "execution": "CPU-only ChatGPT task environment; not the user Windows laptop",
+  "packages": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "scikit-learn": "1.8.0",
+    "matplotlib": "3.10.8",
+    "pytest": "9.2.0",
+    "PyYAML": "6.0.3",
+    "joblib": "1.5.3",
+    "threadpoolctl": "3.6.0",
+    "pandas": "2.2.3"
+  }
+}

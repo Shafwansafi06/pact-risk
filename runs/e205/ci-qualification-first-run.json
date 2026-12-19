@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-19",
+  "kind": "first executed CI deployment qualification; partial model success",
+  "run_url": "https://github.com/Shafwansafi06/pact-risk/actions/runs/50474550198",
+  "run_id": 50474550198,
+  "run_attempt": 1,
+  "job_url": "https://github.com/Shafwansafi06/pact-risk/actions/runs/50474550198/job/155742909724",
+  "job_id": 155742909724,
+  "head_sha": "1734453975ef42a1d9c4027ff0e4a15f9747dc19",
+  "branch": "ci/e205-qualification",
+  "workflow_status": "completed",
+  "workflow_conclusion": "failure",
+  "steps": [
+    {
+      "name": "Set up job",
+      "conclusion": "success"
+    },
+    {
+      "name": "Check out the exact workflow commit",
+      "conclusion": "success"
+    },
+    {
+      "name": "Install the pinned numerical environment",
+      "conclusion": "success"
+    },
+    {
+      "name": "Qualify both deployments sequentially",
+      "conclusion": "failure"
+    },
+    {
+      "name": "Emit the bounded evidence bundle in the job log",
+      "conclusion": "success"
+    },
+    {
+      "name": "Post Check out the exact workflow commit",
+      "conclusion": "success"
+    },
+    {
+      "name": "Complete job",
+      "conclusion": "success"
+    }
+  ],
+  "qwen": {
+    "independently_qualified": true,
+    "valid_synthetic_cases": 20,
+    "failed_synthetic_cases": 0,
+    "allocated_attempts": 20,
+    "raw_cache_responses_revalidated": 20,
+    "risk_context_records": 150,
+    "verifier_context_records": 99,
+    "maximum_prompt_tokens": {
+      "risk": 3623,
+      "verify": 3179
+    },
+    "latency_median_seconds": 10.9797755,
+    "latency_max_seconds": 13.212808,
+    "synthetic_wall_seconds": 229.28802038700002,
+    "runtime_wall_seconds": 231.90338050299997,
+    "server_peak_rss_bytes": 3225444352,
+    "deployment_sha256": "82f28fe87c4f576cb0a6445694441d7f8eb5e0b6802adf8485cf114c7b776ab2"
+  },
+  "ministral": {
+    "independently_qualified": false,
+    "persisted_synthetic_responses": 0,
+    "allocated_attempts": 0,
+    "failure_stage": "native template provenance gate after loading, before the first qualification request",
+    "error_type": "ValueError",
+    "error": "native chat template differs from the deployment",
+    "runtime_wall_seconds": 2.3314954209999996,
+    "server_peak_rss_bytes": 4569378816,
+    "deployment_sha256": "d8440d319014d61bcb923c3692c77d102396d3b92c701a367961477abe06e1fc",
+    "diagnosis_report": "runs/e205/ministral-template-provenance.json"
+  },
+  "combined_eligibility": false,
+  "evidence_integrity": {
+    "decoded_files": 53,
+    "decoded_bytes": 281609,
+    "compressed_bundle_sha256": "fa5c9f62d0aff777629c07bbdc4aea7ed86580dbefd9ae4c60f44ee5b600250a",
+    "uncompressed_bundle_sha256": "797244f71e76ebd58a81867882a5eb8e49936d66c376e9a9cb1aae4925001aee",
+    "artifact_manifest_sha256": "991c41b19ded4afc3111feca73bcd66902fe6bbbee08e4896c5402dd3b50c008",
+    "connector_utf8_log_sha256": "11af7be045639a3548001a932690091257de3859b3cf54ee08d7da91c53ad337",
+    "connector_utf8_log_bytes": 141806,
+    "all_bundle_and_individual_file_checksums_verified": true,
+    "all_expected_source_and_historical_input_hashes_matched_at_validation": true,
+    "source_or_input_mismatches": 0,
+    "independent_validation_agrees_with_reported_combined_eligibility": true,
+    "full_evidence_preserved_outside_repo": true
+  },
+  "scientific_scope": {
+    "agentrisk_generation": false,
+    "accuracy_evaluated": false,
+    "preregistration_created": false,
+    "selection_or_confirmation_run": false,
+    "paid_api_expenditure_usd": 0
+  },
+  "next_step": "Apply the documented exact-template declaration correction and perform a fresh qualification run. This first-run failure and its byte-exact evidence remain preserved."
+}

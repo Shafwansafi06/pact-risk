@@ -1,0 +1,5 @@
+{
+  "upstream_full_suite": "Interrupted after 31 passed checks because legacy oracle test was oversubscribing BLAS; final suite will use one BLAS thread.",
+  "initial_replay": "Interrupted after TF-IDF regeneration and during E005 computation for the same resource reason. Its partial outputs are in historical-replay-interrupted and must not be presented as a complete replay.",
+  "mocked_cli_regression": "Targeted unmodified test failed because shutil.which(claude) was not mocked; only test discovery was patched."
+}

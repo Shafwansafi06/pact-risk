@@ -180,7 +180,10 @@ def test_missing_key_and_model_id(monkeypatch):
     assert B.get_backend("qwen3.8-27b").model == "served-qwen"
 
 
-def test_claude_backend_reuses_stage_cache_keys(tmp_path):
+def test_claude_backend_reuses_stage_cache_keys(tmp_path, monkeypatch):
+    # This test injects the process runner, so executable discovery is mocked
+    # too. The production check still rejects a missing real Claude CLI.
+    monkeypatch.setattr("shutil.which", lambda name: "mock-claude" if name == "claude" else None)
     calls = []
 
     def runner(cmd, input, env, **kw):

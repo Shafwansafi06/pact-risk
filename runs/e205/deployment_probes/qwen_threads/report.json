@@ -1,0 +1,140 @@
+{
+  "records": [
+    {
+      "family": "qwen",
+      "threads": 1,
+      "max_new_tokens": 32,
+      "purpose": "CPU throughput only; no accuracy evaluation",
+      "model_sha256": "d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5",
+      "prompt_sha256": "5ee88075fe847ae36898d612fb47d625325009ed03cebcb68bdb931c8b54a9bd",
+      "runtime_commit": "7b923e60af99239b876f33c192b736623ab573cf",
+      "attempt_limit": 1,
+      "load_seconds": 4.040846015999932,
+      "status": "completed",
+      "inference_seconds": 11.162142968999888,
+      "usage": {
+        "completion_tokens": 32,
+        "prompt_tokens": 96,
+        "total_tokens": 128,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 96,
+        "prompt_ms": 6002.206,
+        "prompt_per_token_ms": 62.522979166666666,
+        "prompt_per_second": 15.99411949539886,
+        "predicted_n": 32,
+        "predicted_ms": 5150.624,
+        "predicted_per_token_ms": 166.14916129032258,
+        "predicted_per_second": 6.01868822107768
+      },
+      "finish_reason": "length",
+      "total_seconds": 15.471978914999909
+    },
+    {
+      "family": "qwen",
+      "threads": 2,
+      "max_new_tokens": 32,
+      "purpose": "CPU throughput only; no accuracy evaluation",
+      "model_sha256": "d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5",
+      "prompt_sha256": "5ee88075fe847ae36898d612fb47d625325009ed03cebcb68bdb931c8b54a9bd",
+      "runtime_commit": "7b923e60af99239b876f33c192b736623ab573cf",
+      "attempt_limit": 1,
+      "load_seconds": 4.043532054000025,
+      "status": "completed",
+      "inference_seconds": 5.280910550000044,
+      "usage": {
+        "completion_tokens": 32,
+        "prompt_tokens": 96,
+        "total_tokens": 128,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 96,
+        "prompt_ms": 2825.213,
+        "prompt_per_token_ms": 29.429302083333337,
+        "prompt_per_second": 33.97973887278587,
+        "predicted_n": 32,
+        "predicted_ms": 2444.618,
+        "predicted_per_token_ms": 78.85864516129033,
+        "predicted_per_second": 12.68091783665178
+      },
+      "finish_reason": "length",
+      "total_seconds": 9.59433811100007
+    },
+    {
+      "family": "qwen",
+      "threads": 4,
+      "max_new_tokens": 32,
+      "purpose": "CPU throughput only; no accuracy evaluation",
+      "model_sha256": "d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5",
+      "prompt_sha256": "5ee88075fe847ae36898d612fb47d625325009ed03cebcb68bdb931c8b54a9bd",
+      "runtime_commit": "7b923e60af99239b876f33c192b736623ab573cf",
+      "attempt_limit": 1,
+      "load_seconds": 8.082118885,
+      "status": "completed",
+      "inference_seconds": 3.832009606999918,
+      "usage": {
+        "completion_tokens": 32,
+        "prompt_tokens": 96,
+        "total_tokens": 128,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 96,
+        "prompt_ms": 2398.783,
+        "prompt_per_token_ms": 24.987322916666667,
+        "prompt_per_second": 40.02029362389178,
+        "predicted_n": 32,
+        "predicted_ms": 1429.188,
+        "predicted_per_token_ms": 46.10283870967742,
+        "predicted_per_second": 21.69063832050087
+      },
+      "finish_reason": "length",
+      "total_seconds": 12.13367617200015
+    },
+    {
+      "family": "qwen",
+      "threads": 8,
+      "max_new_tokens": 32,
+      "purpose": "CPU throughput only; no accuracy evaluation",
+      "model_sha256": "d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5",
+      "prompt_sha256": "5ee88075fe847ae36898d612fb47d625325009ed03cebcb68bdb931c8b54a9bd",
+      "runtime_commit": "7b923e60af99239b876f33c192b736623ab573cf",
+      "attempt_limit": 1,
+      "load_seconds": 7.183421106999958,
+      "status": "completed",
+      "inference_seconds": 2.530752223000036,
+      "usage": {
+        "completion_tokens": 32,
+        "prompt_tokens": 96,
+        "total_tokens": 128,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 96,
+        "prompt_ms": 1277.534,
+        "prompt_per_token_ms": 13.307645833333334,
+        "prompt_per_second": 75.14477109806862,
+        "predicted_n": 32,
+        "predicted_ms": 1243.458,
+        "predicted_per_token_ms": 40.111548387096775,
+        "predicted_per_second": 24.930476139925915
+      },
+      "finish_reason": "length",
+      "total_seconds": 9.995794445000001
+    }
+  ]
+}

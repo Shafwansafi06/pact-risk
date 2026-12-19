@@ -1,0 +1,82 @@
+Regenerating seed-42 TF-IDF marginals from training labels...
+TF-IDF maximum absolute difference: 4.6351811278100286e-14
+Replaying all E005 configurations with live transports blocked...
+E005: 2,850/2,850 frozen predictions matched.
+Replaying E006 verifier analysis from the original caches...
+{
+  "status": "passed",
+  "live_inference_calls": 0,
+  "paid_api_expenditure_usd": 0,
+  "stage_c_ids_matched_in_order": 150,
+  "e005_configurations": 19,
+  "e005_predictions_matched": 2850,
+  "e006_verifier_responses_recovered": 99,
+  "historical_artifacts_unchanged": 459,
+  "tfidf": {
+    "independently_regenerated": true,
+    "arrays": {
+      "ps": {
+        "shape": [
+          568,
+          5
+        ],
+        "max_abs_diff": 4.6351811278100286e-14
+      },
+      "pd": {
+        "shape": [
+          568,
+          11
+        ],
+        "max_abs_diff": 1.4988010832439613e-14
+      },
+      "pr": {
+        "shape": [
+          568,
+          7
+        ],
+        "max_abs_diff": 2.0095036745715333e-14
+      },
+      "ds": {
+        "shape": [
+          143,
+          5
+        ],
+        "max_abs_diff": 4.884981308350689e-15
+      },
+      "dd": {
+        "shape": [
+          143,
+          11
+        ],
+        "max_abs_diff": 1.6209256159527285e-14
+      },
+      "dr": {
+        "shape": [
+          143,
+          7
+        ],
+        "max_abs_diff": 1.1435297153639112e-14
+      }
+    },
+    "max_abs_diff": 4.6351811278100286e-14
+  },
+  "provenance": {
+    "compiled_policy_sha256_matches": true,
+    "source_analysis_original_bytes_match": false,
+    "source_analysis_matches_after_in_memory_crlf_conversion": true,
+    "aggregate_code_sha256_matches": false,
+    "current_aggregate_code_sha256": "8a41bc6e964d59480af5711badcb735455f576060ca7a77e13c6d0ad81403c60",
+    "frozen_aggregate_code_sha256": "8899fed4c606ed71e582b479c8f0417fbfc387dd33836e836f95effd3f5cb874"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "scikit_learn": "1.8.0"
+  },
+  "limitations": [
+    "Reproduces legacy E005/E006 scientific results; does not remove historical calibration/exposure limitations.",
+    "No cross-model inference, selection, or independent confirmation is performed by this script.",
+    "The freeze-time aggregate source hash remains unverified when it differs from the current source hash."
+  ]
+}

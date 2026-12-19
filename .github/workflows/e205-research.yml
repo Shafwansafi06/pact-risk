@@ -1,0 +1,64 @@
+name: E205 bounded research continuation
+
+"on":
+  push:
+    branches: [ci/e205-research]
+    paths:
+      - .github/workflows/e205-research.yml
+      - .github/scripts/e205_*.py
+      - .github/e205-ci-assets.json
+      - .github/e205-ci-requirements.txt
+      - .github/e205-private-custody.json
+      - .github/e205-research-recipient.pem
+      - src/pact/**
+      - scripts/**
+      - runs/e205/deployments/qwen.json
+      - runs/e205/deployments/ministral.json
+
+permissions:
+  contents: read
+
+concurrency:
+  group: e205-bounded-research
+  cancel-in-progress: false
+
+jobs:
+  research:
+    if: ${{ github.event.repository.private == false && github.ref == 'refs/heads/ci/e205-research' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      PYTHONHASHSEED: "2027"
+      E205_RESEARCH_RUN: ${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - name: Check out the exact reviewed workflow commit
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Install the pinned numerical environment
+        timeout-minutes: 8
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3.12 -m venv "$RUNNER_TEMP/e205-research-venv"
+          "$RUNNER_TEMP/e205-research-venv/bin/python" -m pip install --disable-pip-version-check --no-cache-dir --only-binary=:all: -r .github/e205-ci-requirements.txt
+
+      - name: Qualify then preregister and collect on this VM
+        timeout-minutes: 330
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/e205-research-venv/bin/python" .github/scripts/e205_research.py --repo "$GITHUB_WORKSPACE" --work "$RUNNER_TEMP/e205-research-$E205_RESEARCH_RUN" --run-id "$E205_RESEARCH_RUN" --execute
+
+      - name: Seal private caches and emit bounded numeric evidence
+        if: ${{ always() }}
+        timeout-minutes: 20
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/e205-research-venv/bin/python" .github/scripts/e205_research.py --repo "$GITHUB_WORKSPACE" --work "$RUNNER_TEMP/e205-research-$E205_RESEARCH_RUN" --run-id "$E205_RESEARCH_RUN" --export

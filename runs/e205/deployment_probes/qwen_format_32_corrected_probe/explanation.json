@@ -1,0 +1,4 @@
+{
+  "kind": "synthetic format throughput probe; no research labels or accuracy",
+  "initial_probe_issue": "All arms use identical original synthetic messages, 32-token output cap, temperature0, seed2027, CPU8threads. RawnativepromptSHA and409inputtokens match. Timing is one observation perarm under shared compute."
+}
