@@ -1,5 +1,7 @@
 # E205 cross-model predicate verification
 
+> **Prior planning record for the supplied `pact.crossmodel` interface.** The current local CPU extension has separately documented model, selection, and execution amendments in [E205-execution-amendment.md](E205-execution-amendment.md). Its future confirmation uses the distinct artifact formats in [E205-lockbox-handoff.md](E205-lockbox-handoff.md). This draft is not an activated machine-readable preregistration.
+
 **Owner** Harsh · **Status** Draft for review · **Predecessor** E007a
 
 ## Question and hypotheses

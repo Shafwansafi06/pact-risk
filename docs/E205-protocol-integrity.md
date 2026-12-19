@@ -29,6 +29,8 @@ The uniform policy target rule returns the same two actions as E006 on illustrat
 
 ## Lockbox contract
 
+This section describes the supplied `pact.crossmodel` interface: a lockbox committed before selection, JSONL labels, and `completed.json`. The separate local `pact.e205` continuation registers its lockbox against an already frozen local selection and uses different artifacts. Follow [E205-lockbox-handoff.md](E205-lockbox-handoff.md) for that interface; do not interchange the two formats.
+
 Ask the custodian to provide a JSON manifest with these fields:
 
 - `dataset_revision` and `custodian`, both nonempty.

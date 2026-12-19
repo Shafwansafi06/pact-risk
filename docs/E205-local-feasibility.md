@@ -1,5 +1,7 @@
 # E205 local inference feasibility
 
+> **Prior Windows feasibility plan.** This document describes the supplied draft's Qwen4B/Ministral3B proposal for the RTX 2050. Subsequent work ran in Linux CPU environments and does not measure that laptop. See the [execution amendment](E205-execution-amendment.md) and [actual CI qualification outcomes](E205-ci-qualification-results.md) for Qwen1.7B/Ministral3B results.
+
 **Assessment** The proposed 4-bit models are plausible on an RTX 2050 with partial GPU offload and 16 GB system RAM. The exact runtime fit, throughput, and valid-output rate require a future authorized preflight. The local GPU inventory reported RTX 2050, 4096 MiB VRAM, NVIDIA driver 555.97. No checkpoint was downloaded and no model was run.
 
 | Model | Available checkpoint | Published context | Candidate quantized weights |
