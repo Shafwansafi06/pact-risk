@@ -1,0 +1,25 @@
+{
+  "records": [
+    {
+      "family": "qwen",
+      "mode": "completion_json_schema",
+      "output_cap": 768,
+      "purpose": "format throughput only; no accuracy evaluation",
+      "model_sha256": "d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5",
+      "runtime_commit": "7b923e60af99239b876f33c192b736623ab573cf",
+      "rendered_prompt_sha256": "1b62231755fd825e2c86005552aa90b94921bf1fad2e1b08b69fd25e57a38cbd",
+      "attempt_limit": 1,
+      "temperature": 0,
+      "seed": 2027,
+      "threads": 8,
+      "OMP_WAIT_POLICY": "PASSIVE",
+      "GOMP_SPINCOUNT": null,
+      "probe_change": "set OpenMP idle-worker waiting policy to PASSIVE only",
+      "status": "failed",
+      "error_type": "TimeoutError",
+      "error": "timed out",
+      "inference_seconds": 180.10424767300037,
+      "server_cpu_seconds": 309.16
+    }
+  ]
+}
