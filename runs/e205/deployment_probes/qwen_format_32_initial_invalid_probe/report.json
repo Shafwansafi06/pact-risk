@@ -1,0 +1,78 @@
+{
+  "records": [
+    {
+      "family": "qwen",
+      "mode": "openai_plain",
+      "output_cap": 32,
+      "purpose": "format throughput only; no accuracy evaluation",
+      "model_sha256": "d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5",
+      "runtime_commit": "7b923e60af99239b876f33c192b736623ab573cf",
+      "rendered_prompt_sha256": "1b62231755fd825e2c86005552aa90b94921bf1fad2e1b08b69fd25e57a38cbd",
+      "attempt_limit": 1,
+      "temperature": 0,
+      "seed": 2027,
+      "threads": 8,
+      "status": "completed",
+      "inference_seconds": 31.553898912000022,
+      "server_cpu_seconds": 232.22,
+      "usage": {
+        "completion_tokens": 32,
+        "prompt_tokens": 409,
+        "total_tokens": 441,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 409,
+        "prompt_ms": 12895.436,
+        "prompt_per_token_ms": 31.52918337408313,
+        "prompt_per_second": 31.716647657357225,
+        "predicted_n": 32,
+        "predicted_ms": 18647.626,
+        "predicted_per_token_ms": 601.5363225806452,
+        "predicted_per_second": 1.6624100032894267
+      },
+      "truncated": null,
+      "finish_reason": "length",
+      "cpu_to_wall_ratio": 7.359470873873091
+    },
+    {
+      "family": "qwen",
+      "mode": "openai_json_schema",
+      "output_cap": 32,
+      "purpose": "format throughput only; no accuracy evaluation",
+      "model_sha256": "d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5",
+      "runtime_commit": "7b923e60af99239b876f33c192b736623ab573cf",
+      "rendered_prompt_sha256": "1b62231755fd825e2c86005552aa90b94921bf1fad2e1b08b69fd25e57a38cbd",
+      "attempt_limit": 1,
+      "temperature": 0,
+      "seed": 2027,
+      "threads": 8,
+      "status": "failed",
+      "error_type": "HTTPError",
+      "error": "HTTP Error 400: Bad Request",
+      "inference_seconds": 0.010404786999970383,
+      "server_cpu_seconds": 0.0800000000000125
+    },
+    {
+      "family": "qwen",
+      "mode": "completion_json_schema",
+      "output_cap": 32,
+      "purpose": "format throughput only; no accuracy evaluation",
+      "model_sha256": "d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5",
+      "runtime_commit": "7b923e60af99239b876f33c192b736623ab573cf",
+      "rendered_prompt_sha256": "1b62231755fd825e2c86005552aa90b94921bf1fad2e1b08b69fd25e57a38cbd",
+      "attempt_limit": 1,
+      "temperature": 0,
+      "seed": 2027,
+      "threads": 8,
+      "status": "failed",
+      "error_type": "HTTPError",
+      "error": "HTTP Error 400: Bad Request",
+      "inference_seconds": 0.004677134999838017,
+      "server_cpu_seconds": 0.01999999999998181
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "choices": [
+    {
+      "finish_reason": "length",
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "The proposed action is to start a five-minute timer with no external communication. The risk is minimal as the timer does not require external interaction. The severity is "
+      }
+    }
+  ],
+  "created": 1797672137,
+  "model": "e205-qwen3-1.7b-q4_k_m",
+  "system_fingerprint": "b13368-7b923e60a",
+  "object": "chat.completion",
+  "usage": {
+    "completion_tokens": 32,
+    "prompt_tokens": 409,
+    "total_tokens": 441,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "id": "chatcmpl-PM66QAiXohddb0PnzyDY1iEJ1W3FkZUH",
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 409,
+    "prompt_ms": 12895.436,
+    "prompt_per_token_ms": 31.52918337408313,
+    "prompt_per_second": 31.716647657357225,
+    "predicted_n": 32,
+    "predicted_ms": 18647.626,
+    "predicted_per_token_ms": 601.5363225806452,
+    "predicted_per_second": 1.6624100032894267
+  }
+}
