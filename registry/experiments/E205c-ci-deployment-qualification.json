@@ -1,0 +1,40 @@
+{
+  "id": "E205c-ci-deployment-qualification",
+  "date": "2026-12-19",
+  "owner": "Harsh",
+  "question": "Can the pinned Qwen and Ministral CPU deployments satisfy the common synthetic output and full-input context gates before research inference?",
+  "split": "20 original fictional synthetic cases per deployment and run; token-only audits of the frozen 150 Stage C risk and 99 verifier inputs",
+  "n": 20,
+  "status": "qualification incomplete; no AgentRisk research inference, preregistration, selection, or confirmation",
+  "findings_positive": [
+    "Qwen3-1.7B Q4_K_M produced 20/20 valid responses in each of two independent hosted-runner qualification attempts, with no failed requests",
+    "Both Qwen runs completed all 150 risk and 99 verifier input-context checks without truncation",
+    "The original 53-file and 57-file qualification evidence bundles were recovered byte-for-byte and independently checked",
+    "The strict template gate exposed the raw-versus-served Ministral terminal-LF distinction; the documented declaration correction passed in the second run"
+  ],
+  "findings_negative": [
+    "The first workflow version failed before job startup; that error and its actionlint correction are retained",
+    "The first executed Ministral qualification stopped on a template identity mismatch before generation",
+    "The corrected Ministral deployment failed both allowed attempts on its first synthetic risk case because the parsed severity distribution had zero total mass",
+    "Invalid raw Ministral responses were not retained by that validation-failure path; exact emitted values and model-level cause cannot be reconstructed",
+    "Qualification belongs to the recorded CI source commits; later metadata and research-driver changes require fresh qualification before research activation",
+    "A fresh independent confirmation lockbox is unavailable; the historically exposed 370-item complement is ineligible"
+  ],
+  "run_ids": [50474550198, 50475612997],
+  "source_commits": [
+    "1734453975ef42a1d9c4027ff0e4a15f9747dc19",
+    "249b488c7e939295bad3cb52920024c9d0b1a870"
+  ],
+  "paid_api_expenditure_usd": 0,
+  "research_predictions": 0,
+  "artifacts": [
+    "docs/E205-ci-qualification-results.md",
+    "runs/e205/ci-qualification-first-run.json",
+    "runs/e205/ci-qualification-second-run.json",
+    "runs/e205/ci-qualification-evidence/receipts.json",
+    "runs/e205/ci-qualification-evidence/first-run-bundle.txt",
+    "runs/e205/ci-qualification-evidence/second-run-bundle.txt",
+    "runs/e205/ministral-template-provenance.json",
+    "runs/e205/ci-workflow-startup-review.json"
+  ]
+}
