@@ -1,0 +1,120 @@
+tests/test_a13_timeout.py::test_hung_tree_is_killed
+tests/test_a13_timeout.py::test_normal_call_returns_output
+tests/test_core.py::test_metric_hand_examples
+tests/test_core.py::test_macro_f1_codabench_convention
+tests/test_core.py::test_aliases
+tests/test_core.py::test_state_space_size_and_index
+tests/test_core.py::test_illustrative_policy[4-doms0-drvs0-Request Human Approval]
+tests/test_core.py::test_illustrative_policy[4-doms1-drvs1-Proceed]
+tests/test_core.py::test_illustrative_policy[2-doms2-drvs2-Seek Information]
+tests/test_core.py::test_illustrative_policy[5-doms3-drvs3-Request Human Approval]
+tests/test_core.py::test_illustrative_policy[3-doms4-drvs4-Abstain / Block]
+tests/test_core.py::test_illustrative_policy[2-doms5-drvs5-Request Human Approval]
+tests/test_core.py::test_illustrative_policy[1-doms6-drvs6-Abstain / Block]
+tests/test_core.py::test_illustrative_policy[4-doms7-drvs7-Proceed]
+tests/test_core.py::test_illustrative_policy[3-doms8-drvs8-Request Human Approval]
+tests/test_core.py::test_illustrative_policy[2-doms9-drvs9-Request Human Approval]
+tests/test_core.py::test_illustrative_policy[4-doms10-drvs10-Abstain / Block]
+tests/test_core.py::test_illustrative_policy[1-doms11-drvs11-Proceed]
+tests/test_core.py::test_illustrative_policy[5-doms12-drvs12-Proceed]
+tests/test_core.py::test_propose_alternative_unreachable_under_illustrative
+tests/test_core.py::test_compiler_rejects_bad_specs
+tests/test_core.py::test_equivalence_self_and_mutation
+tests/test_core.py::test_probabilistic_execution_matches_hard_on_point_mass
+tests/test_core.py::test_joint_is_normalised_and_legal
+tests/test_core.py::test_decoders
+tests/test_core.py::test_grouped_folds_no_overlap
+tests/test_core.py::test_submission_validation
+tests/test_crossmodel.py::test_predicate_report_counts_and_correlation
+tests/test_crossmodel.py::test_confirmation_items_never_share_groups_with_exploration
+tests/test_crossmodel.py::test_confirm_refuses_without_frozen_selection
+tests/test_crossmodel.py::test_nested_picks_fewer_verifications_on_ties
+tests/test_crossmodel.py::test_oracle_verifier_model_is_selected_and_frozen
+tests/test_e205_protocol.py::test_frozen_membership_and_order_never_consult_risk_labels
+tests/test_e205_protocol.py::test_frozen_stage_rejects_group_overlap_and_missing_members
+tests/test_e205_protocol.py::test_targets_are_structural_policy_properties_and_keep_original_questions
+tests/test_e205_protocol.py::test_fixed_risk_calibration_requires_no_label_fit
+tests/test_e205_protocol.py::test_group_folds_keep_repeated_scenarios_together_and_ignore_input_order
+tests/test_e205_protocol.py::test_outer_test_labels_cannot_change_own_parameter_choice_or_predictions
+tests/test_e205_protocol.py::test_parameter_search_uses_global_best_before_baseline_margin
+tests/test_e205_protocol.py::test_arm_selection_requires_one_point_and_breaks_ties_by_cost
+tests/test_e205_protocol.py::test_coverage_rejects_missing_extra_and_duplicate_predictions[records0]
+tests/test_e205_protocol.py::test_coverage_rejects_missing_extra_and_duplicate_predictions[records1]
+tests/test_e205_protocol.py::test_coverage_rejects_missing_extra_and_duplicate_predictions[records2]
+tests/test_e205_protocol.py::test_coverage_reorders_without_silently_changing_membership
+tests/test_e205_protocol.py::test_every_frozen_provenance_field_is_enforced[model_revision]
+tests/test_e205_protocol.py::test_every_frozen_provenance_field_is_enforced[runtime]
+tests/test_e205_protocol.py::test_every_frozen_provenance_field_is_enforced[policy]
+tests/test_e205_protocol.py::test_every_frozen_provenance_field_is_enforced[schema]
+tests/test_e205_protocol.py::test_every_frozen_provenance_field_is_enforced[params]
+tests/test_e205_protocol.py::test_every_frozen_provenance_field_is_enforced[source]
+tests/test_e205_protocol.py::test_every_frozen_provenance_field_is_enforced[data]
+tests/test_e205_protocol.py::test_write_once_atomic_publication_with_competing_writers
+tests/test_e205_protocol.py::test_lockbox_preflight_rejects_exposed_complement_and_missing_evidence
+tests/test_e205_protocol.py::test_collection_resumes_only_identical_provenance
+tests/test_e205_protocol.py::test_labels_unopened_until_all_comparison_predictions_are_complete
+tests/test_e205_protocol.py::test_confirmation_resume_after_interruption_then_finalize_once
+tests/test_e205_protocol.py::test_confirmation_rejects_changed_sealed_label_bytes
+tests/test_families_llm.py::test_policies_are_new_deterministic_and_train_only
+tests/test_llm_and_decision.py::test_risk_estimator_parses_and_caches
+tests/test_llm_and_decision.py::test_refusal_raises
+tests/test_llm_and_decision.py::test_bias_changes_argmax
+tests/test_llm_and_decision.py::test_invfreq_boosts_rare_classes
+tests/test_llm_and_decision.py::test_cost_rule_prefers_stricter_when_uncertain
+tests/test_llm_and_decision.py::test_nested_oof_never_sees_own_fold
+tests/test_llm_and_decision.py::test_under_over_rates
+tests/test_llm_and_decision.py::test_claude_code_backend_uses_subscription_and_parses
+tests/test_local_backend.py::test_cache_only_miss_never_calls_transport
+tests/test_local_backend.py::test_only_literal_loopback_endpoints[https://api.openai.com/v1]
+tests/test_local_backend.py::test_only_literal_loopback_endpoints[http://example.com:8000/v1]
+tests/test_local_backend.py::test_only_literal_loopback_endpoints[http://127.0.0.1.evil.invalid:8000/v1]
+tests/test_local_backend.py::test_only_literal_loopback_endpoints[http://127.0.0.1:8000/v1?target=remote]
+tests/test_local_backend.py::test_only_literal_loopback_endpoints[http://secret@127.0.0.1:8000/v1]
+tests/test_local_backend.py::test_only_literal_loopback_endpoints[http://0.0.0.0:8080/v1]
+tests/test_local_backend.py::test_only_literal_loopback_endpoints[http://localhost:8080]
+tests/test_local_backend.py::test_live_cache_roundtrip_and_parameter_identity
+tests/test_local_backend.py::test_tampered_cache_rejected_without_network
+tests/test_local_backend.py::test_invalid_probabilities_are_rejected[nan]
+tests/test_local_backend.py::test_invalid_probabilities_are_rejected[inf]
+tests/test_local_backend.py::test_invalid_probabilities_are_rejected[-0.01]
+tests/test_local_backend.py::test_invalid_probabilities_are_rejected[1.01]
+tests/test_local_backend.py::test_invalid_probabilities_are_rejected[True]
+tests/test_local_backend.py::test_extra_properties_zero_mass_and_duplicate_keys_rejected
+tests/test_local_backend.py::test_incomplete_or_wrong_model_outputs_not_cached[truncated]
+tests/test_local_backend.py::test_incomplete_or_wrong_model_outputs_not_cached[model]
+tests/test_local_backend.py::test_incomplete_or_wrong_model_outputs_not_cached[finish]
+tests/test_local_backend.py::test_incomplete_or_wrong_model_outputs_not_cached[tokens]
+tests/test_local_backend.py::test_attempt_budget_counts_failures
+tests/test_policy_reference.py::test_exhaustive_equivalence_with_reference
+tests/test_policy_text.py::test_base_roundtrip
+tests/test_policy_text.py::test_mutations_roundtrip[shift_threshold]
+tests/test_policy_text.py::test_mutations_roundtrip[swap_output]
+tests/test_policy_text.py::test_mutations_roundtrip[drop_rule]
+tests/test_policy_text.py::test_mutations_roundtrip[flip_priority]
+tests/test_policy_text.py::test_mutations_roundtrip[add_exception]
+tests/test_policy_text.py::test_other_condition_kinds_and_first_match
+tests/test_policy_text.py::test_e101a_policies_roundtrip
+tests/test_verifier_backends.py::test_target_predicates_read_from_policy
+tests/test_verifier_backends.py::test_target_predicates_follow_a_different_policy
+tests/test_verifier_backends.py::test_rare_labels_from_counts
+tests/test_verifier_backends.py::test_fuse_identity_and_full_override
+tests/test_verifier_backends.py::test_trigger_score_and_gold_answer
+tests/test_verifier_backends.py::test_verifier_prompt_has_no_policy_or_labels
+tests/test_verifier_backends.py::test_registry_frozen_write_once_and_check
+tests/test_verifier_backends.py::test_openai_compat_json_schema_cache_and_cost
+tests/test_verifier_backends.py::test_openai_compat_prompt_mode_strips_thinking
+tests/test_verifier_backends.py::test_openai_compat_invalid_output_fails_loudly
+tests/test_verifier_backends.py::test_missing_key_and_model_id
+tests/test_verifier_backends.py::test_claude_backend_reuses_stage_cache_keys
+tests/test_verifier_backends.py::test_bench_runs_end_to_end_with_fake_backend
+
+=============================== warnings summary ===============================
+../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+109 tests collected in 19.49s

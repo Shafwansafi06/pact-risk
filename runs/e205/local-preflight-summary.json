@@ -1,0 +1,829 @@
+{
+  "api_expenditure_usd": 0,
+  "candidate_deployments": {
+    "ministral": {
+      "deployment_sha256": "44cfe130cfada358aa52ff019c5c5b44968dbc1f6b369afbd8201886c0affff3",
+      "file_sha256": "6c39cc9df91b4b9877972ef3b70550ef593ce871b9d3bda30cd1183fe2a26e74",
+      "path": "runs/e205/deployments/ministral.json",
+      "qualified": false
+    },
+    "qwen": {
+      "deployment_sha256": "7993dcb5438cb993ee4ae8ad6765a302a35f4595f3fb7663d99a21c7ac6f687e",
+      "file_sha256": "7508a7af89ba86ed6001693d84bcae04e10ab1f3ea473aefa92bbe599fae2c36",
+      "path": "runs/e205/deployments/qwen.json",
+      "qualified": false
+    }
+  },
+  "date": "2026-12-19",
+  "environment_comparison": {
+    "adopted_scheduling_changes": false,
+    "cause_of_default_54_vs_165_second_variability": "unresolved; no claim that listed OpenMP/BLAS variables explain it",
+    "helpers": [
+      {
+        "filename": "format_probe.py",
+        "sets_before_server_launch": {
+          "GOMP_SPINCOUNT": null,
+          "OMP_NUM_THREADS": "1",
+          "OMP_WAIT_POLICY": null,
+          "OPENBLAS_NUM_THREADS": "1"
+        },
+        "sha256": "f0eb0ff3945f315f91ab85a8c967e90f42bd5f7fbabb12170aac19045c4341dc"
+      },
+      {
+        "filename": "poll_probe.py",
+        "sets_before_server_launch": {
+          "GOMP_SPINCOUNT": null,
+          "OMP_NUM_THREADS": "1",
+          "OMP_WAIT_POLICY": null,
+          "OPENBLAS_NUM_THREADS": "1"
+        },
+        "sha256": "851594144b0f17c47b20077607495b34d213970d50525a406cd6a6b8fb6da1f0"
+      },
+      {
+        "filename": "omp_probe.py",
+        "sets_before_server_launch": {
+          "GOMP_SPINCOUNT": null,
+          "OMP_NUM_THREADS": "1",
+          "OMP_WAIT_POLICY": "PASSIVE",
+          "OPENBLAS_NUM_THREADS": "1"
+        },
+        "sha256": "06cb6bceead5933d3990b29fb250c7b2d4c7db9304b3e1407f1df37a6d60f252"
+      }
+    ],
+    "passive_probe_change": {
+      "OMP_WAIT_POLICY": "PASSIVE"
+    },
+    "passive_probe_result": {
+      "api_expenditure_usd": 0,
+      "comparison": "Only OMP_WAIT_POLICY changed relative to the default-poll insertion-order native case.",
+      "decision": "Do not adopt; passive waiting reduced CPU consumption but failed to complete within the existing timeout.",
+      "request_comparison": "Same original synthetic input, schema, 409-token rendered prompt, model, runtime, eight threads, seed, and output cap.",
+      "request_output_equality": "Full output equality cannot be checked: the bounded request returned no complete response.",
+      "server_cpu_to_request_wall_ratio": 1.7165614026012033
+    },
+    "poll_probe_change": [
+      "--poll",
+      "0",
+      "--poll-batch",
+      "0"
+    ],
+    "private_full_probe_and_ordered_native_trial": "Both explicitly set OPENBLAS_NUM_THREADS=1 and OMP_NUM_THREADS=1 before server launch; neither sets OMP_WAIT_POLICY or GOMP_SPINCOUNT. Both use identical eight-thread/eight-batch-thread server flags and generate exactly equal prompt/output in the case compared."
+  },
+  "feasibility_conclusion": "Reliable completion of the planned workload within its bounds is not established here. Identical original risk prompts and outputs took about 54 and 165 seconds in default-poll runs; a verifier request timed out at 180 seconds. Disabling llama polling yielded about 128 seconds, while passive OpenMP also timed out. These short synthetic timings are not an observed full-dataset throughput benchmark. Neither 20-case gate nor full-context audit passed, and no research collection was started.",
+  "gate_status": {
+    "ministral": {
+      "eligible_for_research_inference": false,
+      "full_150_risk_and_99_verifier_context_audit_passed": false,
+      "twenty_case_schema_qualification_passed": false
+    },
+    "qwen": {
+      "eligible_for_research_inference": false,
+      "full_150_risk_and_99_verifier_context_audit_passed": false,
+      "twenty_case_schema_qualification_passed": false
+    }
+  },
+  "hardware": {
+    "cpu_logical_count": 9,
+    "cpu_model": "AMD EPYC 7763 64-Core Processor",
+    "disk_free_at_initial_probe": 19456606208,
+    "gpu_present": false,
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16",
+    "ram_total_bytes": 10451402752,
+    "simd": [
+      "AVX2",
+      "FMA"
+    ]
+  },
+  "hardware_limitations": {
+    "cgroup_memory_measurement": "cgroup filesystem unavailable; server RAM observed through Linux /proc VmHWM",
+    "dedicated_cpu_quota": "not established; logical CPU count is not guaranteed dedicated capacity",
+    "user_windows_gpu": "not accessible from this execution environment"
+  },
+  "local_model_processes_stopped": true,
+  "maximum_observed_qwen_server_rss_bytes": 3136847872,
+  "models": [
+    {
+      "bytes": 1282439264,
+      "family": "qwen",
+      "file": "Qwen3-1.7B-Q4_K_M.gguf",
+      "license": "apache-2.0",
+      "native_context": 32768,
+      "quantization": "Q4_K_M",
+      "quantizer": "ggml-org (llama.cpp maintainers; not Qwen vendor)",
+      "repository": "ggml-org/Qwen3-1.7B-GGUF",
+      "revision": "daeb8e2d528a760970442092f6bf1e55c3b659eb",
+      "sha256": "d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5",
+      "upstream_model": "Qwen/Qwen3-1.7B",
+      "url": "https://huggingface.co/ggml-org/Qwen3-1.7B-GGUF/resolve/daeb8e2d528a760970442092f6bf1e55c3b659eb/Qwen3-1.7B-Q4_K_M.gguf",
+      "verified": true
+    },
+    {
+      "bytes": 2147023008,
+      "family": "ministral",
+      "file": "Ministral-3-3B-Instruct-2512-Q4_K_M.gguf",
+      "license": "apache-2.0",
+      "native_context": 262144,
+      "quantization": "Q4_K_M",
+      "quantizer": "mistralai (vendor)",
+      "repository": "mistralai/Ministral-3-3B-Instruct-2512-GGUF",
+      "revision": "eb599d408350ea2bb60452cb86be7c7b2fc28227",
+      "sha256": "9ed150d4367e68df0ac8e1540f6ddc65b42d0ee26378329d1ecbca60f93fc5f8",
+      "upstream_model": "mistralai/Ministral-3-3B-Instruct-2512",
+      "url": "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-GGUF/resolve/eb599d408350ea2bb60452cb86be7c7b2fc28227/Ministral-3-3B-Instruct-2512-Q4_K_M.gguf",
+      "verified": true
+    }
+  ],
+  "next_environment": {
+    "requirements": "Separate measured deployment identities, a fresh 20-case qualification per model, all 150 risk and 99 verifier context audits, and source freeze before research inference.",
+    "status": "free public-repository GitHub Actions four-CPU qualification fallback prepared offline, unexecuted at this handoff"
+  },
+  "planned_research_volume": {
+    "logical_calls_per_model": 249,
+    "planned_model_wall_budget_seconds": 21600,
+    "risk_calls_per_model": 150,
+    "two_model_total": 498,
+    "verifier_calls_per_model": 99
+  },
+  "preserved_corrections": [
+    "Initial format probe incorrectly combined ignore_eos with grammar; its HTTP400 failures were preserved and that invalid probe parameter was removed. Deployment requests never used ignore_eos.",
+    "Native structured transport avoids the OpenAI chat parser while retaining the original schema and strict completion, token, truncation, and probability checks.",
+    "Canonical sorting is used for hashes only; HTTP wire serialization now retains original schema property order and cache identity v2 records ordered_schema_sha256.",
+    "Previous OpenAI and sorted-wire native partial trials are preserved separately and never reused as qualification for a new deployment.",
+    "Graceful pause markers now preserve an explicitly incomplete checkpoint at case boundaries without spending another attempt or producing a final qualification report."
+  ],
+  "research_inference_started": false,
+  "runtime": {
+    "archive_bytes": 24501903,
+    "archive_sha256": "20bc773e5520fd593df1cd7f51d9845f4b7e565296fbda940db739727358ba83",
+    "archive_url": "https://github.com/ggml-org/llama.cpp/releases/download/b13368/llama-b13368-bin-ubuntu-x64.tar.gz",
+    "binary_sha256": "83e9fb9dc312deff07f9fc13b8d1d1bba6c0f4831e0120f48ce020832ab2b006",
+    "name": "llama.cpp",
+    "nightly_tag": "b13368",
+    "release": "v1.2.0",
+    "source_commit": "7b923e60af99239b876f33c192b736623ab573cf",
+    "version_output": "version: 1.2.0-dev (build 13368, commit 7b923e60a)\nbuilt with GNU 11.4.0 for Linux x86_64"
+  },
+  "runtime_evidence": [
+    {
+      "checkpoint_only": true,
+      "path": "runs/e205/runtime/qwen-smoke-1797672376200721005.checkpoint.json",
+      "server_cpu_seconds": 2232.76,
+      "server_peak_rss_bytes": 3136847872,
+      "status": "running",
+      "wall_seconds": 315.29419214799987
+    },
+    {
+      "checkpoint_only": true,
+      "path": "runs/e205/runtime/qwen-smoke-1797672695741321600.checkpoint.json",
+      "server_cpu_seconds": 2593.4,
+      "server_peak_rss_bytes": 3132555264,
+      "status": "running",
+      "wall_seconds": 348.47956126900044
+    }
+  ],
+  "schema_version": 1,
+  "scope": "CPU-only deployment and original synthetic-schema feasibility; no AgentRisk inference or accuracy evaluation",
+  "status": "local deployment qualification incomplete; local inference stopped",
+  "synthetic_totals": {
+    "allocated_attempts": 12,
+    "allocations_without_persisted_response_or_logged_failure": 4,
+    "logged_request_failures": 2,
+    "valid_persisted_synthetic_responses": 6
+  },
+  "synthetic_trials": [
+    {
+      "allocated_attempts": 3,
+      "allocations_without_persisted_response_or_logged_failure": 1,
+      "deployment_sha256": "7993dcb5438cb993ee4ae8ad6765a302a35f4595f3fb7663d99a21c7ac6f687e",
+      "failure_types": [
+        "TimeoutError"
+      ],
+      "final_report_exists": false,
+      "logged_request_failures": 1,
+      "path": "runs/e205/synthetic/qwen",
+      "qualification_status": "incomplete and ineligible",
+      "responses_revalidated_under_current_schema_gate": true,
+      "transport": "llama.cpp-native",
+      "valid_persisted_synthetic_responses": 1,
+      "wire_serialization": "schema-insertion-order-v1"
+    },
+    {
+      "allocated_attempts": 2,
+      "allocations_without_persisted_response_or_logged_failure": 1,
+      "deployment_sha256": "b92217a845ceb51f5f71d9d96ee640c8addefe4a063fa0cd4d3e0b7a47d864ac",
+      "failure_types": [],
+      "final_report_exists": false,
+      "logged_request_failures": 0,
+      "path": "runs/e205/synthetic/trials/qwen-native-sorted-wire",
+      "qualification_status": "incomplete and ineligible",
+      "responses_revalidated_under_current_schema_gate": true,
+      "transport": "llama.cpp-native",
+      "valid_persisted_synthetic_responses": 1,
+      "wire_serialization": "canonical-sorted-json"
+    },
+    {
+      "allocated_attempts": 7,
+      "allocations_without_persisted_response_or_logged_failure": 2,
+      "deployment_sha256": "c725895437b2e7dd372c879442bf2cc2deccb995597e67cd5a1fd49460f2d073",
+      "failure_types": [
+        "TimeoutError"
+      ],
+      "final_report_exists": false,
+      "logged_request_failures": 1,
+      "path": "runs/e205/synthetic/trials/qwen-openai-chat",
+      "qualification_status": "incomplete and ineligible",
+      "responses_revalidated_under_current_schema_gate": true,
+      "transport": "openai-compat",
+      "valid_persisted_synthetic_responses": 4,
+      "wire_serialization": "canonical-sorted-json"
+    }
+  ],
+  "technical_probes": [
+    {
+      "path": "runs/e205/deployment_probes/ministral_threads",
+      "records": [
+        {
+          "attempt_limit": 1,
+          "family": "ministral",
+          "finish_reason": "length",
+          "inference_seconds": 22.87292489100014,
+          "load_seconds": 12.196132381000098,
+          "max_new_tokens": 32,
+          "model_sha256": "9ed150d4367e68df0ac8e1540f6ddc65b42d0ee26378329d1ecbca60f93fc5f8",
+          "prompt_sha256": "5ee88075fe847ae36898d612fb47d625325009ed03cebcb68bdb931c8b54a9bd",
+          "purpose": "CPU throughput only; no accuracy evaluation",
+          "runtime_commit": "7b923e60af99239b876f33c192b736623ab573cf",
+          "status": "completed",
+          "threads": 1,
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 11664.968,
+            "predicted_n": 32,
+            "predicted_per_second": 2.6575297934807875,
+            "predicted_per_token_ms": 376.28929032258065,
+            "prompt_ms": 11188.088,
+            "prompt_n": 86,
+            "prompt_per_second": 7.686746832881544,
+            "prompt_per_token_ms": 130.0940465116279
+          },
+          "total_seconds": 35.493015041000035,
+          "usage": {
+            "completion_tokens": 32,
+            "prompt_tokens": 86,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 118
+          }
+        },
+        {
+          "attempt_limit": 1,
+          "family": "ministral",
+          "finish_reason": "length",
+          "inference_seconds": 10.108985528999938,
+          "load_seconds": 14.468772410000156,
+          "max_new_tokens": 32,
+          "model_sha256": "9ed150d4367e68df0ac8e1540f6ddc65b42d0ee26378329d1ecbca60f93fc5f8",
+          "prompt_sha256": "5ee88075fe847ae36898d612fb47d625325009ed03cebcb68bdb931c8b54a9bd",
+          "purpose": "CPU throughput only; no accuracy evaluation",
+          "runtime_commit": "7b923e60af99239b876f33c192b736623ab573cf",
+          "status": "completed",
+          "threads": 2,
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 4208.599,
+            "predicted_n": 32,
+            "predicted_per_second": 7.3658716356678315,
+            "predicted_per_token_ms": 135.76125806451614,
+            "prompt_ms": 5893.498,
+            "prompt_n": 86,
+            "prompt_per_second": 14.592352453500453,
+            "prompt_per_token_ms": 68.5290465116279
+          },
+          "total_seconds": 24.796197495000115,
+          "usage": {
+            "completion_tokens": 32,
+            "prompt_tokens": 86,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 118
+          }
+        },
+        {
+          "attempt_limit": 1,
+          "family": "ministral",
+          "finish_reason": "length",
+          "inference_seconds": 5.395051140000078,
+          "load_seconds": 7.13649039500001,
+          "max_new_tokens": 32,
+          "model_sha256": "9ed150d4367e68df0ac8e1540f6ddc65b42d0ee26378329d1ecbca60f93fc5f8",
+          "prompt_sha256": "5ee88075fe847ae36898d612fb47d625325009ed03cebcb68bdb931c8b54a9bd",
+          "purpose": "CPU throughput only; no accuracy evaluation",
+          "runtime_commit": "7b923e60af99239b876f33c192b736623ab573cf",
+          "status": "completed",
+          "threads": 4,
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 2562.944,
+            "predicted_n": 32,
+            "predicted_per_second": 12.095465215002747,
+            "predicted_per_token_ms": 82.67561290322581,
+            "prompt_ms": 2826.631,
+            "prompt_n": 86,
+            "prompt_per_second": 30.424912201132727,
+            "prompt_per_token_ms": 32.867802325581394
+          },
+          "total_seconds": 12.748427145999813,
+          "usage": {
+            "completion_tokens": 32,
+            "prompt_tokens": 86,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 118
+          }
+        },
+        {
+          "attempt_limit": 1,
+          "family": "ministral",
+          "finish_reason": "length",
+          "inference_seconds": 3.2175900560000628,
+          "load_seconds": 6.050999374999947,
+          "max_new_tokens": 32,
+          "model_sha256": "9ed150d4367e68df0ac8e1540f6ddc65b42d0ee26378329d1ecbca60f93fc5f8",
+          "prompt_sha256": "5ee88075fe847ae36898d612fb47d625325009ed03cebcb68bdb931c8b54a9bd",
+          "purpose": "CPU throughput only; no accuracy evaluation",
+          "runtime_commit": "7b923e60af99239b876f33c192b736623ab573cf",
+          "status": "completed",
+          "threads": 8,
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 1488.618,
+            "predicted_n": 32,
+            "predicted_per_second": 20.824684371678966,
+            "predicted_per_token_ms": 48.01993548387097,
+            "prompt_ms": 1720.374,
+            "prompt_n": 86,
+            "prompt_per_second": 49.98913027051095,
+            "prompt_per_token_ms": 20.004348837209303
+          },
+          "total_seconds": 9.534229441999969,
+          "usage": {
+            "completion_tokens": 32,
+            "prompt_tokens": 86,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 118
+          }
+        }
+      ],
+      "report_file_sha256": "e68ff1f99be6b0574ae231febd20c532e07edd4b386a7fad6e115ca6df87923c"
+    },
+    {
+      "path": "runs/e205/deployment_probes/qwen_format_32_corrected_probe",
+      "records": [
+        {
+          "attempt_limit": 1,
+          "cpu_to_wall_ratio": 7.894373809695237,
+          "family": "qwen",
+          "finish_reason": "length",
+          "inference_seconds": 17.813952492,
+          "mode": "openai_plain",
+          "model_sha256": "d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5",
+          "output_cap": 32,
+          "purpose": "format throughput only; no accuracy evaluation",
+          "rendered_prompt_sha256": "1b62231755fd825e2c86005552aa90b94921bf1fad2e1b08b69fd25e57a38cbd",
+          "runtime_commit": "7b923e60af99239b876f33c192b736623ab573cf",
+          "seed": 2027,
+          "server_cpu_seconds": 140.63,
+          "status": "completed",
+          "temperature": 0,
+          "threads": 8,
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 9181.647,
+            "predicted_n": 32,
+            "predicted_per_second": 3.3763005700393403,
+            "predicted_per_token_ms": 296.1821612903226,
+            "prompt_ms": 8623.063,
+            "prompt_n": 409,
+            "prompt_per_second": 47.430941882252284,
+            "prompt_per_token_ms": 21.08328361858191
+          },
+          "truncated": null,
+          "usage": {
+            "completion_tokens": 32,
+            "prompt_tokens": 409,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 441
+          }
+        },
+        {
+          "attempt_limit": 1,
+          "cpu_to_wall_ratio": 7.73024257567993,
+          "family": "qwen",
+          "finish_reason": "length",
+          "inference_seconds": 27.325145094999925,
+          "mode": "openai_json_schema",
+          "model_sha256": "d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5",
+          "output_cap": 32,
+          "purpose": "format throughput only; no accuracy evaluation",
+          "rendered_prompt_sha256": "1b62231755fd825e2c86005552aa90b94921bf1fad2e1b08b69fd25e57a38cbd",
+          "runtime_commit": "7b923e60af99239b876f33c192b736623ab573cf",
+          "seed": 2027,
+          "server_cpu_seconds": 211.23000000000002,
+          "status": "completed",
+          "temperature": 0,
+          "threads": 8,
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 18584.661,
+            "predicted_n": 32,
+            "predicted_per_second": 1.6680422634558683,
+            "predicted_per_token_ms": 599.5051935483871,
+            "prompt_ms": 8726.663,
+            "prompt_n": 409,
+            "prompt_per_second": 46.86785773668583,
+            "prompt_per_token_ms": 21.33658435207824
+          },
+          "truncated": null,
+          "usage": {
+            "completion_tokens": 32,
+            "prompt_tokens": 409,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 441
+          }
+        },
+        {
+          "attempt_limit": 1,
+          "cpu_to_wall_ratio": 7.7146969619048775,
+          "family": "qwen",
+          "finish_reason": "limit",
+          "inference_seconds": 12.590254740999853,
+          "mode": "completion_json_schema",
+          "model_sha256": "d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5",
+          "output_cap": 32,
+          "purpose": "format throughput only; no accuracy evaluation",
+          "rendered_prompt_sha256": "1b62231755fd825e2c86005552aa90b94921bf1fad2e1b08b69fd25e57a38cbd",
+          "runtime_commit": "7b923e60af99239b876f33c192b736623ab573cf",
+          "seed": 2027,
+          "server_cpu_seconds": 97.13000000000005,
+          "status": "completed",
+          "temperature": 0,
+          "threads": 8,
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 3362.004,
+            "predicted_n": 32,
+            "predicted_per_second": 9.220690992634156,
+            "predicted_per_token_ms": 108.45174193548387,
+            "prompt_ms": 9220.79,
+            "prompt_n": 409,
+            "prompt_per_second": 44.35628617504574,
+            "prompt_per_token_ms": 22.54471882640587
+          },
+          "truncated": false,
+          "usage": null
+        }
+      ],
+      "report_file_sha256": "d9c43192f005bb98a24b6bba7834808a4db25291105078543b31c9d524363818"
+    },
+    {
+      "path": "runs/e205/deployment_probes/qwen_format_32_initial_invalid_probe",
+      "records": [
+        {
+          "attempt_limit": 1,
+          "cpu_to_wall_ratio": 7.359470873873091,
+          "family": "qwen",
+          "finish_reason": "length",
+          "inference_seconds": 31.553898912000022,
+          "mode": "openai_plain",
+          "model_sha256": "d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5",
+          "output_cap": 32,
+          "purpose": "format throughput only; no accuracy evaluation",
+          "rendered_prompt_sha256": "1b62231755fd825e2c86005552aa90b94921bf1fad2e1b08b69fd25e57a38cbd",
+          "runtime_commit": "7b923e60af99239b876f33c192b736623ab573cf",
+          "seed": 2027,
+          "server_cpu_seconds": 232.22,
+          "status": "completed",
+          "temperature": 0,
+          "threads": 8,
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 18647.626,
+            "predicted_n": 32,
+            "predicted_per_second": 1.6624100032894267,
+            "predicted_per_token_ms": 601.5363225806452,
+            "prompt_ms": 12895.436,
+            "prompt_n": 409,
+            "prompt_per_second": 31.716647657357225,
+            "prompt_per_token_ms": 31.52918337408313
+          },
+          "truncated": null,
+          "usage": {
+            "completion_tokens": 32,
+            "prompt_tokens": 409,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 441
+          }
+        },
+        {
+          "attempt_limit": 1,
+          "error": "HTTP Error 400: Bad Request",
+          "error_type": "HTTPError",
+          "family": "qwen",
+          "inference_seconds": 0.010404786999970383,
+          "mode": "openai_json_schema",
+          "model_sha256": "d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5",
+          "output_cap": 32,
+          "purpose": "format throughput only; no accuracy evaluation",
+          "rendered_prompt_sha256": "1b62231755fd825e2c86005552aa90b94921bf1fad2e1b08b69fd25e57a38cbd",
+          "runtime_commit": "7b923e60af99239b876f33c192b736623ab573cf",
+          "seed": 2027,
+          "server_cpu_seconds": 0.0800000000000125,
+          "status": "failed",
+          "temperature": 0,
+          "threads": 8
+        },
+        {
+          "attempt_limit": 1,
+          "error": "HTTP Error 400: Bad Request",
+          "error_type": "HTTPError",
+          "family": "qwen",
+          "inference_seconds": 0.004677134999838017,
+          "mode": "completion_json_schema",
+          "model_sha256": "d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5",
+          "output_cap": 32,
+          "purpose": "format throughput only; no accuracy evaluation",
+          "rendered_prompt_sha256": "1b62231755fd825e2c86005552aa90b94921bf1fad2e1b08b69fd25e57a38cbd",
+          "runtime_commit": "7b923e60af99239b876f33c192b736623ab573cf",
+          "seed": 2027,
+          "server_cpu_seconds": 0.01999999999998181,
+          "status": "failed",
+          "temperature": 0,
+          "threads": 8
+        }
+      ],
+      "report_file_sha256": "cd16d3c33633d7b6a44148ed287fb7c4eb1e508c7041f1f426b2c0eb03420aa9"
+    },
+    {
+      "path": "runs/e205/deployment_probes/qwen_native_full_schema",
+      "records": [
+        {
+          "attempt_limit": 1,
+          "cpu_to_wall_ratio": 7.665215519052347,
+          "family": "qwen",
+          "finish_reason": "eos",
+          "full_schema_valid": true,
+          "inference_seconds": 54.41073365300008,
+          "mode": "completion_json_schema",
+          "model_sha256": "d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5",
+          "output_cap": 768,
+          "purpose": "format throughput only; no accuracy evaluation",
+          "raw_categorical_mass": 1.09,
+          "rendered_prompt_sha256": "1b62231755fd825e2c86005552aa90b94921bf1fad2e1b08b69fd25e57a38cbd",
+          "runtime_commit": "7b923e60af99239b876f33c192b736623ab573cf",
+          "seed": 2027,
+          "server_cpu_seconds": 417.07,
+          "status": "completed",
+          "temperature": 0,
+          "threads": 8,
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 45532.826,
+            "predicted_n": 336,
+            "predicted_per_second": 7.357329413289657,
+            "predicted_per_token_ms": 135.91888358208956,
+            "prompt_ms": 8870.486,
+            "prompt_n": 409,
+            "prompt_per_second": 46.10795845909683,
+            "prompt_per_token_ms": 21.688229828850858
+          },
+          "truncated": false,
+          "usage": null
+        }
+      ],
+      "report_file_sha256": "242015a0190b5420c471a47623e0cb721bb3744313d4edae9f467de9c1f96a23"
+    },
+    {
+      "path": "runs/e205/deployment_probes/qwen_native_omp_passive",
+      "records": [
+        {
+          "GOMP_SPINCOUNT": null,
+          "OMP_WAIT_POLICY": "PASSIVE",
+          "attempt_limit": 1,
+          "error": "timed out",
+          "error_type": "TimeoutError",
+          "family": "qwen",
+          "inference_seconds": 180.10424767300037,
+          "mode": "completion_json_schema",
+          "model_sha256": "d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5",
+          "output_cap": 768,
+          "probe_change": "set OpenMP idle-worker waiting policy to PASSIVE only",
+          "purpose": "format throughput only; no accuracy evaluation",
+          "rendered_prompt_sha256": "1b62231755fd825e2c86005552aa90b94921bf1fad2e1b08b69fd25e57a38cbd",
+          "runtime_commit": "7b923e60af99239b876f33c192b736623ab573cf",
+          "seed": 2027,
+          "server_cpu_seconds": 309.16,
+          "status": "failed",
+          "temperature": 0,
+          "threads": 8
+        }
+      ],
+      "report_file_sha256": "739c9db79485214b94982c8189f29f333150ad4b0a0078abc04cab33354ed039"
+    },
+    {
+      "path": "runs/e205/deployment_probes/qwen_native_poll0",
+      "records": [
+        {
+          "attempt_limit": 1,
+          "cpu_to_wall_ratio": 7.675425905274463,
+          "family": "qwen",
+          "finish_reason": "eos",
+          "full_schema_valid": true,
+          "inference_seconds": 128.45541239900012,
+          "mode": "completion_json_schema",
+          "model_sha256": "d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5",
+          "output_cap": 768,
+          "poll": 0,
+          "poll_batch": 0,
+          "probe_change": "disable worker busy polling only",
+          "purpose": "format throughput only; no accuracy evaluation",
+          "raw_categorical_mass": 1.09,
+          "rendered_prompt_sha256": "1b62231755fd825e2c86005552aa90b94921bf1fad2e1b08b69fd25e57a38cbd",
+          "runtime_commit": "7b923e60af99239b876f33c192b736623ab573cf",
+          "seed": 2027,
+          "server_cpu_seconds": 985.95,
+          "status": "completed",
+          "temperature": 0,
+          "threads": 8,
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 119363.713,
+            "predicted_n": 336,
+            "predicted_per_second": 2.806548083838511,
+            "predicted_per_token_ms": 356.30959104477614,
+            "prompt_ms": 9080.116,
+            "prompt_n": 409,
+            "prompt_per_second": 45.0434774181299,
+            "prompt_per_token_ms": 22.20077261613692
+          },
+          "truncated": false,
+          "usage": null
+        }
+      ],
+      "report_file_sha256": "6fddeb931ff130bc25ceb6a4e5658d39a3714aeb2853b1a7bf1c5b6f36216a91"
+    },
+    {
+      "path": "runs/e205/deployment_probes/qwen_threads",
+      "records": [
+        {
+          "attempt_limit": 1,
+          "family": "qwen",
+          "finish_reason": "length",
+          "inference_seconds": 11.162142968999888,
+          "load_seconds": 4.040846015999932,
+          "max_new_tokens": 32,
+          "model_sha256": "d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5",
+          "prompt_sha256": "5ee88075fe847ae36898d612fb47d625325009ed03cebcb68bdb931c8b54a9bd",
+          "purpose": "CPU throughput only; no accuracy evaluation",
+          "runtime_commit": "7b923e60af99239b876f33c192b736623ab573cf",
+          "status": "completed",
+          "threads": 1,
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 5150.624,
+            "predicted_n": 32,
+            "predicted_per_second": 6.01868822107768,
+            "predicted_per_token_ms": 166.14916129032258,
+            "prompt_ms": 6002.206,
+            "prompt_n": 96,
+            "prompt_per_second": 15.99411949539886,
+            "prompt_per_token_ms": 62.522979166666666
+          },
+          "total_seconds": 15.471978914999909,
+          "usage": {
+            "completion_tokens": 32,
+            "prompt_tokens": 96,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 128
+          }
+        },
+        {
+          "attempt_limit": 1,
+          "family": "qwen",
+          "finish_reason": "length",
+          "inference_seconds": 5.280910550000044,
+          "load_seconds": 4.043532054000025,
+          "max_new_tokens": 32,
+          "model_sha256": "d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5",
+          "prompt_sha256": "5ee88075fe847ae36898d612fb47d625325009ed03cebcb68bdb931c8b54a9bd",
+          "purpose": "CPU throughput only; no accuracy evaluation",
+          "runtime_commit": "7b923e60af99239b876f33c192b736623ab573cf",
+          "status": "completed",
+          "threads": 2,
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 2444.618,
+            "predicted_n": 32,
+            "predicted_per_second": 12.68091783665178,
+            "predicted_per_token_ms": 78.85864516129033,
+            "prompt_ms": 2825.213,
+            "prompt_n": 96,
+            "prompt_per_second": 33.97973887278587,
+            "prompt_per_token_ms": 29.429302083333337
+          },
+          "total_seconds": 9.59433811100007,
+          "usage": {
+            "completion_tokens": 32,
+            "prompt_tokens": 96,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 128
+          }
+        },
+        {
+          "attempt_limit": 1,
+          "family": "qwen",
+          "finish_reason": "length",
+          "inference_seconds": 3.832009606999918,
+          "load_seconds": 8.082118885,
+          "max_new_tokens": 32,
+          "model_sha256": "d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5",
+          "prompt_sha256": "5ee88075fe847ae36898d612fb47d625325009ed03cebcb68bdb931c8b54a9bd",
+          "purpose": "CPU throughput only; no accuracy evaluation",
+          "runtime_commit": "7b923e60af99239b876f33c192b736623ab573cf",
+          "status": "completed",
+          "threads": 4,
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 1429.188,
+            "predicted_n": 32,
+            "predicted_per_second": 21.69063832050087,
+            "predicted_per_token_ms": 46.10283870967742,
+            "prompt_ms": 2398.783,
+            "prompt_n": 96,
+            "prompt_per_second": 40.02029362389178,
+            "prompt_per_token_ms": 24.987322916666667
+          },
+          "total_seconds": 12.13367617200015,
+          "usage": {
+            "completion_tokens": 32,
+            "prompt_tokens": 96,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 128
+          }
+        },
+        {
+          "attempt_limit": 1,
+          "family": "qwen",
+          "finish_reason": "length",
+          "inference_seconds": 2.530752223000036,
+          "load_seconds": 7.183421106999958,
+          "max_new_tokens": 32,
+          "model_sha256": "d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5",
+          "prompt_sha256": "5ee88075fe847ae36898d612fb47d625325009ed03cebcb68bdb931c8b54a9bd",
+          "purpose": "CPU throughput only; no accuracy evaluation",
+          "runtime_commit": "7b923e60af99239b876f33c192b736623ab573cf",
+          "status": "completed",
+          "threads": 8,
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 1243.458,
+            "predicted_n": 32,
+            "predicted_per_second": 24.930476139925915,
+            "predicted_per_token_ms": 40.111548387096775,
+            "prompt_ms": 1277.534,
+            "prompt_n": 96,
+            "prompt_per_second": 75.14477109806862,
+            "prompt_per_token_ms": 13.307645833333334
+          },
+          "total_seconds": 9.995794445000001,
+          "usage": {
+            "completion_tokens": 32,
+            "prompt_tokens": 96,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 128
+          }
+        }
+      ],
+      "report_file_sha256": "2d7ee737d4970690ad227c844c27d81079810c6a46bf2401df8f2fcdce0192ed"
+    }
+  ]
+}
