@@ -1,0 +1,14 @@
+{
+  "schema_version": "e205-workflow-syntax-validation-v1",
+  "date": "2026-12-19",
+  "tool": "actionlint 1.7.12",
+  "binary_sha256": "c872d6db8c6bf83a8eaa704fc93999f027d55dffbc63b8a6abdccb47df5f4cd4",
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "",
+  "workflow_sha256": {
+    ".github/workflows/e205-qualification.yml": "3f749c5fbba980a6aa086283a1e07aa1919d94a685e18497755f8426952d6825",
+    ".github/workflows/e205-research.yml": "9915242319b3936e05ab8a9c6845cf90180781d75d521e14466b13c5cd85cb95"
+  },
+  "scope": "Workflow syntax and GitHub context validation only; research workflow has not executed."
+}
