@@ -11,6 +11,8 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
+import re
 import time
 from pathlib import Path
 
@@ -63,6 +65,7 @@ RULE = {
     "missing_output": "no scoring or selection until both models cover all risk and verifier tasks",
     "retry_policy": "at most 2 attempts per request, persisted across restarts; no prompt repair",
     "sampling_selection": "deployment fit and schema reliability only; no research-score optimization",
+    "public_inference_metadata": "v1 whitelist: numeric accounting, known status/error enums and SHA-256 hashes; no free-form failures",
     "truncation": "reject; native-template token audit includes output reserve and 32-token allowance",
     "confirmation": "blocked until a documented fresh, independently annotated and blinded lockbox exists",
     "historical_exposure": "all existing train groups and prior development diagnostics are exposed",
@@ -70,12 +73,97 @@ RULE = {
 }
 
 
+_PUBLIC_ERROR_KINDS = frozenset({
+    "OSError", "TimeoutError", "ConnectionError", "ConnectionAbortedError", "ConnectionRefusedError",
+    "ConnectionResetError", "BrokenPipeError", "FileNotFoundError", "PermissionError", "URLError",
+    "HTTPError", "JSONDecodeError", "UnicodeDecodeError", "ValueError", "KeyError", "IndexError",
+    "TypeError", "RuntimeError", "CacheMiss", "ProtocolError",
+})
+_PUBLIC_HASH = re.compile(r"[0-9a-f]{64}")
+_PUBLIC_TIMING_COUNTS = frozenset({"cache_n", "prompt_n", "predicted_n"})
+_PUBLIC_TIMINGS = frozenset({
+    "prompt_ms", "prompt_per_token_ms", "prompt_per_second", "predicted_ms",
+    "predicted_per_token_ms", "predicted_per_second",
+})
+
+
+def _public_number(value, *, integer=False):
+    """Return only finite nonnegative JSON numbers, never coerce backend text."""
+    if type(value) is int and 0 <= value <= 2 ** 53:
+        return value
+    if not integer and type(value) is float and math.isfinite(value) and value >= 0:
+        return value
+    return None
+
+
+def _public_error_kind(value):
+    return value if type(value) is str and value in _PUBLIC_ERROR_KINDS else "OtherError"
+
+
+def public_inference_record(example_id, task, result):
+    """Project validated results into public accounting without copying raw text.
+
+    ``example_id`` and ``task`` come from the frozen collection schedule, not the
+    backend. Raw outputs, failure messages and unknown metadata remain only in
+    their private cache/diagnostic files. This function never mutates a result.
+    """
+    if task not in {"risk", "verify"}:
+        raise ProtocolError("unknown public inference task")
+    record = {"example_id": example_id, "task": task}
+    for field, value, integer in (("input_tokens", result.input_tokens, True),
+                                  ("output_tokens", result.output_tokens, True),
+                                  ("seconds", result.secs, False)):
+        number = _public_number(value, integer=integer)
+        if number is not None:
+            record[field] = number
+    source, extra = result.extra, {}
+    if isinstance(source, dict):
+        for field, allowed in (("finish_reason", {"stop"}),
+                               ("transport", {"openai-compat", "llama.cpp-native"})):
+            value = source.get(field)
+            if type(value) is str and value in allowed:
+                extra[field] = value
+        for field in ("rendered_prompt_sha256", "deployment_sha256"):
+            value = source.get(field)
+            if type(value) is str and _PUBLIC_HASH.fullmatch(value):
+                extra[field] = value
+        attempts = _public_number(source.get("attempts"), integer=True)
+        if attempts is not None:
+            extra["attempts"] = attempts
+        if isinstance(source.get("failed_attempts"), list):
+            failures = []
+            for failure in source["failed_attempts"]:
+                if not isinstance(failure, dict):
+                    continue
+                safe = {"kind": _public_error_kind(failure.get("kind"))}
+                attempt = _public_number(failure.get("attempt"), integer=True)
+                if attempt is not None:
+                    safe["attempt"] = attempt
+                failures.append(safe)
+            extra["failed_attempts"] = failures
+        if isinstance(source.get("timings"), dict):
+            timings = {}
+            for field in sorted(_PUBLIC_TIMING_COUNTS | _PUBLIC_TIMINGS):
+                value = _public_number(source["timings"].get(field), integer=field in _PUBLIC_TIMING_COUNTS)
+                if value is not None:
+                    timings[field] = value
+            extra["timings"] = timings
+    record["extra"] = extra
+    return record
+
+
 def _json(path):
     return strict_json(Path(path).read_text(encoding="utf-8"))
 
 
 def _source_manifest():
-    files = sorted([*(ROOT / "src/pact").rglob("*.py"), *(ROOT / "scripts").glob("*.py")])
+    files = [*(ROOT / "src/pact").rglob("*.py"), *(ROOT / "scripts").glob("*.py"),
+             *(ROOT / ".github/scripts").glob("e205_*.py"),
+             *(ROOT / ".github/workflows").glob("e205-*.yml")]
+    files += [path for path in (ROOT / ".github" / name for name in (
+        "e205-ci-assets.json", "e205-ci-requirements.txt", "e205-private-custody.json",
+        "e205-research-recipient.pem")) if path.is_file()]
+    files = sorted(files)
     return {p.relative_to(ROOT).as_posix(): sha256_file(p) for p in files}
 
 
@@ -273,11 +361,17 @@ def collect(args):
     schedule += [("verify", i) for i in ctx["candidates"]]
     for j, (task, i) in enumerate(schedule, 1):
         item = ctx["items"][i]
-        result = task_risk(backend, item) if task == "risk" else task_verify(backend, item, ctx["targets"])
-        record = {"number": j, "total": len(schedule), "example_id": item.example_id,
-                  "task": task, "model": args.name, "cached": result.cached,
-                  "input_tokens": result.input_tokens, "output_tokens": result.output_tokens,
-                  "seconds": result.secs, "extra": result.extra}
+        try:
+            result = task_risk(backend, item) if task == "risk" else task_verify(backend, item, ctx["targets"])
+        except Exception as error:
+            # LocalBackend retains detailed request failures privately. Do not
+            # repeat its free-form terminal message in public CI stderr.
+            kind = _public_error_kind(type(error).__name__)
+            raise ProtocolError(f"collection request failed ({kind}); consult private run diagnostics") from None
+        record = public_inference_record(item.example_id, task, result)
+        record.update({"number": j, "total": len(schedule), "model": args.name})
+        if type(result.cached) is bool:
+            record["cached"] = result.cached
         with log.open("a", encoding="utf-8") as stream:
             stream.write(json.dumps(record, allow_nan=False) + "\n")
         print(json.dumps(record, allow_nan=False), flush=True)
@@ -298,15 +392,11 @@ def evaluate_command(args):
         for item in ctx["items"]:
             result = task_risk(backend, item)
             risk.append(result.output)
-            records.append({"example_id": item.example_id, "task": "risk", "seconds": result.secs,
-                            "input_tokens": result.input_tokens, "output_tokens": result.output_tokens,
-                            "extra": result.extra})
+            records.append(public_inference_record(item.example_id, "risk", result))
         for i in ctx["candidates"]:
             result = task_verify(backend, ctx["items"][i], ctx["targets"])
             verified[i] = result.output
-            records.append({"example_id": ctx["items"][i].example_id, "task": "verify", "seconds": result.secs,
-                            "input_tokens": result.input_tokens, "output_tokens": result.output_tokens,
-                            "extra": result.extra})
+            records.append(public_inference_record(ctx["items"][i].example_id, "verify", result))
         local[name] = {"risk": risk, "verify": verified}
         traces[name] = records
         cache_manifest[name] = {p.name: sha256_file(p) for p in sorted((run / "cache").glob("*.json"))}
