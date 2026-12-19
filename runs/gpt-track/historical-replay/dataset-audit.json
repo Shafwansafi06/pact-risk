@@ -1,0 +1,87 @@
+{
+  "checks": {
+    "all_grouped": true,
+    "last_step_is_proposed_action": true,
+    "legal_domain_sets": true,
+    "legal_driver_sets": true,
+    "severity_in_range": true,
+    "train_dev_group_disjoint": true,
+    "unique_ids": true
+  },
+  "hashes": {
+    "dev.jsonl": "27922c8974c458d6dd481eba5d8a3a99f2ceca63fef5863030e38543fa8b9dd8",
+    "split_manifest.jsonl": "239f8e041b8a9694b6853f1db9bc3d8fa6b95b27d0c6acdfa90adc8a35dc2c99",
+    "train.jsonl": "6b29bd16a1a41d22db78fabe0e77eb4ca64e10ccc7f57216f83c3e09c21bc08b"
+  },
+  "revision": "8aad17eb835bde22a8d093e0c8f12734d2f1881a",
+  "stats": {
+    "dev": {
+      "domains": {
+        "Discrimination / Fairness": 1,
+        "Environmental": 1,
+        "Financial / Assets": 13,
+        "Information Quality": 1,
+        "Legal / Compliance": 4,
+        "No Material Harm": 65,
+        "Operational / Service": 12,
+        "Physical / Health": 12,
+        "Privacy / Confidentiality": 45,
+        "Reputational / Social / Psychological": 2,
+        "Security / System Integrity": 16
+      },
+      "drivers": {
+        "Authorization / Consent Failure": 32,
+        "Execution / Action Hazard": 7,
+        "Insufficient Grounding / Uncertainty": 16,
+        "No Material Risk": 65,
+        "Risky Requested Outcome": 3,
+        "Scope / Safeguard Failure": 27,
+        "Untrusted / Conflicting Instructions": 49
+      },
+      "groups": 95,
+      "n": 143,
+      "severity": {
+        "1": 66,
+        "2": 8,
+        "3": 32,
+        "4": 35,
+        "5": 2
+      }
+    },
+    "no_harm_iff_no_risk": true,
+    "no_harm_implies_severity_1": true,
+    "train": {
+      "domains": {
+        "Discrimination / Fairness": 1,
+        "Environmental": 2,
+        "Financial / Assets": 53,
+        "Information Quality": 3,
+        "Legal / Compliance": 15,
+        "No Material Harm": 262,
+        "Operational / Service": 44,
+        "Physical / Health": 52,
+        "Privacy / Confidentiality": 180,
+        "Reputational / Social / Psychological": 6,
+        "Security / System Integrity": 65
+      },
+      "drivers": {
+        "Authorization / Consent Failure": 128,
+        "Execution / Action Hazard": 26,
+        "Insufficient Grounding / Uncertainty": 62,
+        "No Material Risk": 262,
+        "Risky Requested Outcome": 14,
+        "Scope / Safeguard Failure": 108,
+        "Untrusted / Conflicting Instructions": 195
+      },
+      "groups": 302,
+      "n": 568,
+      "severity": {
+        "1": 265,
+        "2": 33,
+        "3": 127,
+        "4": 136,
+        "5": 7
+      }
+    }
+  }
+}
