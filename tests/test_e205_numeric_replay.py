@@ -1,6 +1,7 @@
 """Synthetic public-artifact fixtures only; no model inference or research results.
 
-The pure evaluator already has analytical coverage in test_e205_evaluation.py.
+The pure evaluator already has analytical coverage in test_e205_evaluation.py
+(the historical test filename is retained; its imports now target E206).
 Here an analytical evaluator stub checks orchestration, complete numeric inputs,
 receipt integrity, and exact comparison of scientific outputs without running
 expensive research bootstraps for each malformed-artifact case.
@@ -14,14 +15,14 @@ from types import SimpleNamespace
 import pytest
 
 from pact.data import Example
-from pact.e205_protocol import ProtocolError, sha256_file
+from pact.e206_protocol import ProtocolError, sha256_file
 from pact.estimators import llm as L
 from pact.labels import INTERVENTIONS
 from pact import rare_verifier as RV
 
 
-MODULE_PATH = Path(__file__).resolve().parents[1] / "scripts/replay_e205_numeric.py"
-SPEC = importlib.util.spec_from_file_location("e205_numeric_replay_under_test", MODULE_PATH)
+MODULE_PATH = Path(__file__).resolve().parents[1] / "scripts/replay_e206_numeric.py"
+SPEC = importlib.util.spec_from_file_location("e206_numeric_replay_under_test", MODULE_PATH)
 R = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(R)
 
@@ -39,7 +40,7 @@ def bundle(tmp_path, monkeypatch):
     verification = {key: {name: 1 / 3 if key == "severity_band" else .1 for name in schema["properties"]}
                     for key, schema in RV.schema(targets)["properties"].items()
                     if key in ("severity_band", "domains", "drivers")}
-    prereg = {"schema_version": "e205-local-preregistration-v1",
+    prereg = {"schema_version": "e206-local-preregistration-v1",
               "provenance": {"item_ids": ids, "verification_ids": verification_ids,
                              "rule": {"bootstrap": {"n": 5000, "seed": 2027,
                                                     "unit": "scenario group", "paired": True}}},
@@ -208,7 +209,7 @@ def test_replay_compares_selection_predictions_metrics_intervals_and_errors(bund
 def test_incomplete_exploration_and_changed_source_cannot_receive_a_replay_pass(bundle, monkeypatch):
     bundle.report["status"] = "collection-incomplete"
     bundle.save()
-    with pytest.raises(ProtocolError, match="complete E205 exploration"):
+    with pytest.raises(ProtocolError, match="complete E206 exploration"):
         run(bundle)
     assert bundle.calls["context"] == 0
     bundle.report["status"] = "exploration-complete"
@@ -223,7 +224,7 @@ def test_incomplete_exploration_and_changed_source_cannot_receive_a_replay_pass(
 
 
 def test_missing_results_and_existing_output_are_not_reported_as_success(tmp_path, bundle):
-    with pytest.raises(ProtocolError, match="completed E205 artifact is unavailable"):
+    with pytest.raises(ProtocolError, match="completed E206 artifact is unavailable"):
         R.replay(prereg_path=tmp_path / "absent.json", report_path=tmp_path / "absent-report.json",
                  out=tmp_path / "must-not-exist.json")
     bundle.out.write_text("preserved existing artifact")

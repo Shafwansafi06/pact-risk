@@ -1,4 +1,4 @@
-"""Export a completed E205 exploration report to tables and publication figures."""
+"""Export a completed E206 exploration report to tables and publication figures."""
 from __future__ import annotations
 
 import argparse
@@ -55,7 +55,7 @@ def main():
         if interval["ci95"][0] > interval["ci95"][1]:
             raise ValueError(f"bootstrap interval bounds are reversed for {name}")
     synthetic = report.get("synthetic_test") is True
-    figure_prefix = "Synthetic formatting check: " if synthetic else "E205 exploration: "
+    figure_prefix = "Synthetic formatting check: " if synthetic else "E206 exploration: "
     args.out.mkdir(parents=True, exist_ok=True)
     fields = ["arm", "macro_f1", "accuracy", "under_intervention", "over_intervention", "delta_macro_f1",
               "delta_ci95_lower", "delta_ci95_upper", "approval_f1", "seek_information_f1",
@@ -119,12 +119,12 @@ def main():
     fig.savefig(args.out / "selected-confusion.png", dpi=250)
     plt.close(fig)
 
-    title = "# Synthetic formatter validation — no research inference" if synthetic else "# E205 local cross-model exploration"
+    title = "# Synthetic formatter validation — no research inference" if synthetic else "# E206 local cross-model exploration"
     confirmation = report.get("confirmation", {})
     confirmation_status = confirmation.get("status", "not supplied")
     lines = [title, ""]
     if synthetic:
-        lines.extend(["**All numbers below come from synthetic analytical fixtures. They are not E205 research findings.**", ""])
+        lines.extend(["**All numbers below come from synthetic analytical fixtures. They are not E206 research findings.**", ""])
     lines.extend([
              f"**Exploration record complete; selected configuration: `{selected}`. "
              f"Independent confirmation status: {confirmation_status}.**", "",
@@ -184,8 +184,8 @@ def main():
                   "The machine-readable report contains complete predictions, all fold-specific parameters, per-label metrics, "
                   "cache hashes and inference timing records. `numeric-responses.json` preserves model probabilities without "
                   "republishing trajectory text or model rationales.", ""])
-    (args.out / "E205-results.md").write_text("\n".join(lines), encoding="utf-8")
-    print(args.out / "E205-results.md")
+    (args.out / "E206-results.md").write_text("\n".join(lines), encoding="utf-8")
+    print(args.out / "E206-results.md")
 
 
 if __name__ == "__main__":

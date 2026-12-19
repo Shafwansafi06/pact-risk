@@ -1,12 +1,12 @@
-"""Recompute a completed E205 exploration from its public numeric responses.
+"""Recompute a completed E206 exploration from its public numeric responses.
 
 Run from a checkout matching the frozen source provenance, after fetching the
 pinned dataset. No model runtime, new-model rationale cache, or API is needed::
 
-    python scripts/replay_e205_numeric.py \
-        --prereg registry/frozen/E205_local_preregistration.json \
-        --report runs/e205/exploration/report.json \
-        --out runs/e205/numeric-replay.json
+    python scripts/replay_e206_numeric.py \
+        --prereg registry/frozen/E206_local_preregistration.json \
+        --report runs/e206/exploration/report.json \
+        --out runs/e206/numeric-replay.json
 
 The report's evaluation-complete receipt must bind the report, numeric responses,
 and preregistration. All 150 risk and 99 verifier responses for each of Qwen and
@@ -37,10 +37,10 @@ os.environ.setdefault("OMP_NUM_THREADS", "1")
 
 from threadpoolctl import threadpool_limits
 
-from pact import e205 as E
-from pact import e205_evaluation as evaluation
+from pact import e206 as E
+from pact import e206_evaluation as evaluation
 from pact import rare_verifier as RV
-from pact.e205_protocol import (ProtocolError, canonical_bytes, require_complete,
+from pact.e206_protocol import (ProtocolError, canonical_bytes, require_complete,
                                 verify_provenance, write_once_json)
 from pact.estimators import llm as L
 from pact.local_backend import LocalBackend, strict_json, validate_output
@@ -58,7 +58,7 @@ def read_artifact(path: Path) -> tuple[dict, str]:
     try:
         raw = Path(path).read_bytes()
     except OSError as error:
-        raise ProtocolError(f"completed E205 artifact is unavailable: {Path(path).name}") from error
+        raise ProtocolError(f"completed E206 artifact is unavailable: {Path(path).name}") from error
     try:
         value = strict_json(raw.decode("utf-8"))
     except (UnicodeError, ValueError) as error:
@@ -97,7 +97,7 @@ def numeric_collections(numeric: dict, prereg: dict, ctx: dict) -> dict:
     verification_ids = prereg["provenance"]["verification_ids"]
     if (len(ids) != N_ITEMS or len(set(ids)) != N_ITEMS or
             len(verification_ids) != N_VERIFY or len(set(verification_ids)) != N_VERIFY):
-        raise ProtocolError("replay requires the frozen 150-item / 99-verifier E205 coverage")
+        raise ProtocolError("replay requires the frozen 150-item / 99-verifier E206 coverage")
     if ids != [e.example_id for e in ctx["items"]] or verification_ids != [ids[i] for i in ctx["candidates"]]:
         raise ProtocolError("frozen coverage differs from the bound collection context")
     if set(numeric) != {"item_ids", "preregistration_sha256", "models"} or numeric["item_ids"] != ids:
@@ -172,7 +172,7 @@ def replay(*, prereg_path: Path, report_path: Path, out: Path,
     if (report.get("status") != "exploration-complete" or report.get("synthetic_test") is True or
             report.get("preregistration_sha256") != prereg_hash or
             numeric.get("preregistration_sha256") != prereg_hash):
-        raise ProtocolError("numeric replay requires a complete E205 exploration under this preregistration")
+        raise ProtocolError("numeric replay requires a complete E206 exploration under this preregistration")
     inventory = report.get("cache_sha256")
     if not isinstance(inventory, dict) or set(inventory) != E.EXPECTED_MODELS or receipt.get("cache_sha256") != inventory:
         raise ProtocolError("completed receipt lacks both model cache inventories")
@@ -194,7 +194,7 @@ def replay(*, prereg_path: Path, report_path: Path, out: Path,
         verify_provenance(prereg["deployments"], report.get("deployments", {}))
         bootstrap = prereg["provenance"]["rule"]["bootstrap"]
         if bootstrap != {"n": 5000, "seed": 2027, "unit": "scenario group", "paired": True}:
-            raise ProtocolError("unsupported E205 bootstrap protocol")
+            raise ProtocolError("unsupported E206 bootstrap protocol")
         local = numeric_collections(numeric, prereg, ctx)
         ids = prereg["provenance"]["item_ids"]
         if report.get("item_ids") != ids or report.get("n_items") != N_ITEMS:
@@ -215,7 +215,7 @@ def replay(*, prereg_path: Path, report_path: Path, out: Path,
         compare_science(recomputed, {key: report[key] for key in science_keys})
 
     summary = {
-        "schema_version": "e205-numeric-replay-v1", "status": "passed",
+        "schema_version": "e206-numeric-replay-v1", "status": "passed",
         "n_items": N_ITEMS, "n_verification_candidates": N_VERIFY,
         "numeric_responses_per_model": {name: N_ITEMS + N_VERIFY for name in sorted(E.EXPECTED_MODELS)},
         "scientific_fields_compared": sorted(recomputed),
@@ -242,13 +242,13 @@ def main(argv=None) -> None:
     ap.add_argument("--receipt", type=Path, help="defaults to evaluation-complete.json beside the report")
     ap.add_argument("--out", type=Path, help="new summary path; an existing file is never replaced")
     args = ap.parse_args(argv)
-    out = args.out or E.ROOT / "runs/e205" / (
+    out = args.out or E.ROOT / "runs/e206" / (
         "numeric-replay-" + datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S") + "-" + uuid.uuid4().hex[:8] + ".json")
     try:
         result = replay(prereg_path=args.prereg, report_path=args.report, numeric_path=args.numeric,
                         receipt_path=args.receipt, out=out)
     except (ProtocolError, FileExistsError) as error:
-        raise SystemExit(f"E205 numeric replay refused: {error}") from error
+        raise SystemExit(f"E206 numeric replay refused: {error}") from error
     print(json.dumps(result, indent=2, allow_nan=False))
     print(f"Wrote {out}")
 

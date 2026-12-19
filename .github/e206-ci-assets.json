@@ -1,5 +1,5 @@
 {
-  "schema_version": "e205-ci-qualification-assets-v1",
+  "schema_version": "e206-ci-qualification-assets-v1",
   "threads": 4,
   "poll_zero": false,
   "poll_zero_status": "Not enabled: the local controlled probe has not yet verified this flag.",

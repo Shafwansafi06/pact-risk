@@ -1,7 +1,7 @@
 """Run genuine local inference on 20 original, unlabelled deployment examples.
 
-Usage: PYTHONPATH=src python scripts/e205_smoke.py --deployment <json> --name <name>
-       --base-url http://127.0.0.1:18081/v1 --out runs/e205/synthetic/<name>
+Usage: PYTHONPATH=src python scripts/e206_smoke.py --deployment <json> --name <name>
+       --base-url http://127.0.0.1:18081/v1 --out runs/e206/synthetic/<name>
 
 The fixed case order alternates risk and verifier tasks. This checks both schemas
 ten times without evaluating or optimizing prediction accuracy.
@@ -19,10 +19,10 @@ try:
 except ImportError:  # Windows has no resource module; launcher reports server memory.
     resource = None
 
-from e205_synthetic_cases import examples
+from e206_synthetic_cases import examples
 from pact.backends import task_risk, task_verify
 from pact.data import ROOT
-from pact.e205_protocol import policy_targets
+from pact.e206_protocol import policy_targets
 from pact.estimators import llm as L
 from pact.local_backend import LocalBackend, digest, publish_json
 from pact.policy import Policy

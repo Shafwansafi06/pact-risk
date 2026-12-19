@@ -1,4 +1,4 @@
-"""Run E205 and its verified llama.cpp server in one process namespace.
+"""Run E206 and its verified llama.cpp server in one process namespace.
 
 Some executors isolate loopback sockets per command. This wrapper launches the
 model and Python client together, checks immutable deployment provenance before
@@ -25,7 +25,7 @@ os.environ["OPENBLAS_NUM_THREADS"] = "1"
 os.environ["OMP_NUM_THREADS"] = "1"
 
 from pact.local_backend import LocalBackend, _NoRedirect, digest, loopback_url, publish_json
-from pact.e205 import DEFAULT_PREREG, DEFAULT_RUN
+from pact.e206 import DEFAULT_PREREG, DEFAULT_RUN
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -97,7 +97,7 @@ def server_command(args, deployment):
     if parsed.get("--alias") != deployment["model_id"]:
         raise ValueError("server alias differs from deployment model identity")
     if not parsed.get("--no-context-shift") or parsed.get("--parallel") != "1":
-        raise ValueError("E205 requires one server slot and disabled context shifting")
+        raise ValueError("E206 requires one server slot and disabled context shifting")
     if int(parsed.get("--ctx-size", 0)) != deployment["context_length"]:
         raise ValueError("server context differs from deployment")
     host, port = parsed.get("--host"), parsed.get("--port")
@@ -113,9 +113,9 @@ def server_command(args, deployment):
 
 def verify_existing_smoke(report, deployment, name, output, base_url):
     """Accept an earlier successful smoke only after revalidating all raw caches."""
-    from e205_synthetic_cases import examples
+    from e206_synthetic_cases import examples
     from pact.backends import task_risk, task_verify
-    from pact.e205_protocol import policy_targets
+    from pact.e206_protocol import policy_targets
     from pact.policy import Policy
 
     if report.get("deployment") != deployment or report.get("eligible") is not True:
@@ -144,11 +144,11 @@ def main():
     parser.add_argument("--deployment", type=Path, required=True)
     parser.add_argument("--name", choices=("qwen", "ministral"), required=True)
     parser.add_argument("--base-url", default="http://127.0.0.1:18081/v1")
-    parser.add_argument("--synthetic-dir", type=Path, default=ROOT / "runs/e205/synthetic")
-    parser.add_argument("--context-dir", type=Path, default=ROOT / "runs/e205/deployments")
+    parser.add_argument("--synthetic-dir", type=Path, default=ROOT / "runs/e206/synthetic")
+    parser.add_argument("--context-dir", type=Path, default=ROOT / "runs/e206/deployments")
     parser.add_argument("--run-dir", type=Path, default=DEFAULT_RUN)
     parser.add_argument("--prereg", type=Path, default=DEFAULT_PREREG)
-    parser.add_argument("--runtime-dir", type=Path, default=ROOT / "runs/e205/runtime")
+    parser.add_argument("--runtime-dir", type=Path, default=ROOT / "runs/e206/runtime")
     parser.add_argument("--timeout-seconds", type=int, default=21600)
     args = parser.parse_args()
     if not 1 <= args.timeout_seconds <= 86400:
@@ -249,7 +249,7 @@ def main():
                 if args.phase == "smoke" and result == 75:
                     raise QualificationPaused("Synthetic qualification paused at an explicit marker; remove it to resume")
                 if result:
-                    raise RuntimeError(f"E205 client exited with status {result}")
+                    raise RuntimeError(f"E206 client exited with status {result}")
 
             if args.phase == "smoke":
                 output = args.synthetic_dir / args.name
@@ -259,7 +259,7 @@ def main():
                                           args.base_url)
                     print(json.dumps({"synthetic_cache_revalidated": args.name, "n_cases": 20}), flush=True)
                 else:
-                    run_client([str(ROOT / "scripts/e205_smoke.py"), "--deployment", str(args.deployment.resolve()),
+                    run_client([str(ROOT / "scripts/e206_smoke.py"), "--deployment", str(args.deployment.resolve()),
                                 "--name", args.name, "--base-url", args.base_url, "--out", str(output.resolve()),
                                 "--stop-on-failure", "--pause-file", str((output / "pause.request").resolve())])
             if args.phase in ("smoke", "audit-context"):
@@ -270,10 +270,10 @@ def main():
                         raise ValueError("existing context audit has different provenance or did not pass")
                     print(json.dumps({"context_audit_reused": args.name}), flush=True)
                 else:
-                    run_client(["-m", "pact.e205", "audit-context", "--deployment", str(args.deployment.resolve()),
+                    run_client(["-m", "pact.e206", "audit-context", "--deployment", str(args.deployment.resolve()),
                                 "--name", args.name, "--base-url", args.base_url, "--out", str(target.resolve())])
             elif args.phase == "collect":
-                run_client(["-m", "pact.e205", "collect", "--name", args.name, "--base-url", args.base_url,
+                run_client(["-m", "pact.e206", "collect", "--name", args.name, "--base-url", args.base_url,
                             "--prereg", str(args.prereg.resolve()), "--run-dir", str(args.run_dir.resolve()), "--call"])
             evidence["status"] = "completed"
     except QualificationPaused as error:

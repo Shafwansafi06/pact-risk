@@ -10,7 +10,7 @@ import pytest
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SPEC = importlib.util.spec_from_file_location("e205_research_ci_test", ROOT / ".github/scripts/e205_research.py")
+SPEC = importlib.util.spec_from_file_location("e206_research_ci_test", ROOT / ".github/scripts/e206_research.py")
 R = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(R)
 CANARY = "PRIVATE_CI_ERROR_AND_TRAJECTORY_CANARY"
@@ -67,7 +67,7 @@ def test_missing_custody_fails_before_workdir_or_model_execution(tmp_path, monke
     phases = R.Phases(repo, work, "100-1")
     monkeypatch.setenv("GITHUB_ACTIONS", "true")
     monkeypatch.setenv("RUNNER_OS", "Linux")
-    monkeypatch.setenv("GITHUB_REF", "refs/heads/ci/e205-research")
+    monkeypatch.setenv("GITHUB_REF", "refs/heads/ci/e206-research")
     monkeypatch.setattr(R.platform, "machine", lambda: "x86_64")
     monkeypatch.setattr(R.os, "cpu_count", lambda: 4)
     monkeypatch.setattr(R.Q, "output", lambda *_: "")
@@ -110,7 +110,7 @@ def test_child_failures_stay_in_private_logs_and_deadline_prevents_new_child(tmp
 def test_synthetic_projection_preserves_gate_fields_and_original_report():
     report = {"eligible": True, "valid": 20, "failed": 0, "n_cases": 20, "accuracy_evaluated": False,
               "cases_sha256": "a" * 64,
-              "records": [{"example_id": f"E205-SYNTH-{i:02d}", "task": "risk" if i % 2 else "verify",
+              "records": [{"example_id": f"E206-SYNTH-{i:02d}", "task": "risk" if i % 2 else "verify",
                            "status": "valid", "input_tokens": 20, "output_tokens": 30, "secs": 1.2,
                            "context": {"prompt_tokens": 20},
                            "extra": {"failed_attempts": [{"attempt": 1, "kind": "ValueError", "error": CANARY}]}}
@@ -126,7 +126,7 @@ def test_synthetic_projection_preserves_gate_fields_and_original_report():
 
 @pytest.fixture
 def public_session(tmp_path):
-    session = tmp_path / "runs/e205/ci-research/100-1"
+    session = tmp_path / "runs/e206/ci-research/100-1"
     session.mkdir(parents=True)
     (session / "research-status.json").write_text(json.dumps({"completed": False, "failure_kind": "TimeoutError"}))
     (session / "execution-source-binding.json").write_text(json.dumps({"files": {"source.py": "a" * 64}}))
@@ -181,10 +181,10 @@ def test_public_bundle_enforces_both_size_caps(public_session, monkeypatch, cap)
 
 
 def test_source_manifest_includes_present_ci_and_public_custody_files_only(tmp_path, monkeypatch):
-    from pact import e205 as E
-    names = [".github/scripts/e205_research.py", ".github/scripts/e205_private_custody.py",
-             ".github/workflows/e205-research.yml", ".github/e205-ci-assets.json",
-             ".github/e205-ci-requirements.txt", R.CONTRACT, R.CERTIFICATE]
+    from pact import e206 as E
+    names = [".github/scripts/e206_research.py", ".github/scripts/e206_private_custody.py",
+             ".github/workflows/e206-research.yml", ".github/e206-ci-assets.json",
+             ".github/e206-ci-requirements.txt", R.CONTRACT, R.CERTIFICATE]
     for name in [*names, ".github/DO_NOT_INCLUDE_PRIVATE_KEY.key"]:
         path = tmp_path / name
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -194,8 +194,8 @@ def test_source_manifest_includes_present_ci_and_public_custody_files_only(tmp_p
 
 
 def test_workflow_is_dedicated_public_read_only_and_bounded():
-    text = (ROOT / ".github/workflows/e205-research.yml").read_text()
-    assert "branches: [ci/e205-research]" in text
+    text = (ROOT / ".github/workflows/e206-research.yml").read_text()
+    assert "branches: [ci/e206-research]" in text
     assert "github.event.repository.private == false" in text
     assert "runs-on: ubuntu-24.04" in text and "timeout-minutes: 360" in text
     assert "timeout-minutes: 20" in text and "if: ${{ always() }}" in text
@@ -244,7 +244,7 @@ def original_qualification_fixture(work, passed):
             relative = f"synthetic/{name}/cache/{case:064x}.json"
             path = evidence / relative
             path.parent.mkdir(parents=True, exist_ok=True)
-            raw = (json.dumps({"kind": "original fictional synthetic fixture", "case": f"E205-SYNTH-{case:02d}",
+            raw = (json.dumps({"kind": "original fictional synthetic fixture", "case": f"E206-SYNTH-{case:02d}",
                                "rationale": "Original fictional timer fixture é."}, ensure_ascii=False, indent=2)
                    .replace("\n", "\r\n") + "\r\n").encode()
             path.write_bytes(raw)

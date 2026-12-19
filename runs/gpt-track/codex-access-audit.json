@@ -1,0 +1,12 @@
+{
+  "schema_version": "pact-codex-access-audit-v1",
+  "model_turns_started": 0,
+  "api_calls_for_inference": 0,
+  "cli_available": true,
+  "authentication": "chatgpt",
+  "models": [],
+  "quota_state": "unverified",
+  "cli_sha256": "b8c20a7af7f4608bd02dea61981fa42de10e49101ae19bfa9bff1ed6bc400ec0",
+  "cli_version": "codex-cli 0.172.0-alpha.2",
+  "initialization_error_code": "local_timeout"
+}

@@ -1,4 +1,4 @@
-"""Bounded private E205 cache custody using OpenSSL CMS AuthEnvelopedData.
+"""Bounded private E206 cache custody using OpenSSL CMS AuthEnvelopedData.
 
 This module does not run models, generate keys, publish files, or select a research
 result. The caller supplies the exact 249 registered request hashes, an authorized
@@ -51,10 +51,10 @@ MAX_PROVENANCE_BYTES = 16 * 1024
 MAX_CERTIFICATE_BYTES = 16 * 1024
 MAX_SNAPSHOT_BYTES = MAX_ENVELOPE_BYTES - 16 * 1024
 CHUNK_CHARS = 3072
-PREFIX = "E205_PRIVATE_CACHE_V1"
-SNAPSHOT_SCHEMA = "e205-private-cache-snapshot-v1"
-LOG_SCHEMA = "e205-private-cache-log-v1"
-MAGIC = b"E205-PRIVATE-CACHE-CMS-V1\x00"
+PREFIX = "E206_PRIVATE_CACHE_V1"
+SNAPSHOT_SCHEMA = "e206-private-cache-snapshot-v1"
+LOG_SCHEMA = "e206-private-cache-log-v1"
+MAGIC = b"E206-PRIVATE-CACHE-CMS-V1\x00"
 _HEX = re.compile(r"[0-9a-f]{64}\Z")
 _CACHE = re.compile(r"cache/([0-9a-f]{64})\.json\Z")
 _ATTEMPT = re.compile(r"cache/\.attempts/([0-9a-f]{64})-([12])\.json\Z")
@@ -426,7 +426,7 @@ def _certificate(path: Path, expected: str) -> tuple[bytes, dict]:
     if (data.count(b"-----BEGIN CERTIFICATE-----") != 1 or
             data.count(b"-----END CERTIFICATE-----") != 1 or b"PRIVATE KEY" in data):
         raise CustodyError("recipient file must contain exactly one public certificate")
-    with tempfile.TemporaryDirectory(prefix="e205-custody-cert-") as directory:
+    with tempfile.TemporaryDirectory(prefix="e206-custody-cert-") as directory:
         cert = Path(directory) / "recipient.pem"
         _private_write(cert, data)
         der = _openssl(["x509", "-in", str(cert), "-outform", "DER"])
@@ -479,7 +479,7 @@ def encrypt_snapshot(snapshot: VerifiedSnapshot, recipient_cert: Path, *,
                          "snapshot_bytes": len(snapshot.compressed),
                          "uncompressed_bytes": snapshot.uncompressed_bytes})
     payload = MAGIC + struct.pack(">I", len(header)) + header + snapshot.compressed
-    with tempfile.TemporaryDirectory(prefix="e205-custody-encrypt-") as directory:
+    with tempfile.TemporaryDirectory(prefix="e206-custody-encrypt-") as directory:
         root = Path(directory)
         _private_write(root / "recipient.pem", certificate)
         _private_write(root / "payload.bin", payload)
@@ -510,7 +510,7 @@ def emit_log_chunks(archive: EncryptedArchive, stream: TextIO | None = None) -> 
     _archive(archive)
     # Constructor-loaded DER must be checked too: this API must not turn an
     # accidentally supplied plaintext byte string into publicly logged base64.
-    with tempfile.TemporaryDirectory(prefix="e205-custody-export-") as directory:
+    with tempfile.TemporaryDirectory(prefix="e206-custody-export-") as directory:
         path = Path(directory) / "sealed.cms"
         _private_write(path, archive.ciphertext)
         _check_cms(path)
@@ -610,7 +610,7 @@ def decrypt_snapshot(archive: EncryptedArchive, recipient_cert: Path, private_ke
     password = b"" if private_key_password is None else private_key_password
     if not isinstance(password, bytes) or len(password) > 4096 or b"\n" in password or b"\r" in password:
         raise CustodyError("invalid private key password transport")
-    with tempfile.TemporaryDirectory(prefix="e205-custody-decrypt-") as directory:
+    with tempfile.TemporaryDirectory(prefix="e206-custody-decrypt-") as directory:
         root = Path(directory)
         _private_write(root / "recipient.pem", certificate)
         _private_write(root / "private.pem", key)

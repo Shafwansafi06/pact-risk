@@ -1,4 +1,4 @@
-"""Isolated, label-safe protocol primitives for the E205 continuation of E007.
+"""Isolated, label-safe protocol primitives for the E206 continuation of E007.
 
 The historical E005/E006 algorithms and artifacts remain unchanged; the legacy
 E007 entry point is retained in Git history. In particular, none
@@ -157,7 +157,7 @@ def policy_targets(policy: Policy, max_share: float = 0.15) -> dict:
 
 
 def fixed_model() -> JointRiskModel:
-    """E205 fixes lambda=0, tau=1; fitting coupling would unnecessarily read labels."""
+    """E206 fixes lambda=0, tau=1; fitting coupling would unnecessarily read labels."""
     return JointRiskModel(0.0, 1.0)
 
 
@@ -230,7 +230,7 @@ def nested_predictions(gold, base, grid: Mapping[tuple[float, float], Any], grou
     """Select theta/alpha on outer-training rows, apply to outer-test rows.
 
     The supplied candidate predictions must come from fixed, label-free risk
-    calibration.  E205 constructs them once using ``fixed_model``; reusing
+    calibration.  E206 constructs them once using ``fixed_model``; reusing
     historical separately tuned out-of-fold temperatures is not permitted.
     """
     gold = _labels(gold)
@@ -292,7 +292,7 @@ def validate_lockbox(manifest: Mapping, excluded_groups: Sequence[str],
     review; a Boolean claiming "fresh" is insufficient.  All known historically
     exposed groups, not merely Stage C groups, must be supplied in excluded_groups.
     """
-    if manifest.get("schema_version") != "e205-lockbox-v1":
+    if manifest.get("schema_version") != "e206-lockbox-v1":
         raise ProtocolError("unsupported lockbox manifest")
     if not isinstance(manifest.get("lockbox_id"), str) or not manifest["lockbox_id"].strip():
         raise ProtocolError("lockbox ID is required")
