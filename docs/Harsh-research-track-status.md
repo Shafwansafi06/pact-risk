@@ -26,8 +26,8 @@ Details: [E201](E201-codex-backend.md), [E202](E202-gpt-crossmodel.md),
 
 The Codex adapter plugs into `pact.backends` with unresolved `codex-astra` and
 `codex-sol` configuration slots. Exact provider identifiers must come from an
-authorized catalog. It validates structured outputs, preserves raw response
-bytes alongside explicit probability normalization, rejects invalid probability
+authorized catalog. It validates structured outputs, preserves parsed original
+responses alongside explicit probability normalization, rejects invalid probability
 mass, separates synthetic caches, enforces persistent attempt budgets, and stops
 on quota or model-identity errors. The candidate empty-directory/read-only
 command is tested, but managed context and tool isolation are not established;
@@ -141,11 +141,23 @@ separate planned populations, positive engineering findings and unresolved
 scientific requirements. Existing entries, including the historical E205a/b/c
 records, remain unchanged.
 
-**Publication status at report preparation: pending.** The local continuation
-is `feat/harsh-gpt-research-track`, based on the existing
-[draft PR #4](https://github.com/Shafwansafi06/pact-risk/pull/4). GitHub connector
-writes returned HTTP 403 and direct Git lacked authentication; an authorized
-browser publication fallback was still being investigated. No new PR or pushed
-commit is asserted here. The final publication receipt must supply confirmed
-links, or the review-ready patch if publication remains blocked. Nothing was
-merged into `main`.
+**Published on 19 December 2026:**
+[draft PR #5](https://github.com/Shafwansafi06/pact-risk/pull/5),
+`feat/harsh-gpt-research-track` into `feat/e205-local-crossmodel`.
+This continuation depends on the existing
+[draft PR #4](https://github.com/Shafwansafi06/pact-risk/pull/4).
+Both remain unmerged; the GPT scientific experiments remain pending.
+
+Before this publication-note update, the complete published implementation at
+[`a3a4077`](https://github.com/Shafwansafi06/pact-risk/commit/a3a407746162baff0b9c4a005b5b88f0b804efe1)
+exactly matched reviewed local commit
+`7690bb40b3f566bde7c67b6eb9fcc6f940a1049a`. Their common Git tree was
+`360ef142ccb615279e84dc7114720c5fcd4d8bdd` (87 changed files versus PR #4).
+The branch was fetched independently and the full tree comparison was empty.
+This subsequent documentation update changes no tested source or result.
+
+GitHub connector writes returned HTTP 403 and direct Git lacked authentication.
+The authorized signed-in browser successfully published the reviewed files and
+opened the draft; a read-only API response independently confirmed the PR URL,
+draft status, base, head and unmerged state. No credentials were extracted or
+permissions expanded. Nothing was merged into `main`.
