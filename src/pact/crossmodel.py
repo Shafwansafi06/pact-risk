@@ -1,56 +1,44 @@
-"""E007: cross-model predicate verification, with a frozen exploration -> confirmation protocol.
+"""E205 cross-model verification, a versioned successor to the historical E007 design.
 
-  # 1. exploration on the 150 Stage C items (model selection ONLY)
-  python -m pact.crossmodel explore --models nemotron --call --max-calls 400
-  python -m pact.crossmodel explore --models nemotron,gpt-6-astra,qwen3.8-27b,gpt-6-sol   # cache-only analysis
-  # 2. freeze the selected architecture / thresholds / prompts (write-once)
-  python -m pact.crossmodel select --models nemotron,gpt-6-astra,...
-  # 3. one confirmatory evaluation on the 152 untouched train scenario groups (370 items)
-  python -m pact.crossmodel confirm --call --cap-usd 20 --max-calls 1500
-
-For every model M, on identical items:
-  * standalone      M's own risk estimate -> compiled policy (is M a better estimator on its own?)
-  * xverify(θ, α)   Claude first pass fused with M's answers to the policy-derived predicate
-                    questions on triggered items (rare_verifier), θ/α by nested grouped CV
-  * avg             mean of Claude's and M's full risk marginals, every item (verification vs
-                    plain estimator averaging: does targeting add value beyond a second estimator?)
-plus predicate accuracy, disagreement patterns, error correlation (φ between error indicators,
-and P(M wrong | Claude wrong)), macro-F1, per-class P/R/F1, under/over-intervention, latency, cost.
-
-Protocol guarantees (enforced in code):
-  * Stage C baselines are reproduced exactly from registry/frozen/stageC_baselines.json first.
-  * The selection rule is fixed here, before any cross-model output exists (SELECTION_RULE).
-  * `select` writes registry/frozen/E007_selection.json once; `confirm` refuses to run without
-    it and records its hash; confirmation items share no scenario group with exploration items.
-  * Official development data is never read in this module.
+Exploration uses frozen Stage C membership and fixed independent decoding.
+Selection requires a custodian-sealed, group-disjoint confirmation manifest.
+Confirmation may resume incomplete cache coverage and publishes one result.
+Historical Claude caches are read-only. Optional calls are local-only.
 """
+
+
 from __future__ import annotations
 
 import argparse
 import hashlib
 import json
-import time
+import math
+from pathlib import Path
+import re
 from collections import Counter
+from tempfile import TemporaryDirectory
+from uuid import uuid4
 
 import numpy as np
 
 from . import decision as D
 from . import joint as J
 from . import rare_verifier as RV
-from .backends import get_backend, task_direct, task_risk, task_verify
-from .data import ROOT, load_split
+from .backends import (ClaudeBackend, Result, _http_post, direct_request, get_backend, local_http_post,
+                       risk_request, validate, verifier_request)
+from .data import ROOT, load_split, read_jsonl, sha256
 from .estimators import llm as L
 from .labels import DOMAINS, DRIVERS, INTERVENTIONS
 from .metrics import group_bootstrap_diff
-from .pilot import STAGES, sample_items
 from .pilot_analysis import load_stage, parse_outputs
 from .pipeline import DEFAULT_POLICY, silver_st3
 from .policy import Policy
-from .registry import FROZEN, check_frozen, load_frozen, source_hash
+from .registry import FROZEN, check_frozen, load_frozen
+from . import protocol_integrity as PI
 from .verifier_eval import ALPHAS, FOLD_SEEDS, THETAS, _hard, scores
 
 CLAUDE = "claude-opus-5-5"
-SEL_NAME = "E007_selection"
+SEL_NAME = "E205_selection"
 OUT = ROOT / "runs"
 SELECTION_RULE = {
     "candidates": ["symbolic", "xverify:<M> (nested theta, alpha)", "standalone:<M>", "avg:<M>"],
@@ -60,9 +48,9 @@ SELECTION_RULE = {
     "tie_break": "lower calls per item",
     "if_none_qualifies": "select symbolic (confirmation then replicates symbolic vs frozen alternatives)",
     "final_params": "theta/alpha refit on all 150 exploration items with the same grid and min gain",
-    "confirm_items": "all train items in the 152 scenario groups outside the Stage C sample",
+    "confirm_items": "custodian-sealed lockbox disjoint from historically exposed official data",
     "primary_contrast": "selected - symbolic, macro-F1, paired group bootstrap (5,000)",
-    "fixed_at": "2026-12-18, before any non-Claude output existed",
+    "provenance": "adapted from E007a, before any E205 model output",
 }
 
 
@@ -107,6 +95,8 @@ def predicate_report(gold, ref, other, names) -> dict:
                    "phi_error_corr": phi, "p_other_wrong_given_ref_wrong": float(eo[er].mean()) if er.any() else None,
                    "both_wrong": int((er & eo).sum())}
     er, eo = (ref != gold).ravel(), (other != gold).ravel()
+    if not er.size:
+        return out
     out["_pooled"] = {"acc_ref": float((~er).mean()), "acc_other": float((~eo).mean()),
                       "phi_error_corr": float(np.corrcoef(er, eo)[0, 1]) if er.std() > 0 and eo.std() > 0 else None,
                       "p_other_wrong_given_ref_wrong": float(eo[er].mean()) if er.any() else None}
@@ -114,57 +104,83 @@ def predicate_report(gold, ref, other, names) -> dict:
 
 
 # ------------------------------------------------------------------ calls
-def _collect(be, items, fn, call: bool, max_calls: int, cap_usd: float, meter: dict):
-    """Run (or read from cache) one task for every item. Returns {i: output}, list of call records."""
+def _cache_dir(be, directory):
+    return be._j.cache_dir if isinstance(be, ClaudeBackend) else directory / PI.digest(PI.backend_identity(be))
+
+
+def _check_output(obj, schema):
+    validate(obj, schema)
+    if schema.get("type") == "object":
+        if schema.get("additionalProperties") is False and set(obj) - schema["properties"].keys():
+            raise ValueError("Unexpected response fields")
+        for k, spec in schema["properties"].items():
+            if k in obj:
+                _check_output(obj[k], spec)
+    if schema.get("type") == "number" and (not math.isfinite(obj) or not 0 <= obj <= 1):
+        raise ValueError("Invalid response probability")
+
+
+def _cached_result(be, path, schema):
+    raw = path.read_bytes()
+    obj = json.loads(raw)
+    if isinstance(be, ClaudeBackend):
+        usage = obj.pop("_usage", {})
+        if usage.get("model", be.model) != be.model:
+            raise ValueError("Cached Claude model identity differs from the requested model")
+        result = Result(obj, be.model, be._j.backend, secs=usage.get("secs"),
+                        cost_usd=usage.get("notional_usd"), cost_kind="notional", cached=True)
+    else:
+        result = Result(**{**obj, "cached": True})
+        if result.model != be.model or result.backend != "openai-compat":
+            raise ValueError("Cached model or backend differs from the frozen identity")
+        if result.extra.get("finish_reason") in {"length", "content_filter", "tool_calls", "function_call"}:
+            raise ValueError("Incomplete or incompatible endpoint response")
+    _check_output(result.output, schema)
+    return result, hashlib.sha256(raw).hexdigest()
+
+
+def _collect(be, items, request, args, meter, directory, pins):
+    """Read exact request keys. Missing local calls publish only to the isolated cache."""
+    cache = _cache_dir(be, directory)
     out, recs = {}, []
     for i, e in items:
-        if call and (meter["calls"] >= max_calls or meter["usd"] >= cap_usd):
-            print(f"  stop: calls {meter['calls']} / ${meter['usd']:.2f}", flush=True)
-            break
+        req = request(e)
+        path = cache / be.cache_path(*req).name
+        key = (be.name, path.name)
         try:
-            r = fn(be, e) if call else _cached_only(be, fn, e)
-        except RuntimeError as err:
-            recs.append({"id": e.example_id, "failed": str(err)[:200]})
-            print(f"  {e.example_id} FAILED: {str(err)[:120]}", flush=True)
+            if key in pins and (not path.is_file() or sha256(path) != pins[key]):
+                raise SystemExit(f"Pinned response changed for {be.name}/{path.name}")
+            if not path.is_file():
+                if not args.call or not PI.local_inference_allowed(be) or meter["calls"] >= args.max_calls:
+                    recs.append({"id": e.example_id, "failed": "missing compatible cache response", "key": path.name})
+                    continue
+                meter["calls"] += 1
+                # Keep partial writes out of the recoverable cache even after a process interruption.
+                with TemporaryDirectory() as tmp:
+                    previous, be.cache_dir = be.cache_dir, Path(tmp)
+                    transport = be.transport
+                    if transport is _http_post:
+                        be.transport = local_http_post
+                    try:
+                        result = be.complete_json(*req)
+                    finally:
+                        be.cache_dir = previous
+                        be.transport = transport
+                if result.model != be.model or result.backend != "openai-compat":
+                    raise ValueError("Local server returned a different model identity")
+                if result.extra.get("finish_reason") in {"length", "content_filter", "tool_calls", "function_call"}:
+                    raise ValueError("Incomplete or incompatible endpoint response")
+                _check_output(result.output, req[2])
+                PI.write_once(path, vars(result))
+            result, checksum = _cached_result(be, path, req[2])
+            pins[key] = checksum
+        except (OSError, RuntimeError, ValueError, KeyError, TypeError) as err:
+            recs.append({"id": e.example_id, "failed": type(err).__name__, "key": path.name})
             continue
-        if r is None:
-            continue
-        if not r.cached:
-            meter["calls"] += 1
-            meter["usd"] += r.cost_usd or 0.0
-            print(f"  {be.name} {e.example_id} {r.secs}s ${meter['usd']:.3f}", flush=True)
-        out[i] = r.output
-        recs.append({"id": e.example_id, "cached": r.cached, "secs": r.secs, "cost_usd": r.cost_usd,
-                     "cost_kind": r.cost_kind, "in": r.input_tokens, "out": r.output_tokens})
+        out[i] = result.output
+        recs.append({"id": e.example_id, "key": path.name, "secs": result.secs,
+                     "cost_usd": result.cost_usd, "cost_kind": result.cost_kind})
     return out, recs
-
-
-class _NoCall(RuntimeError):
-    pass
-
-
-def _cached_only(be, fn, e):
-    """Return the cached result or None, never calling the model."""
-    orig = getattr(be, "transport", None)
-    j = getattr(be, "_j", None)
-    if orig is not None:
-        def refuse(*a, **k):
-            raise _NoCall()
-        be.transport = refuse
-    elif j is not None:
-        saved = j.runner, j.backend
-        if j.backend != "claude-code":
-            return None
-        j.runner = lambda *a, **k: (_ for _ in ()).throw(_NoCall())
-    try:
-        return fn(be, e)
-    except (_NoCall, RuntimeError):
-        return None
-    finally:
-        if orig is not None:
-            be.transport = orig
-        elif j is not None:
-            j.runner = saved[0]
 
 
 def _lat_cost(recs):
@@ -188,6 +204,8 @@ def _fused(ps, pd, pr, answers, tp, alpha, score, theta, model):
 def _nested(gold, base, grid: dict, seed, min_gain=0.005):
     """grid: {(theta, alpha): pred}. Held-out preds with params chosen on the other folds."""
     n = len(gold)
+    if n < 5:
+        raise ValueError("Five-fold selection requires at least five distinct exploration groups")
     folds = np.random.default_rng(seed).permutation(np.arange(n) % 5)
     out, picks = base.copy(), []
     for f in range(5):
@@ -217,34 +235,57 @@ def _boot(ids, groups, gold, a, b):
 
 
 # ------------------------------------------------------------------ explore
+def _policy():
+    return Policy.load(DEFAULT_POLICY), (ROOT / "policies/illustrative-v1.md").read_text(encoding="utf-8")
+
+
+def _targets(pol):
+    counts = Counter(INTERVENTIONS[i] for i in pol.table())
+    rare = RV.rare_labels(pol, counts)
+    return rare, RV.target_predicates(pol, rare)
+
+
+def _stage_items(frozen):
+    ids = frozen["item_ids"]
+    rows = load_split("train", item_ids=set(ids))
+    by_id = {e.example_id: e for e in rows}
+    if len(rows) != len(ids) or set(by_id) != set(ids):
+        raise SystemExit("Official training rows differ from the frozen exploration manifest")
+    items = [by_id[i] for i in ids]
+    if any(not e.scenario_group for e in items) or len({e.scenario_group for e in items}) != len(ids):
+        raise SystemExit("Exploration requires one frozen item per scenario group")
+    return items
+
+
 def _explore_ctx():
-    pol = Policy.load(DEFAULT_POLICY)
-    pt = (ROOT / "policies" / "illustrative-v1.md").read_text(encoding="utf-8")
-    ia, items, R, Dd, missing = load_stage("C", pt)
-    assert not missing
+    pol, pt = _policy()
+    frozen = load_frozen("stageC_baselines")
+    stage = _stage_items(frozen)
+    _, items, R, Dd, missing = load_stage("C", pt, stage)
+    if missing:
+        raise SystemExit(f"{len(missing)} frozen Stage C risk/Direct pairs missing")
     (ps, pd, pr), pdir = parse_outputs(R, Dd)
-    groups = {e.scenario_group for e in ia}
-    phi = [e for e in load_split("train") if e.scenario_group not in groups]
-    m = J.JointRiskModel(0.0, 1.0).fit_coupling(phi)  # Stage C chose lambda=0, tau=1 in all folds
-    base = _hard(pol, m.predict_states(ps, pd, pr))
+    # Fixed, label-independent posteriors feed every outer fold. E005/E006 retain their archived calibrators.
+    m = J.JointRiskModel(0.0, 1.0)
+    P0 = m.predict_states(ps, pd, pr)
+    base = _hard(pol, P0)
     ids = [e.example_id for e in items]
     check_frozen("stageC_baselines", "claude-indep-hard", ids, [INTERVENTIONS[i] for i in base])
-    rare = RV.rare_labels(pol, Counter(silver_st3(pol, phi)))
-    tp = RV.target_predicates(pol, rare)
-    P0 = m.predict_states(ps, pd, pr)
+    rare, tp = _targets(pol)
     score = RV.trigger_score(pol.execute_probabilistic(P0), base, rare)
     gold = np.array([INTERVENTIONS.index(y) for y in silver_st3(pol, items)])
-    fz = load_frozen("stageC_baselines")["predictions"]
+    if set(frozen["predictions"]) and [INTERVENTIONS[i] for i in gold] != frozen["silver_st3"]:
+        raise SystemExit("Exploration silver labels differ from the frozen Stage C labels")
     return dict(pol=pol, pt=pt, items=items, ids=ids, ps=ps, pd=pd, pr=pr, pdir=pdir, m=m, base=base, rare=rare,
                 tp=tp, score=score, gold=gold, cand=[i for i in np.argsort(-score, kind="stable") if score[i] >= min(THETAS)],
-                frozen={k: np.array([INTERVENTIONS.index(y) for y in v]) for k, v in fz.items()})
+                frozen={k: np.array([INTERVENTIONS.index(y) for y in v]) for k, v in frozen["predictions"].items()})
 
 
 def _model_arms(c, name, ver, risk):
     """All arms for one model on context c. ver: {i: verifier answer}; risk: {i: risk output}."""
     pol, tp, m, n = c["pol"], c["tp"], c["m"], len(c["items"])
     arms, info = {}, {}
-    if ver and len(ver) == len(c["cand"]):
+    if len(ver) == len(c["cand"]):
         grid = {(th, a): _hard(pol, _fused(c["ps"], c["pd"], c["pr"], ver, tp, a, c["score"], th, m))
                 for th in THETAS for a in ALPHAS}
         nest = {s: _nested(c["gold"], c["base"], grid, s) for s in FOLD_SEEDS}
@@ -263,200 +304,303 @@ def _model_arms(c, name, ver, risk):
     return arms, info
 
 
-def cmd_explore(args, select=False):
-    c = _explore_ctx()
-    items, n, tp = c["items"], len(c["items"]), c["tp"]
-    names = pred_names(tp)
-    gold_p = gold_preds(items, tp)
-    ref_p = preds_from_marg(c["ps"], c["pd"], c["pr"], tp)
-    models = [m for m in args.models.split(",") if m]
-    if CLAUDE not in models:
-        models = [CLAUDE] + models
-    print(f"explore: n={n}, verifier candidates={len(c['cand'])}, models={models}")
-    meter = {"calls": 0, "usd": 0.0}
-    report = {"phase": "explore", "n": n, "split": "train: Stage C sample (150 scenario groups)", "selection_rule": SELECTION_RULE,
-              "target_predicates": tp, "models": {}, "configs": {}, "bootstrap": {}}
-    arms = {"symbolic": c["base"], "ensemble w=.5 (frozen)": c["frozen"]["claude-indep-prob+direct(w=.5)"],
-            "direct (frozen)": c["frozen"]["claude-direct"]}
-    info_all = {}
-    for name in models:
-        try:
-            be = get_backend(name)
-        except (RuntimeError, KeyError) as err:
-            print(f"  {name}: skipped ({err})")
-            report["models"][name] = {"status": "not configured", "reason": str(err)}
-            continue
-        ver, vrec = _collect(be, [(i, items[i]) for i in c["cand"]], lambda b, e: task_verify(b, e, tp),
-                             args.call, args.max_calls, args.cap_usd, meter)
-        risk, rrec = ({}, []) if name == CLAUDE else _collect(
-            be, list(enumerate(items)), task_risk, args.call, args.max_calls, args.cap_usd, meter)
-        mrep = {"status": "ok", "model_id": be.model, "verifier_calls": _lat_cost(vrec), "risk_calls": _lat_cost(rrec),
-                "verified": len(ver), "risk_done": len(risk)}
-        if ver:
-            vi = sorted(ver)
-            mrep["predicates_verifier_vs_claude_first_pass"] = predicate_report(
-                gold_p[vi], ref_p[vi], np.array([preds_from_answer(ver[i], tp) for i in vi]), names)
-        a, info = _model_arms(c, name, ver, risk)
-        if f"standalone:{name}" in info:
-            qs, qd, qr = info[f"standalone:{name}"].pop("marginals")
-            mrep["predicates_standalone_vs_claude"] = predicate_report(gold_p, ref_p, preds_from_marg(qs, qd, qr, tp), names)
-            P = c["m"].predict_states(qs, qd, qr)
-            ms, md, mr = J.marginals(P)
-            from .metrics import mae, mean_jaccard
-            mrep["standalone_risk"] = {"st1_mae": mae([e.risk_severity for e in items], J.decode_severity(ms).tolist()),
-                                       "st2a_jaccard": mean_jaccard([e.risk_domains for e in items], J.decode_sets(md, "domains")),
-                                       "st2b_jaccard": mean_jaccard([e.risk_drivers for e in items], J.decode_sets(mr, "drivers"))}
-        report["models"][name] = mrep
-        arms.update(a)
-        info_all.update(info)
-    ids = c["ids"]
-    for k, p in arms.items():
-        report["configs"][k] = scores(c["gold"], p)
-    for k in arms:
-        if k != "symbolic":
-            report["bootstrap"][f"{k} - symbolic"] = _boot(ids, ids, c["gold"], arms[k], arms["symbolic"])
-    report["arm_info"] = info_all
+def _budget(args):
+    if args.cap_usd != 0 or (args.call and args.max_calls <= 0) or args.max_calls < 0:
+        raise SystemExit("Use a zero-dollar cap and a positive local request limit with --call")
+    return {"calls": 0, "usd": 0.0}
 
-    # ---- selection score (preregistered rule)
-    sel = {"symbolic": {"score": D.f1_idx(c["gold"], c["base"]), "calls_per_item": 1.0}}
-    for k, v in info_all.items():
-        if k.startswith("xverify:"):
-            th = v["refit_all"][0] if v["refit_all"] else None
-            nv = int((c["score"] >= th).sum()) if th is not None else 0
-            sel[k] = {"score": float(np.mean(list(v["held_out_macro_f1_by_seed"].values()))), "calls_per_item": 1 + nv / n,
-                      "refit": v["refit_all"]}
-    for k in arms:
-        if k.startswith(("standalone:", "avg:")):
-            sel[k] = {"score": D.f1_idx(c["gold"], arms[k]), "calls_per_item": 1.0 if k.startswith("standalone") else 2.0}
-    report["selection_scores"] = sel
-    out = OUT / f"crossmodel_explore_{time.strftime('%Y%m%d-%H%M%S')}.json"
-    out.write_text(json.dumps(report, indent=2, default=str), encoding="utf-8")
-    _print_explore(report)
-    print(f"\nwrote {out}")
-    if select:
-        _freeze_selection(c, sel, report, out, models)
+
+def _bind_claude(frozen, be):
+    cfg = PI.backend_identity(be)
+    if cfg != {"model": frozen["model"], "backend": frozen["backend"], "effort": frozen["effort"]}:
+        raise SystemExit("Claude identity differs from the frozen Stage C baseline")
+
+
+def _source_identity():
+    files = sorted((ROOT / "src/pact").rglob("*.py"))
+    return PI.digest({p.relative_to(ROOT).as_posix(): PI.text_sha(p) for p in files})
+
+
+def _provenance(c, models):
+    e = c["items"][0]
+    reqs = (risk_request(e), direct_request(e, c["pt"]), verifier_request(e, c["tp"]))
+    return {
+        "dataset": PI.dataset_identity(ROOT),
+        "exploration_manifest": [[e.example_id, e.scenario_group] for e in c["items"]],
+        "stage_c_baseline_sha256": PI.text_sha(FROZEN / "stageC_baselines.json"),
+        "policy": {"dsl_sha256": PI.text_sha(DEFAULT_POLICY),
+                   "text_sha256": PI.text_sha(ROOT / "policies/illustrative-v1.md")},
+        "prompt_version": L.PROMPT_VERSION,
+        "prompts": {tag: {"system": PI.digest(system), "schema": PI.digest(schema)}
+                    for system, _user, schema, tag in reqs},
+        "source_sha256": _source_identity(),
+        "model_registry_sha256": PI.text_sha(ROOT / "configs/models.json"),
+        "models": {name: PI.backend_identity(be) for name, be in models.items()},
+        "decoding": {"lambda": 0.0, "tau": 1.0},
+        "selection_rule": SELECTION_RULE,
+    }
+
+
+def _records(pins):
+    return [[model, key, checksum] for (model, key), checksum in sorted(pins.items())]
+
+
+def _verify_cache_records(records, models, directory):
+    pins = {}
+    for name, key, checksum in records:
+        if name not in models or not re.fullmatch(r"[a-f0-9]{64}\.json", key):
+            raise SystemExit("Invalid response key in provenance")
+        path = _cache_dir(models[name], directory) / key
+        if not path.is_file() or sha256(path) != checksum or pins.get((name, key), checksum) != checksum:
+            raise SystemExit(f"Pinned response changed or is missing: {name}/{key}")
+        pins[(name, key)] = checksum
+    return pins
+
+
+def _strict_coverage(label, out, expected):
+    if set(out) != set(expected):
+        raise SystemExit(f"{label} coverage incomplete: {len(out)}/{len(expected)}")
+
+
+def _selection(sel):
+    base = sel["symbolic"]["score"]
+    eligible = [
+        (k, v) for k, v in sel.items()
+        if k != "symbolic" and v["score"] >= base + SELECTION_RULE["min_gain_over_symbolic"]
+        and (not k.startswith("xverify:") or v.get("refit"))
+    ]
+    return min(eligible, key=lambda kv: (-kv[1]["score"], kv[1]["calls_per_item"], kv[0])) if eligible else (
+        "symbolic", sel["symbolic"])
+
+
+def _manifest(path):
+    return PI.load_manifest(path, read_jsonl(ROOT / "data/raw/split_manifest.jsonl"))
+
+
+def _model_names(spec):
+    names = [name.strip() for name in spec.split(",") if name.strip() and name.strip() != CLAUDE]
+    if len(names) != len(set(names)):
+        raise SystemExit("Each model must be declared once")
+    return [CLAUDE, *names]
+
+
+def cmd_explore(args, select=False):
+    meter = _budget(args)
+    PI.dataset_identity(ROOT)
+    names = _model_names(args.models)
+    if select and (args.call or len(names) == 1):
+        raise SystemExit("Selection is cache-only and requires a declared non-Claude comparator")
+    path = FROZEN / f"{SEL_NAME}.json"
+    root = PI.run_directory(OUT / PI.EXPERIMENT)
+    folder = root / "exploration"
+    cache = folder / "cache"
+    with PI.confirmation_lock(folder):
+        if select and path.exists():
+            raise SystemExit(f"{path} exists and is write-once")
+        manifest = _manifest(args.holdout_manifest) if select else None
+        models = {name: get_backend(name) for name in names}
+        _bind_claude(load_frozen("stageC_baselines"), models[CLAUDE])
+        c = _explore_ctx()
+        pins = {}
+        inputs = list(enumerate(c["items"]))
+        candidate_inputs = [(i, c["items"][i]) for i in c["cand"]]
+        report = {"phase": "explore", "experiment": PI.EXPERIMENT, "n": len(inputs),
+                  "split": "frozen Stage C training groups", "target_predicates": c["tp"],
+                  "selection_rule": SELECTION_RULE, "models": {}, "configs": {}, "bootstrap": {}}
+        for request in (risk_request, lambda e: direct_request(e, c["pt"])):
+            responses, _ = _collect(models[CLAUDE], inputs, request, args, meter, cache, pins)
+            _strict_coverage("Historical Claude baseline", responses, range(len(inputs)))
+        arms = {"symbolic": c["base"], "ensemble w=.5 (frozen)": c["frozen"]["claude-indep-prob+direct(w=.5)"],
+                "direct (frozen)": c["frozen"]["claude-direct"]}
+        info_all, incomplete = {}, []
+        gold_p = gold_preds(c["items"], c["tp"])
+        ref_p = preds_from_marg(c["ps"], c["pd"], c["pr"], c["tp"])
+        for name, be in models.items():
+            verify, vrec = _collect(be, candidate_inputs, lambda e: verifier_request(e, c["tp"]), args, meter, cache, pins)
+            risk, rrec = ({}, []) if name == CLAUDE else _collect(be, inputs, risk_request, args, meter, cache, pins)
+            complete = set(verify) == set(c["cand"]) and (name == CLAUDE or set(risk) == set(range(len(inputs))))
+            if not complete:
+                incomplete.append(name)
+            model_report = {"status": "ok" if complete else "incomplete", "model_id": be.model,
+                            "verified": len(verify), "risk_done": len(risk),
+                            "verifier_calls": _lat_cost(vrec), "risk_calls": _lat_cost(rrec),
+                            "failures": [r for r in vrec + rrec if "failed" in r]}
+            if verify:
+                ix = sorted(verify)
+                model_report["predicates_verifier_vs_claude_first_pass"] = predicate_report(
+                    gold_p[ix], ref_p[ix], np.array([preds_from_answer(verify[i], c["tp"]) for i in ix]), pred_names(c["tp"]))
+            if complete:
+                model_arms, info = _model_arms(c, name, verify, risk)
+                if f"standalone:{name}" in info:
+                    qs, qd, qr = info[f"standalone:{name}"].pop("marginals")
+                    model_report["predicates_standalone_vs_claude"] = predicate_report(
+                        gold_p, ref_p, preds_from_marg(qs, qd, qr, c["tp"]), pred_names(c["tp"]))
+                arms.update(model_arms)
+                info_all.update(info)
+            report["models"][name] = model_report
+        report["complete_comparison"] = not incomplete
+        report["configs"] = {k: scores(c["gold"], p) for k, p in arms.items()}
+        report["bootstrap"] = {f"{k} - symbolic": _boot(c["ids"], c["ids"], c["gold"], p, c["base"])
+                               for k, p in arms.items() if k != "symbolic"}
+        report["arm_info"] = info_all
+        sel = {"symbolic": {"score": D.f1_idx(c["gold"], c["base"]), "calls_per_item": 1.0}}
+        for k, v in info_all.items():
+            if k.startswith("xverify:") and k != f"xverify:{CLAUDE}":
+                refit = v["refit_all"]
+                n_verified = int((c["score"] >= refit[0]).sum()) if refit else 0
+                sel[k] = {"score": float(np.mean(list(v["held_out_macro_f1_by_seed"].values()))),
+                          "calls_per_item": 1 + n_verified / len(inputs), "refit": refit}
+        for k in arms:
+            if k.startswith(("standalone:", "avg:")):
+                sel[k] = {"score": report["configs"][k]["macro_f1"], "calls_per_item": 2.0 if k.startswith("avg:") else 1.0}
+        report["selection_scores"] = sel if not incomplete else {}
+        report["responses"] = _records(pins)
+        report["meter"] = meter
+        out = folder / f"explore-{uuid4().hex}.json"
+        PI.write_once(out, report)
+        _print_explore(report)
+        print(f"wrote {out}")
+        if select:
+            if incomplete:
+                raise SystemExit(f"Cannot freeze partial comparison: {', '.join(incomplete)}")
+            chosen, params = _selection(sel)
+            provenance = _provenance(c, models)
+            PI.write_once(path, {
+                "experiment": PI.EXPERIMENT, "selected": chosen, "theta_alpha": params.get("refit"),
+                "selection_scores": sel, "rare": c["rare"], "target_predicates": c["tp"],
+                "models": names, "provenance": provenance, "holdout": manifest, "with_direct": args.with_direct,
+                "exploration_report": out.name, "exploration_report_sha256": sha256(out), "responses": _records(pins),
+            })
+            print(f"Selected {chosen}; froze {path}")
     return report
 
 
-def _freeze_selection(c, sel, report, src, models):
-    path = FROZEN / f"{SEL_NAME}.json"
-    if path.exists():
-        raise SystemExit(f"{path} exists: the E007 selection is write-once")
-    base = sel["symbolic"]["score"]
-    ok = [(k, v) for k, v in sel.items() if k != "symbolic" and v["score"] >= base + SELECTION_RULE["min_gain_over_symbolic"]]
-    if ok:
-        k, v = sorted(ok, key=lambda kv: (-kv[1]["score"], kv[1]["calls_per_item"]))[0]
-    else:
-        k, v = "symbolic", sel["symbolic"]
-    if k.startswith("xverify:") and not v.get("refit"):  # no full-data setting beats symbolic
-        k, v = "symbolic", sel["symbolic"]
-    arm, _, model = k.partition(":")
-    cfg = {}
-    if model:
-        be = get_backend(model)
-        cfg = {"model": model, "model_id": be.model, "backend": type(be).__name__,
-               "params": getattr(be, "params", None), "structured": getattr(be, "structured", None)}
-    rec = {"name": SEL_NAME, "frozen_at": time.strftime("%Y-%m-%d %H:%M:%S"), "selection_rule": SELECTION_RULE,
-           "selected": k, "arm": arm, "verifier_or_estimator": cfg, "theta_alpha": v.get("refit"),
-           "selection_scores": sel, "models_considered": models,
-           "models_not_available": [m for m, r in report["models"].items() if r.get("status") != "ok"],
-           "target_predicates": c["tp"], "rare": c["rare"], "claude_first_pass": {"model": CLAUDE, "effort": "high"},
-           "prompts": {"risk_prompt_version": L.PROMPT_VERSION, "verifier_prompt_version": RV.PROMPT_VERSION,
-                       "risk_system_sha256": hashlib.sha256(L.RISK_SYSTEM.encode()).hexdigest(),
-                       "verifier_system_sha256": hashlib.sha256(RV.SYSTEM.encode()).hexdigest()},
-           "decoding": {"lambda": 0.0, "tau": 1.0, "policy": "illustrative-v1"},
-           "exploration_report": (src.relative_to(ROOT).as_posix() if src.is_relative_to(ROOT) else str(src)), "code_sha256": source_hash()}
-    FROZEN.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(rec, indent=2, default=str), encoding="utf-8")
-    print(f"\nSELECTED: {k}  (theta/alpha {v.get('refit')}); wrote {path}")
+def confirm_items(args, manifest):
+    """Read inputs only. Labels remain with the custodian through coverage checks."""
+    return PI.load_inputs(args.holdout_inputs, manifest)
 
 
-# ------------------------------------------------------------------ confirm
-def confirm_items():
-    s = {e.scenario_group for e in sample_items(STAGES["C"])}
-    return [e for e in load_split("train") if e.scenario_group not in s]
+def _legacy_confirmation_exists(selection_sha):
+    for path in OUT.glob("crossmodel_confirm_*.json"):
+        report = json.loads(path.read_text(encoding="utf-8"))
+        if report.get("phase") == "confirm" and report.get("selection_file_sha256") == selection_sha:
+            return True
+    return False
 
 
 def cmd_confirm(args):
     path = FROZEN / f"{SEL_NAME}.json"
-    if not path.exists():
-        raise SystemExit("no frozen E007 selection: run `pact.crossmodel select` first")
-    sel = json.loads(path.read_text(encoding="utf-8"))
-    sel_sha = hashlib.sha256(path.read_bytes()).hexdigest()
-    if hashlib.sha256(L.RISK_SYSTEM.encode()).hexdigest() != sel["prompts"]["risk_system_sha256"] or \
-            hashlib.sha256(RV.SYSTEM.encode()).hexdigest() != sel["prompts"]["verifier_system_sha256"]:
-        raise SystemExit("prompts changed since the selection was frozen")
-    pol = Policy.load(DEFAULT_POLICY)
-    pt = (ROOT / "policies" / "illustrative-v1.md").read_text(encoding="utf-8")
-    items = confirm_items()
-    assert not ({e.scenario_group for e in items} & {e.scenario_group for e in sample_items(STAGES["C"])})
-    n, tp = len(items), sel["target_predicates"]
-    tp["bands"] = [tuple(b) for b in tp["bands"]]
-    print(f"confirm: {n} items in {len({e.scenario_group for e in items})} untouched groups; selected {sel['selected']}")
-    meter = {"calls": 0, "usd": 0.0}
-    claude = get_backend(CLAUDE)
-    risk_c, rrec = _collect(claude, list(enumerate(items)), task_risk, args.call, args.max_calls, args.cap_usd, meter)
-    dir_c, drec = ({}, [])
-    if args.with_direct:
-        dir_c, drec = _collect(claude, list(enumerate(items)), lambda b, e: task_direct(b, e, pt), args.call,
-                               args.max_calls, args.cap_usd, meter)
-    if len(risk_c) < n:
-        raise SystemExit(f"Claude first pass incomplete: {len(risk_c)}/{n}; rerun with --call")
-    (ps, pd, pr), _ = parse_outputs([risk_c[i] for i in range(n)])
-    phi = [e for e in load_split("train") if e.scenario_group in {x.scenario_group for x in sample_items(STAGES["C"])}]
-    m = J.JointRiskModel(0.0, 1.0).fit_coupling(phi)
-    P0 = m.predict_states(ps, pd, pr)
-    base = _hard(pol, P0)
-    gold = np.array([INTERVENTIONS.index(y) for y in silver_st3(pol, items)])
-    preds = {"symbolic": base}
-    py0 = pol.execute_probabilistic(P0)
-    if args.with_direct and len(dir_c) == n:
-        _, pdir = parse_outputs([risk_c[i] for i in range(n)], [dir_c[i] for i in range(n)])
-        preds["ensemble w=.5"] = D.apply_bias(0.5 * py0 + 0.5 * pdir, None)
-        preds["direct"] = pdir.argmax(1)
-    arm, model = sel["arm"], sel["verifier_or_estimator"].get("model")
-    mrep = {}
-    if arm != "symbolic":
-        be = get_backend(model)
-        if be.model != sel["verifier_or_estimator"]["model_id"]:
-            raise SystemExit("model id differs from the frozen selection")
-        if arm in ("xverify", "xverify-prereg"):
-            th, a = sel["theta_alpha"]
-            score = RV.trigger_score(py0, base, sel["rare"])
-            trig = [(i, items[i]) for i in np.argsort(-score, kind="stable") if score[i] >= th]
-            ver, vrec = _collect(be, trig, lambda b, e: task_verify(b, e, tp), args.call, args.max_calls, args.cap_usd, meter)
-            if len(ver) < len(trig):
-                raise SystemExit(f"verifier incomplete: {len(ver)}/{len(trig)}")
-            preds[sel["selected"]] = _hard(pol, _fused(ps, pd, pr, ver, tp, a, score, th, m))
-            mrep = {"triggered": len(trig), "verifier_calls": _lat_cost(vrec)}
-            vi = sorted(ver)
-            mrep["predicates"] = predicate_report(gold_preds(items, tp)[vi], preds_from_marg(ps, pd, pr, tp)[vi],
-                                                  np.array([preds_from_answer(ver[i], tp) for i in vi]), pred_names(tp))
-        else:
-            risk_m, mrec = _collect(be, list(enumerate(items)), task_risk, args.call, args.max_calls, args.cap_usd, meter)
-            if len(risk_m) < n:
-                raise SystemExit(f"{model} risk incomplete: {len(risk_m)}/{n}")
-            (qs, qd, qr), _ = parse_outputs([risk_m[i] for i in range(n)])
-            if arm == "standalone":
-                preds[sel["selected"]] = _hard(pol, m.predict_states(qs, qd, qr))
-            else:
-                preds[sel["selected"]] = _hard(pol, m.predict_states((ps + qs) / 2, (pd + qd) / 2, (pr + qr) / 2))
-            mrep = {"risk_calls": _lat_cost(mrec)}
-    groups = [e.scenario_group for e in items]
-    rep = {"phase": "confirm", "selection_file_sha256": sel_sha, "selected": sel["selected"], "n_items": n,
-           "n_groups": len(set(groups)), "split": "train: 152 scenario groups never used in exploration",
-           "silver_counts": {INTERVENTIONS[k]: int(v) for k, v in enumerate(np.bincount(gold, minlength=5)) if v},
-           "claude_calls": {"risk": _lat_cost(rrec), "direct": _lat_cost(drec)}, "selected_model": mrep,
-           "configs": {k: scores(gold, p) for k, p in preds.items()},
-           "bootstrap_group": {f"{k} - symbolic": _boot(None, groups, gold, p, base) for k, p in preds.items() if k != "symbolic"},
-           "meter": meter}
-    out = OUT / f"crossmodel_confirm_{time.strftime('%Y%m%d-%H%M%S')}.json"
-    out.write_text(json.dumps(rep, indent=2, default=str), encoding="utf-8")
-    for k, v in rep["configs"].items():
-        print(f"{k:40s} mF1 {v['macro_f1']:.3f} acc {v['acc']:.2f} under {v['under']:.2f} over {v['over']:.2f}")
-    for k, v in rep["bootstrap_group"].items():
-        print(f"  {k:60s} {v[0]:+.3f} [{v[1]:+.3f},{v[2]:+.3f}]")
-    print(f"wrote {out}")
+    if not path.is_file():
+        raise SystemExit(f"No frozen {PI.EXPERIMENT} selection; register a new lockbox and use select")
+    selection_bytes = path.read_bytes()
+    sel = json.loads(selection_bytes)
+    selection_sha = hashlib.sha256(selection_bytes).hexdigest()
+    if sel.get("experiment") != PI.EXPERIMENT:
+        raise SystemExit("Incompatible selection protocol")
+    manifest = _manifest(args.holdout_manifest)
+    if PI.digest(manifest) != PI.digest(sel["holdout"]) or args.with_direct != sel["with_direct"]:
+        raise SystemExit("Holdout manifest or comparison arms differ from the frozen selection")
+    root = PI.run_directory(OUT / PI.EXPERIMENT)
+    folder = root / "confirmation" / PI.digest(manifest)
+    completed = folder / "completed.json"
+    meter = _budget(args)
+    with PI.confirmation_lock(folder):
+        if completed.exists() or _legacy_confirmation_exists(selection_sha):
+            raise SystemExit("Confirmation already finalized for this holdout")
+        c = _explore_ctx()
+        models = {name: get_backend(name) for name in sel["models"]}
+        _bind_claude(load_frozen("stageC_baselines"), models[CLAUDE])
+        expected = _provenance(c, models)
+        if PI.digest(expected) != PI.digest(sel["provenance"]):
+            mismatch = sorted(k for k, v in expected.items() if PI.digest(v) != PI.digest(sel["provenance"].get(k)))
+            raise SystemExit(f"Frozen provenance mismatch: {', '.join(mismatch)}")
+        if PI.digest(c["tp"]) != PI.digest(sel["target_predicates"]) or c["rare"] != sel["rare"]:
+            raise SystemExit("Policy-derived verification predicates differ")
+        exploration = root / "exploration"
+        report_path = exploration / Path(sel["exploration_report"]).name
+        if not report_path.is_file() or sha256(report_path) != sel["exploration_report_sha256"]:
+            raise SystemExit("Frozen exploration report differs or is missing")
+        frozen_exploration = json.loads(report_path.read_text(encoding="utf-8"))
+        if (not frozen_exploration["complete_comparison"] or frozen_exploration["responses"] != sel["responses"]
+                or frozen_exploration["selection_scores"] != sel["selection_scores"]):
+            raise SystemExit("Selection differs from the complete exploration report")
+        _verify_cache_records(sel["responses"], models, exploration / "cache")
+        chosen, params = _selection(sel["selection_scores"])
+        if chosen != sel["selected"] or params.get("refit") != sel["theta_alpha"]:
+            raise SystemExit("Selected arm or refit parameters differ from the frozen rule")
+        arm, _, name = chosen.partition(":")
+        if arm not in {"symbolic", "standalone", "avg", "xverify"} or (name and name not in models):
+            raise SystemExit("Unknown frozen arm or model")
+        # Holdout Claude responses are imported separately. Never append to the Stage C archive.
+        models[CLAUDE] = get_backend(CLAUDE, cache_dir=folder / "claude-import")
+        attempt = uuid4().hex
+        events = folder / "attempts"
+        for prior in events.glob("*-start.json"):
+            if json.loads(prior.read_text(encoding="utf-8"))["selection_sha256"] != selection_sha:
+                raise SystemExit("This holdout already has a different selection's recovery history")
+        pins = _verify_cache_records(
+            [row for p in sorted(events.glob("*-coverage.json"))
+             for row in json.loads(p.read_text(encoding="utf-8"))["responses"]], models, folder / "cache")
+        PI.write_once(events / f"{attempt}-start.json", {"selection_sha256": selection_sha, "local_calls": args.call,
+                                                         "max_requests": args.max_calls})
+        items = confirm_items(args, manifest)
+        inputs = list(enumerate(items))
+        expected_rows = range(len(inputs))
+        coverage = {}
+
+        def collect(model, rows, request, label):
+            result, recs = _collect(model, rows, request, args, meter, folder / "cache", pins)
+            coverage[label] = {"expected": len(rows), "found": len(result), "records": recs}
+            return result
+
+        anchor = collect(models[CLAUDE], inputs, risk_request, "claude-risk")
+        predictions, diagnostics = {}, {}
+        if set(anchor) == set(expected_rows):
+            (ps, pd, pr), _ = parse_outputs([anchor[i] for i in expected_rows])
+            m, pol = c["m"], c["pol"]
+            P0 = m.predict_states(ps, pd, pr)
+            base, py = _hard(pol, P0), pol.execute_probabilistic(P0)
+            predictions["symbolic"] = base
+            if args.with_direct:
+                direct = collect(models[CLAUDE], inputs, lambda e: direct_request(e, c["pt"]), "claude-direct")
+                if set(direct) == set(expected_rows):
+                    _, pdir = parse_outputs([anchor[i] for i in expected_rows], [direct[i] for i in expected_rows])
+                    predictions["direct"] = pdir.argmax(1)
+                    predictions["ensemble w=.5"] = D.apply_bias(.5 * pdir + .5 * py, None)
+            if arm == "xverify":
+                th, alpha = sel["theta_alpha"]
+                score = RV.trigger_score(py, base, c["rare"])
+                triggered = [(i, items[i]) for i in np.argsort(-score, kind="stable") if score[i] >= th]
+                answers = collect(models[name], triggered, lambda e: verifier_request(e, c["tp"]), "verifier")
+                if set(answers) == {i for i, _ in triggered}:
+                    predictions[chosen] = _hard(pol, _fused(ps, pd, pr, answers, c["tp"], alpha, score, th, m))
+                    diagnostics["triggered"] = len(triggered)
+            elif arm in {"standalone", "avg"}:
+                other = collect(models[name], inputs, risk_request, "selected-risk")
+                if set(other) == set(expected_rows):
+                    (qs, qd, qr), _ = parse_outputs([other[i] for i in expected_rows])
+                    marg = (qs, qd, qr) if arm == "standalone" else ((ps + qs) / 2, (pd + qd) / 2, (pr + qr) / 2)
+                    predictions[chosen] = _hard(pol, m.predict_states(*marg))
+        required = {"symbolic", chosen} | ({"direct", "ensemble w=.5"} if args.with_direct else set())
+        complete = set(predictions) == required
+        event = {"selection_sha256": selection_sha, "complete": complete, "coverage": coverage,
+                 "responses": _records(pins), "meter": meter}
+        PI.write_once(events / f"{attempt}-coverage.json", event)
+        if not complete:
+            raise SystemExit("Confirmation coverage incomplete; inspect the attempt record and resume. No labels read.")
+        PI.load_labels(args.holdout_labels, manifest, items)
+        gold = np.array([INTERVENTIONS.index(y) for y in silver_st3(c["pol"], items)])
+        groups = [e.scenario_group for e in items]
+        report = {"phase": "confirm", "experiment": PI.EXPERIMENT, "selection_file_sha256": selection_sha,
+                  "holdout_sha256": PI.digest(manifest), "selected": chosen, "attempt": attempt,
+                  "item_manifest": manifest["items"], "responses": _records(pins), "diagnostics": diagnostics,
+                  "predictions": {k: [INTERVENTIONS[i] for i in p] for k, p in predictions.items()},
+                  "configs": {k: scores(gold, p) for k, p in predictions.items()},
+                  "bootstrap_group": {f"{k} - symbolic": _boot(None, groups, gold, p, predictions["symbolic"])
+                                      for k, p in predictions.items() if k != "symbolic"}}
+        PI.write_once(completed, report)
+        print(f"Finalized {completed}")
+        return report
 
 
 def _print_explore(r):
@@ -485,17 +629,24 @@ def main(argv=None):
         p.add_argument("--models", default="")
         p.add_argument("--call", action="store_true")
         p.add_argument("--max-calls", type=int, default=0)
-        p.add_argument("--cap-usd", type=float, default=5.0)
+        p.add_argument("--cap-usd", type=float, default=0.0)
+        if nm == "select":
+            p.add_argument("--holdout-manifest", type=Path, required=True)
+            p.add_argument("--with-direct", action="store_true")
     p = sub.add_parser("confirm")
     p.add_argument("--call", action="store_true")
     p.add_argument("--with-direct", action="store_true")
     p.add_argument("--max-calls", type=int, default=0)
-    p.add_argument("--cap-usd", type=float, default=20.0)
+    p.add_argument("--cap-usd", type=float, default=0.0)
+    p.add_argument("--holdout-manifest", type=Path, required=True)
+    p.add_argument("--holdout-inputs", type=Path, required=True)
+    p.add_argument("--holdout-labels", type=Path, required=True)
     a = ap.parse_args(argv)
     if a.cmd == "explore":
         cmd_explore(a)
     elif a.cmd == "select":
-        a.call = False
+        if a.call:
+            ap.error("select is cache-only")
         cmd_explore(a, select=True)
     else:
         cmd_confirm(a)

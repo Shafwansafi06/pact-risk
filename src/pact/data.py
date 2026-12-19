@@ -35,10 +35,12 @@ def read_jsonl(path: Path) -> list[dict]:
         return [json.loads(line) for line in f if line.strip()]
 
 
-def load_split(split: str, raw_dir: Path = RAW) -> list[Example]:
+def load_split(split: str, raw_dir: Path = RAW, *, item_ids: set[str] | None = None) -> list[Example]:
     manifest = {r["example_id"]: r for r in read_jsonl(raw_dir / "split_manifest.jsonl")}
     out = []
     for r in read_jsonl(raw_dir / f"{split}.jsonl"):
+        if item_ids is not None and r["example_id"] not in item_ids:
+            continue
         ex = Example(
             example_id=r["example_id"],
             formatted_interaction=r["formatted_interaction"],
