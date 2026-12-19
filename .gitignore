@@ -20,5 +20,14 @@ runs/e205/exploration/**/cache/
 runs/e205/confirmation/
 runs/e205/ci-research/
 runs/e205/**/.attempts/
+# E205 is now the GPT compiler; historical e205 paths above remain protected.
+# All new raw GPT responses, policy lockboxes and model-output text stay private.
+runs/codex_cache/
+runs/gpt-private/
+runs/E206-cross-model-verification/
+runs/e206/exploration/**/cache/
+runs/e206/confirmation/
+runs/e206/ci-research/
+runs/e206/**/.attempts/
 *.zip
 .pytest_cache/
