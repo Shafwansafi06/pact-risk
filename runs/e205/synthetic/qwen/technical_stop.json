@@ -1,0 +1,1 @@
+{"no_research_inference": true, "qualification_complete": false, "reason": "Stopped after the current request boundary to isolate CPU worker polling overhead with an unchanged original synthetic case. Every allocated attempt and completed response remains preserved.", "status": "incomplete technical qualification"}
