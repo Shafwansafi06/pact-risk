@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-19",
+  "owner": "Harsh",
+  "n": 0,
+  "scientific_rows_evaluated": 0,
+  "genuine_model_turns": 0,
+  "paid_api_expenditure_usd": 0,
+  "validation": {
+    "suite": "runs/gpt-track/offline-validation/result.json",
+    "passed": 385,
+    "failed": 0,
+    "skipped": 0,
+    "live_inference_blocked": true
+  },
+  "id": "E201-codex-backend",
+  "question": "Can a subscription Codex backend support reproducible, isolated GPT research without a paid API fallback?",
+  "split": "Synthetic engineering fixtures and read-only CLI inspection; no scientific population evaluated",
+  "planned_n": 0,
+  "status": "Offline engineering implemented; production invocation blocked pending verified isolation and model access",
+  "offline_validation_status": "passed as part of the 385-test integrated offline suite",
+  "live_validation_status": "CLI installed and ChatGPT authentication observed; account initialization timed out; model IDs and quota unverified",
+  "findings_positive": [
+    "Implemented unified codex-cli adapter, schema and probability checks, explicit normalization with raw-cache retention, exact identities and cache-only replay",
+    "Synthetic runners and local process tests exercise bounded durable retries, timeout/interruption cleanup, quota stops and model/tool-event rejection",
+    "Production invocation fails before a model turn when the no-tool/no-extra-context boundary is not verified; no paid fallback is available"
+  ],
+  "findings_negative": [
+    "The installed CLI read-only sandbox does not establish the required absence of managed context, file access and tools",
+    "Read-only catalog/account initialization timed out; exact Astra/Sol identifiers and remaining quota are unverified",
+    "No genuine model response or deployment qualification was produced; mocked successes do not establish scientific inference capability"
+  ],
+  "artifacts": [
+    "src/pact/codex_backend.py",
+    "src/pact/backends.py",
+    "configs/models.json",
+    "tests/test_codex_backend.py",
+    "scripts/codex_access_audit.py",
+    "runs/gpt-track/codex-access-audit.json",
+    "docs/E201-codex-backend.md",
+    "runs/gpt-track/offline-validation/result.json"
+  ]
+}
