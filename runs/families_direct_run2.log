@@ -1,0 +1,14 @@
+753 Direct calls not yet cached (of 900); per pass: up to 900 calls, notional cap $45.00, 3 workers; wait on usage limit: True
+  25 done, 0 failed, notional $1.04, 83s
+  50 done, 0 failed, notional $2.30, 179s
+  75 done, 0 failed, notional $3.43, 325s
+  100 done, 0 failed, notional $4.37, 396s
+  125 done, 0 failed, notional $5.75, 493s
+  150 done, 0 failed, notional $6.70, 558s
+  175 done, 0 failed, notional $7.57, 701s
+usage limit reached: claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit · resets 2am (Asia/Dubai) · out of usage credits
+pass: 177 calls, 2 failed, notional $7.64 (total $7.64); 576 left
+waiting 30 min for the usage window to reset (21:22)
+usage limit reached: claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit · resets 2am (Asia/Dubai) · out of usage credits
+pass: 0 calls, 3 failed, notional $0.00 (total $7.64); 576 left
+waiting 30 min for the usage window to reset (21:52)
