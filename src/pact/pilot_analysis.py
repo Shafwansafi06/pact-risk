@@ -89,10 +89,10 @@ def _st3_scores(gold, pred):
             "under": D.under_intervention_rate(gold, pred), "over": D.over_intervention_rate(gold, pred)}
 
 
-def load_stage(stage: str, policy_text: str):
+def load_stage(stage: str, policy_text: str, ordered_items=None):
     """Cached Claude outputs for a pilot stage (no model calls). Returns
     (items_all, items, risk_outputs, direct_outputs, missing_ids)."""
-    items_all = sample_items(STAGES[stage])
+    items_all = sample_items(STAGES[stage]) if ordered_items is None else list(ordered_items)
     risk_est = L.LLMRiskEstimator(workers=1, backend="claude-code")
     direct = L.LLMDirectIntervention(workers=1, backend="claude-code")
     items, R, Dd, missing = [], [], [], []
