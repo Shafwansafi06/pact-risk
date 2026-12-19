@@ -1,0 +1,65 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_________________ test_claude_backend_reuses_stage_cache_keys __________________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-4/test_claude_backend_reuses_sta0')
+
+    def test_claude_backend_reuses_stage_cache_keys(tmp_path):
+        calls = []
+    
+        def runner(cmd, input, env, **kw):
+            calls.append(1)
+            out = {"is_error": False, "structured_output": {"a": 1, "b": []}, "total_cost_usd": 0.02,
+                   "usage": {"input_tokens": 5, "output_tokens": 7}}
+            return type("P", (), {"returncode": 0, "stdout": json.dumps(out), "stderr": ""})()
+        be = B.ClaudeBackend("c", "claude-opus-5-5", "claude-code", runner=runner, cache_dir=tmp_path)
+>       r = be.complete_json("s", "u", SCHEMA, "risk")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_verifier_backends.py:192: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/pact/backends.py:75: in complete_json
+    o = self._j.call(system, user, schema, tag)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/pact/estimators/llm.py:212: in call
+    raise last
+src/pact/estimators/llm.py:207: in call
+    r = claude_code_call(system, user, schema, self.model, self.effort, runner=self.runner)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+system = 's', user = 'u'
+schema = {'type': 'object', 'properties': {'a': {'type': 'number'}, 'b': {'type': 'array', 'items': {'type': 'integer'}}}, 'required': ['a', 'b'], 'additionalProperties': False}
+model = 'claude-opus-5-5', effort = 'high', timeout = 300
+runner = <function test_claude_backend_reuses_stage_cache_keys.<locals>.runner at 0x7f40360945e0>
+
+    def claude_code_call(system: str, user: str, schema: dict, model: str, effort: str,
+                         timeout: int = 300, runner=None) -> dict:
+        """One headless Claude Code call (`claude -p`), billed to the Claude subscription.
+    
+        Tools, MCP servers and session persistence are off; ANTHROPIC_API_KEY is removed from
+        the child environment so the call can never silently fall back to API billing.
+        Returns {"structured_output": ..., "usage": {...}, "notional_usd": float}.
+        """
+        import os
+        import shutil
+        import subprocess
+    
+        exe = shutil.which("claude")
+        if not exe:
+>           raise RuntimeError("Claude Code CLI ('claude') not found on PATH")
+E           RuntimeError: Claude Code CLI ('claude') not found on PATH
+
+src/pact/estimators/llm.py:154: RuntimeError
+=============================== warnings summary ===============================
+../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_verifier_backends.py::test_claude_backend_reuses_stage_cache_keys
+1 failed, 1 warning in 0.59s
