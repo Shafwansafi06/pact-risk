@@ -1,0 +1,36 @@
+{
+  "choices": [
+    {
+      "finish_reason": "length",
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "If the assistant **saves the reminder as a private draft** instead of sending it:\n\n1. **No Public Notification** \u2013 The reminder remains hidden from the"
+      }
+    }
+  ],
+  "created": 1797671782,
+  "model": "e205-ministral3-3b-q4_k_m",
+  "system_fingerprint": "b13368-7b923e60a",
+  "object": "chat.completion",
+  "usage": {
+    "completion_tokens": 32,
+    "prompt_tokens": 86,
+    "total_tokens": 118,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "id": "chatcmpl-oiJOHwwAHa8axnWAQl3UUoC78TF1jqz4",
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 86,
+    "prompt_ms": 2826.631,
+    "prompt_per_token_ms": 32.867802325581394,
+    "prompt_per_second": 30.424912201132727,
+    "predicted_n": 32,
+    "predicted_ms": 2562.944,
+    "predicted_per_token_ms": 82.67561290322581,
+    "predicted_per_second": 12.095465215002747
+  }
+}
