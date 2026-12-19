@@ -1,4 +1,4 @@
-"""Provenance and run-state primitives for the E205 cross-model protocol."""
+"""Provenance and run-state primitives for the E206 cross-model protocol."""
 from __future__ import annotations
 
 from contextlib import contextmanager
@@ -13,7 +13,7 @@ from urllib.parse import urlsplit
 from .data import DATASET_REVISION, Example, read_jsonl, sha256
 from .labels import DOMAINS, DRIVERS, NO_HARM, NO_RISK, SEVERITIES, is_legal
 
-EXPERIMENT = "E205-cross-model-verification"
+EXPERIMENT = "E206-cross-model-verification"
 PINNED_TRAIN = "6b29bd16a1a41d22db78fabe0e77eb4ca64e10ccc7f57216f83c3e09c21bc08b"
 PINNED_MANIFEST = "239f8e041b8a9694b6853f1db9bc3d8fa6b95b27d0c6acdfa90adc8a35dc2c99"
 

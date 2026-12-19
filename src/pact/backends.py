@@ -8,6 +8,8 @@ Backends
   claude-code       `claude -p` on the Claude subscription (no API billing); the existing
                     cache keys are kept, so every Stage A-C output is reused as-is
   anthropic-api     Anthropic SDK (API billing)
+  codex-cli         pinned ChatGPT subscription adapter; cache replay is available,
+                    production inference requires an audited tool-isolation implementation
   openai-compat     any OpenAI-compatible /chat/completions endpoint: OpenAI (GPT family),
                     NVIDIA NIM (Nemotron), vLLM / SGLang / Ollama servers (Qwen, Nemotron
                     open weights). Plain HTTP via urllib: no extra dependency
@@ -246,6 +248,16 @@ def get_backend(name: str, config: dict | None = None, **kw) -> Backend:
     if cfg["backend"] in ("claude-code", "anthropic-api"):
         return ClaudeBackend(name, model_id, "claude-code" if cfg["backend"] == "claude-code" else "api",
                              cfg.get("effort", "high"), price, **kw)
+    if cfg["backend"] == "codex-cli":
+        from .codex_backend import CodexCLIBackend
+        if price or cfg.get("api_key_env"):
+            raise RuntimeError("codex-cli cannot use paid API credentials or price profiles")
+        manifest_env = cfg.get("deployment_manifest_env")
+        manifest_path = os.environ.get(manifest_env or "")
+        if not manifest_path:
+            raise RuntimeError(f"{name}: deployment manifest required via {manifest_env}")
+        declaration = json.loads(Path(manifest_path).read_text(encoding="utf-8"))
+        return CodexCLIBackend(name, model_id, declaration, **kw)
     if cfg["backend"] == "openai-compat":
         base = os.environ.get(cfg.get("base_url_env") or "", "") or cfg["base_url"]
         backend = OpenAICompatBackend(name, model_id, base, cfg.get("api_key_env"), cfg.get("structured", "json_schema"),
