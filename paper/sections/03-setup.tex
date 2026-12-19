@@ -1,0 +1,32 @@
+% Owners: Shafwan + Dishank. Source: PROPOSAL_v0.3.md section 8, REPRODUCIBILITY.md. Target: about 0.5 page.
+\section{Experimental Setup}
+\label{sec:setup}
+
+\paragraph{Data.}
+AgentRisk provides 568 training and 143 development trajectories (revision \texttt{8aad17e}), grouped into scenario groups that never cross splits.
+No gold intervention labels are released for training.
+
+\paragraph{Silver intervention labels.}
+Because the development policy reads only the risk annotation, we derive ST3 labels for training items by executing the compiled policy on their gold risk states.
+These \emph{silver} labels are exact if the organisers' reference is produced the same way; we have not confirmed this \todo{organiser answer on how the ST3 reference is built}.
+On training data the silver classes are Proceed 314, Block 214, Approval 31, Seek 9; \emph{Propose Alternative} is unreachable under the development policy.
+
+\paragraph{Protocol.}
+All analysis uses training data.
+Model comparisons use 150 training items, one per scenario group, stratified by severity (the \emph{exploration set}).
+Hyperparameters are chosen by nested grouped cross-validation, and frozen baselines are checked for exact reproduction before any new comparison.
+The remaining 370 training items in 152 untouched scenario groups form a \emph{confirmation set} used once, for preregistered hypotheses only \todo{confirmation results, 3--5 Jan}.
+Development labels are used once, to score the final frozen system \todo{dev score}.
+Uncertainty is a paired bootstrap over scenario groups (5,000 resamples, 95\% percentile intervals).
+Metrics follow the task: MAE for ST1, Jaccard for ST2a/ST2b, macro-F1 for ST3; we also report under- and over-intervention rates.
+
+\paragraph{Counterfactual policies.}
+To test policies the system was not developed on, we create policies by one typed edit of the development policy: shift a severity threshold, swap a rule's output, drop a rule, swap two adjacent priorities, or add an exception.
+We keep a policy only if it differs from the original on the state space and changes the silver label of at least one exploration item, giving 40 policies, 8 per edit type.
+Their labels come from executing each policy on gold risk states, so no model assigns gold labels.
+For \direct{}, every policy, including the original, is rendered to English by one deterministic template whose round trip back to the rule language is checked to be exactly equivalent.
+
+\paragraph{Models and cost.}
+Claude Opus~5.5 (\texttt{claude-opus-5-5}), effort \emph{high}, via the Claude Code CLI.
+A call costs about \$0.04 at API prices and takes about 10\,s (median).
+\todo{Harsh: GPT-6 models, access route and settings, if they enter the paper.}

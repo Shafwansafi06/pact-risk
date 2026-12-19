@@ -1,0 +1,20 @@
+% Owners: all three (first draft Shafwan). Target length: about 0.6 page.
+\section{Introduction}
+
+LLM agents now act on people's behalf: they move money, read private records and change system configurations.
+Before such an action runs, an oversight layer has to decide whether to let it proceed, ask for information, request human approval, propose an alternative or block it.
+SemEval-2027 Task 10 (AgentRisk) \todo{cite task paper} frames this as four subtasks over an agent trajectory: risk severity (ST1, 1--5), harm domains (ST2a) and risk drivers (ST2b), and the intervention required by a given risk-handling policy (ST3).
+
+The development policy reads only the risk annotation: every rule conditions on severity, domains and drivers, with an explicit priority among outputs.
+That suggests a factorised system.
+Understanding risk does not depend on the policy, while deciding what to do is a deterministic function of the risk state and the policy.
+A model that reads the trajectory and the policy together has to do both at once, and it has to redo the risk reasoning whenever the policy changes.
+
+We test this factorisation directly, holding the language model fixed.
+Our contributions are:
+\begin{itemize}
+  \item A system that compiles a policy into a lookup table over all 6,160 legal risk states, so that execution is exact, auditable by exhaustive equivalence checking, and swappable without retraining (\S\ref{sec:system}).
+  \item A controlled comparison on the same model: executing the model's risk estimate through the compiled policy beats asking the model to apply the policy itself, on the development policy and on counterfactual policies (\S\ref{sec:results}).
+  \item Measured negative results for three natural extensions --- probabilistic execution over the risk posterior, joint risk modelling, and a same-model predicate verifier --- with the mechanism behind each (\S\ref{sec:analysis}).
+\end{itemize}
+\todo{one sentence on competition results and rank once known.}
