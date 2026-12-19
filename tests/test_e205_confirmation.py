@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from pact import e205_confirmation as C, e205_protocol as P, rare_verifier as RV
+from pact import e206_confirmation as C, e206_protocol as P, rare_verifier as RV
 from pact.data import Example
 from pact.estimators import llm as L
 from pact.labels import DOMAINS, DRIVERS, NO_HARM, NO_RISK
@@ -55,7 +55,7 @@ def lab(tmp_path, monkeypatch):
         {"example_id": "official-example", "scenario_group": "official-exposed-group"}) + "\n")
     monkeypatch.setattr(C.E, "RAW", raw)
     selection = tmp_path / "selection.json"
-    _write(selection, {"schema_version": "e205-local-selection-v1", "selected": "standalone:qwen",
+    _write(selection, {"schema_version": "e206-local-selection-v1", "selected": "standalone:qwen",
                        "selected_refit": None, "selection_scores": {
                            "symbolic": {"score": .5, "calls_per_item": 1.},
                            "standalone:qwen": {"score": .7, "calls_per_item": 1.}},
@@ -74,7 +74,7 @@ def lab(tmp_path, monkeypatch):
         "annotation_record", "label_custodian", "labels_sealed_at", "sampling_support_plan")}
     manifest = tmp_path / "manifest.json"
     manifest_record = {
-        "schema_version": "e205-lockbox-v1", "lockbox_id": "synthetic-lockbox", "labels_exposed": False,
+        "schema_version": "e206-lockbox-v1", "lockbox_id": "synthetic-lockbox", "labels_exposed": False,
         "reference_annotations_complete": True, "inputs_sha256": P.sha256_file(inputs),
         "labels_sha256": P.sha256_file(labels), "provenance_sha256": P.canonical_sha256(evidence),
         "selection_sha256": P.sha256_file(selection), "provenance": evidence,
