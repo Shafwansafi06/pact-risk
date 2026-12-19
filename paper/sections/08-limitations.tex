@@ -1,0 +1,13 @@
+% Owner: Dishank. Required by ACL venues; does not count towards the page limit.
+\section*{Limitations}
+
+\begin{itemize}
+  \item \textbf{Silver labels.} Our intervention labels are derived by executing the policy on gold risk states. If the organisers' reference uses evidence beyond the risk state, our training-set numbers overstate agreement with it.
+  \item \textbf{The risk-state bottleneck.} \symb{} can only use what the risk state encodes. Policies that depend on other trajectory evidence would need the policy-reading path.
+  \item \textbf{Sample size.} Most comparisons use 150 items; the rare classes have 9 (Approval) and 5 (Seek) items, so per-class scores are noisy.
+  \item \textbf{Counterfactual policies are edits of one policy.} They test policy change, not policies written in a different style or with conditions outside the rule language.
+  \item \textbf{One model family} for most results. \todo{update if cross-model results land.}
+\end{itemize}
+
+\section*{Ethics Statement}
+\todo{offline evaluation only; no claim that the system prevents harm in deployment; trajectories treated as untrusted data and never executed; data used under the task's terms.}

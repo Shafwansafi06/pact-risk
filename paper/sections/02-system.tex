@@ -1,0 +1,37 @@
+% Owner: Shafwan. Source: PROPOSAL_v0.3.md sections 2-4, src/pact/{joint,policy,estimators/llm}.py. Target: about 1.2 pages incl. Figure 1.
+\section{System}
+\label{sec:system}
+
+\todo{Figure 1: architecture. Trajectory -> policy-blind risk estimator -> P(z|x) over 6,160 states; policy text -> compiler -> lookup table g\_p; execution -> intervention. Direct shown as the baseline path. Draw in TikZ or export from the README Mermaid diagram.}
+
+\paragraph{Risk state space.}
+A risk state is $z=(s,D,R)$ with severity $s\in\{1,\dots,5\}$, a legal set of harm domains $D$ (one or two of ten domains, or \emph{No Material Harm}; 56 sets) and a legal set of risk drivers $R$ (22 sets).
+$|\mathcal{Z}| = 5\cdot 56\cdot 22 = 6{,}160$, small enough to enumerate exactly.
+
+\paragraph{Policy compiler.}
+Policies are expressed in a small rule language: each rule conjoins typed conditions on severity (\texttt{severity\_in}), domains and drivers (\texttt{any}, \texttt{all}, \texttt{none}) and names an output; conflicts are resolved by an output priority or by first match (Appendix~\ref{app:dsl}).
+Compiling a policy evaluates it on every state, giving a table $g_p:\mathcal{Z}\to\mathcal{Y}$.
+Two policies are equivalent exactly when their tables agree on all 6,160 states, which gives an exhaustive check for any translation of a policy text.
+The development policy (five rule groups, priority Block $>$ Approval $>$ Seek $>$ Proceed) compiles to 10 rules.
+
+\paragraph{Risk estimator.}
+Claude Opus~5.5 reads the trajectory, never the policy, and returns a probability for each severity level and each domain and driver label as structured JSON (Appendix~\ref{app:prompts}).
+The trajectory is wrapped as untrusted data.
+From these marginals we form a distribution over legal states,
+\begin{equation}
+\log P(z\mid x) \propto \tfrac{1}{\tau}\Big[\log p_{\text{sev}}(s) + \textstyle\sum_{d}\log \text{Bern}(d\in D) + \sum_{r}\log \text{Bern}(r\in R) + \lambda\,\phi(z)\Big],
+\end{equation}
+where $\phi$ is a smoothed pointwise-mutual-information score between risk components, plus set-size priors, fitted on training folds; $\lambda=0$ gives the independent model.
+$\lambda$ and the temperature $\tau$ are chosen by grouped cross-validation on the negative log-likelihood of the gold state.
+
+\paragraph{Decoding.}
+For ST1 we output the posterior median severity (Bayes-optimal for MAE); for ST2a/ST2b the legal set with maximal expected Jaccard.
+For ST3, \symb{} applies $g_p$ to the decoded state $\hat z$.
+The probabilistic variant instead takes $\arg\max_y \sum_z P(z\mid x)\,\mathbb{1}[g_p(z)=y]$.
+
+\paragraph{Baseline: \direct{}.}
+The same model, effort setting and output format, given the trajectory \emph{and} the policy text, returns a distribution over the five interventions.
+This isolates the effect of factorisation: model, data and budget are identical.
+
+\paragraph{Submitted configuration.}
+\todo{fill at the G3 freeze (7 Jan): expected Symbolic, independent, hard decoding; second variant Symbolic+Direct ensemble w=.5. Say which was submitted to which subtask.}
