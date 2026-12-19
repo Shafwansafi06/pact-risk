@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-19",
+  "owner": "Harsh",
+  "n": 0,
+  "scientific_rows_evaluated": 0,
+  "genuine_model_turns": 0,
+  "paid_api_expenditure_usd": 0,
+  "validation": {
+    "suite": "runs/gpt-track/offline-validation/result.json",
+    "passed": 385,
+    "failed": 0,
+    "skipped": 0,
+    "live_inference_blocked": true
+  },
+  "id": "E203-strong-estimator-ablation",
+  "question": "Do the TF-IDF component findings generalize to a fixed GPT risk estimator under leakage-controlled grouped training evaluation?",
+  "split": "Planned complete official training split; only synthetic engineering evaluation completed",
+  "planned_n": 568,
+  "planned_groups": 302,
+  "planned_risk_responses_per_model": 568,
+  "planned_additional_risk_if_stage_c_compatible": 418,
+  "planned_optional_direct_responses_per_model": 568,
+  "status": "Full-training collection and nested grouped evaluator implemented; genuine inference and ablation results pending",
+  "findings_positive": [
+    "Prepared exact full-training membership and compatible cache reuse for policy-blind GPT risk requests",
+    "Implemented outer grouped evaluation with fold-local coupling, inner temperature/coupling selection, decision calibration and optional complete Direct/ensemble arms",
+    "Synthetic regressions verify outer-label perturbations do not change the corresponding fold parameters or predictions; numerical exports retain complete provenance requirements"
+  ],
+  "findings_negative": [
+    "No genuine complete GPT risk or optional Direct arrays are available; no component effect, confidence interval or stronger-estimator conclusion was measured",
+    "Bootstrap intervals condition on fitted out-of-fold predictions and are exploratory without a finalized joint confirmatory correction",
+    "The full training population is historically exposed and cannot be described as independent confirmation"
+  ],
+  "artifacts": [
+    "src/pact/gpt_risk_collection.py",
+    "src/pact/gpt_ablation.py",
+    "tests/test_gpt_risk_collection.py",
+    "tests/test_gpt_ablation.py",
+    "runs/gpt-track/e203-draft.json",
+    "docs/E203-strong-estimator.md",
+    "runs/gpt-track/offline-validation/result.json",
+    "paper/harsh_research_sections.tex"
+  ]
+}

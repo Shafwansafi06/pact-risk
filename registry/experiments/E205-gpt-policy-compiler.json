@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-19",
+  "owner": "Harsh",
+  "n": 0,
+  "scientific_rows_evaluated": 0,
+  "genuine_model_turns": 0,
+  "paid_api_expenditure_usd": 0,
+  "validation": {
+    "suite": "runs/gpt-track/offline-validation/result.json",
+    "passed": 385,
+    "failed": 0,
+    "skipped": 0,
+    "live_inference_blocked": true
+  },
+  "id": "E205-gpt-policy-compiler",
+  "question": "Can a GPT compiler translate independently authored policy texts into semantically equivalent PACT programs?",
+  "split": "Independent policy suite not yet supplied; synthetic engineering policies only",
+  "planned_n": null,
+  "planned_legal_states_per_policy": 6160,
+  "status": "Compiler integration and exhaustive evaluation engineering implemented; scientific suite and genuine model access missing",
+  "findings_positive": [
+    "Implemented text-and-language-only compiler requests with strict structured wrapper and DSL validation",
+    "Prepared separate custodian input/reference contracts; all declared model/policy responses must validate before the reference file is opened",
+    "Exhaustive 6160-state evaluation distinguishes syntax failures, semantic disagreement, unsupported clauses and pairwise compiler agreement in synthetic tests"
+  ],
+  "findings_negative": [
+    "No actual Dishank held-out policy suite, reference translations or compatible GPT/Claude compiler archive was available",
+    "No genuine compiler plan, model generation, H4 efficacy result or repeated-generation stability finding was produced",
+    "Hash commitments cannot alone establish independent authorship, absence of prior label access, or authentic model generation"
+  ],
+  "artifacts": [
+    "src/pact/gpt_compiler.py",
+    "tests/test_gpt_compiler.py",
+    "docs/E205-gpt-compiler.md",
+    "runs/gpt-track/offline-validation/result.json",
+    "paper/harsh_research_sections.tex"
+  ]
+}
