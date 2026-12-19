@@ -7,6 +7,7 @@ dependencies = ["numpy>=2.0", "scipy>=1.11", "scikit-learn>=1.4", "anthropic>=2.
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
+reports = ["matplotlib>=3.8"]
 
 [build-system]
 requires = ["setuptools>=68"]

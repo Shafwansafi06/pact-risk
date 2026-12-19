@@ -12,5 +12,12 @@ data/raw/README.md
 data/processed/
 # Oracle dev predictions: local diagnostic only, never submitted or shared
 runs/oracle_dev/
+# E205 state includes custodian-only inputs, response caches and completion receipts.
+runs/E205-cross-model-verification/
+# New research responses may paraphrase the unlicensed dataset. Publish numeric
+# probability exports and hashes, while retaining raw responses locally.
+runs/e205/exploration/**/cache/
+runs/e205/confirmation/
+runs/e205/**/.attempts/
 *.zip
 .pytest_cache/
