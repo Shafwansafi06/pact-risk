@@ -1,0 +1,35 @@
+{
+  "format": "pact-gpt-track-integrity-v1",
+  "date": "2026-12-19",
+  "base_commit": "04a1f03c6c47f0be6d1427e98943fb7ea2b3a003",
+  "protected_manifest": {
+    "path": "runs/gpt-track/protected-before.json",
+    "sha256": "e86a714cdd9f39f75065a12d017eae184b5ece53d5e2da99dea0e1aded6ffecd",
+    "count": 605,
+    "matched": 605,
+    "missing": [],
+    "changed": []
+  },
+  "historical_manifest": {
+    "path": "runs/e205/offline-ci-retention-historical-before.json",
+    "sha256": "e5ab60f78383d10cf14aef775db708aaa424a32c8ac370a6d6d39aed9a4cc888",
+    "count": 459,
+    "matched": 459,
+    "missing": [],
+    "changed": []
+  },
+  "archived_e205_documents": {
+    "count": 7,
+    "matched": 7,
+    "missing": [],
+    "changed": []
+  },
+  "source_matches_test_receipt": {
+    "count": 78,
+    "matched": 78,
+    "missing": [],
+    "changed": []
+  },
+  "scientific_inference_calls": 0,
+  "paid_api_expenditure_usd": 0
+}
