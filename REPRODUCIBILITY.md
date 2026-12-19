@@ -11,6 +11,13 @@ holdout. See the [integrity audit and lockbox contract](docs/E205-protocol-integ
 [local feasibility assessment](docs/E205-local-feasibility.md). The CPU execution
 extension is documented in the [prospective execution amendment](docs/E205-execution-amendment.md).
 
+Actual deployment qualification and original synthetic response bundles are in the
+[CI qualification report](docs/E205-ci-qualification-results.md). Qwen passed twice;
+Ministral failed the validity gate. No genuine local research preregistration,
+cross-model AgentRisk collection, selection, or independent confirmation is available yet.
+The [implementation review](docs/E205-implementation-review.md) links the final 246-test offline validation,
+unchanged historical artifact checks, code changes, and remaining deployment/lockbox requirements.
+
 ## 1. Data
 * Hugging Face `AgentRisk/agentrisk-data-2027`, revision pinned to `8aad17eb835bde22a8d093e0c8f12734d2f1881a`.
   The files are in `data/raw/`; SHA-256 hashes are checked by `python -m pact.pipeline audit` (→ `runs/audit.json`).
@@ -31,10 +38,11 @@ extension is documented in the [prospective execution amendment](docs/E205-execu
 | φ fitting | train groups outside the evaluated sample | coupling potential only |
 
 ## 3. Model calls and caching
-* All model calls go through `pact.backends` (or the original `estimators.llm` classes, which share their cache keys).
+* Historical model calls go through `pact.backends` (or the original `estimators.llm` classes, which share their cache keys).
   Outputs are cached in `runs/llm_cache/` under sha256(backend, model, effort/params, prompt version, task tag,
   system prompt, user prompt, schema). The cache **is in version control** (418 Claude outputs), so every Claude analysis
-  reproduces without model calls once the data is fetched. Append new entries; never edit or delete existing ones.
+  reproduces without model calls once the data is fetched. Never edit or delete existing entries. New E205 research
+  responses follow the separate private-cache policy below.
 * Claude: `claude -p` on the Claude subscription (`ANTHROPIC_API_KEY`/`ANTHROPIC_AUTH_TOKEN` are removed from the child
   environment); the cost recorded is notional (API-equivalent).
 * Other models: `configs/models.json`. Keys come only from the environment variables it names; they are never

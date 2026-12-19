@@ -18,6 +18,7 @@ runs/E205-cross-model-verification/
 # probability exports and hashes, while retaining raw responses locally.
 runs/e205/exploration/**/cache/
 runs/e205/confirmation/
+runs/e205/ci-research/
 runs/e205/**/.attempts/
 *.zip
 .pytest_cache/
