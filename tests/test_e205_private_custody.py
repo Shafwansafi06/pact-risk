@@ -13,8 +13,8 @@ import sys
 import pytest
 
 
-MODULE = Path(__file__).resolve().parents[1] / ".github/scripts/e205_private_custody.py"
-SPEC = importlib.util.spec_from_file_location("e205_private_custody_tested", MODULE)
+MODULE = Path(__file__).resolve().parents[1] / ".github/scripts/e206_private_custody.py"
+SPEC = importlib.util.spec_from_file_location("e206_private_custody_tested", MODULE)
 C = importlib.util.module_from_spec(SPEC)
 sys.modules[SPEC.name] = C
 SPEC.loader.exec_module(C)
@@ -44,7 +44,7 @@ def recipients(tmp_path_factory):
         cert, key = directory / f"{name}.pem", directory / f"{name}.key"
         result = subprocess.run([
             "openssl", "req", "-x509", "-newkey", "rsa:3072", "-nodes", "-days", "1",
-            "-subj", f"/CN=E205 synthetic fixture {name}", "-keyout", str(key), "-out", str(cert),
+            "-subj", f"/CN=E206 synthetic fixture {name}", "-keyout", str(key), "-out", str(cert),
         ], input=b"\n", capture_output=True, timeout=30)
         assert result.returncode == 0, "OpenSSL could not generate temporary synthetic fixture keys"
         records.append((cert, key, sha(cert.read_bytes())))
@@ -58,7 +58,7 @@ def lab(tmp_path):
     keys = tuple(sorted(sha(f"synthetic-request-{i}".encode()) for i in range(249)))
     deployment = {"model_id": "synthetic-qwen", "runtime_version": "synthetic-only",
                   "file_sha256": "d" * 64, "context_length": 8192}
-    provenance = {"experiment": "E205-synthetic-only", "run_id": "synthetic-fixture",
+    provenance = {"experiment": "E206-synthetic-only", "run_id": "synthetic-fixture",
                   "preregistration_sha256": "a" * 64,
                   "deployment_sha256": sha(canonical(deployment)),
                   "execution_source_binding_sha256": "e" * 64}

@@ -7,14 +7,14 @@ from types import SimpleNamespace
 
 import pytest
 
-from pact import e205 as E
-from pact import e205_evaluation as evaluation
+from pact import e206 as E
+from pact import e206_evaluation as evaluation
 from pact.backends import Result
 from pact.data import Example
-from pact.e205_protocol import ProtocolError, sha256_file
+from pact.e206_protocol import ProtocolError, sha256_file
 
 
-CANARY = "PRIVATE_TRAJECTORY_SECRET_do_not_publish_e205"
+CANARY = "PRIVATE_TRAJECTORY_SECRET_do_not_publish_e206"
 
 
 def private_result(output=None):

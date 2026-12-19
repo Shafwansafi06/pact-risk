@@ -6,8 +6,8 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from pact import e205_evaluation as E
-from pact import e205_protocol as P
+from pact import e206_evaluation as E
+from pact import e206_protocol as P
 from pact import rare_verifier as RV
 from pact.data import Example
 from pact.estimators import llm as L
