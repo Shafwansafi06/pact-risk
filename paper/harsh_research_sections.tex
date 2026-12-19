@@ -1,0 +1,214 @@
+% Standalone, LaTeX-compatible contribution draft. No pending GPT numbers are invented.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,booktabs,hyperref}
+\newcommand{\pending}{\textit{pending}}
+\title{PACT-Risk: Draft Ablations and Cross-Model Appendix}
+\author{Harsh's contribution to the team system paper}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Execution status.} This is a contribution draft, not a completed
+system-description paper. E005/E006 figures below are archived training-set
+results reproduced from their original caches. No GPT research predictions,
+E202--E205 scientific evaluation, or independent confirmation were produced in
+the implementation accompanying this draft. Unavailable estimates are marked
+\pending. Engineering fixtures are excluded from every scientific table.
+
+\section{Motivation and Experimental Boundaries}
+PACT-Risk separates policy-blind risk estimation from policy execution. A risk
+estimator produces severity, harm-domain and risk-driver marginals. A compiled
+policy maps one of 6,160 legal risk states to an intervention. This permits a
+single risk estimate to be executed under several policies, and separates
+estimator errors from incorrect policy interpretation.
+
+The GPT track examines whether earlier observations depend on the estimator:
+E202 compares an additional estimator, targeted verification and averaging;
+E203 repeats component ablations with stronger fixed risk marginals; E204 compares
+Direct and Symbolic decisions across the archived policy families; E205 tests a
+second policy compiler against independently authored translations. The separate
+open-weight continuation is E206. Its older artifacts retain their original E205
+filenames and do not constitute GPT results.
+
+The 150 Stage C examples belong to distinct training scenario groups. Their
+membership and order are frozen. All 568 training examples, in 302 groups, are
+historically exposed. In particular, the 370-example complement of Stage C is
+not an independent confirmation set. Development and test labels are excluded
+from new fitting and model selection. Independent confirmation remains pending
+a newly collected, separately annotated and custodian-sealed lockbox.
+
+\section{Cross-Model Estimation and Verification (E202)}
+The Claude independent Symbolic first pass supplies the fixed anchor. Rare
+verification targets are derived from the compiled policy's legal-state support,
+not label frequencies in a reserved sample. Independent decoding uses coupling
+$\lambda=0$ and temperature $\tau=1$ throughout. The common frozen pool contains
+150 risk requests and 99 predicate-verification requests per additional model.
+
+For each qualified GPT model we compare its standalone risk estimates, their
+equal-weight average with Claude's marginals, and targeted predicate fusion into
+the Claude anchor. The same-model Claude verifier is a diagnostic control.
+Historical Direct, joint Symbolic and ensemble predictions retain their original
+calibration and exposure limitations. A reverse GPT anchor with Claude verification
+is outside the prepared protocol.
+
+Verification parameters are selected only on the training portion of each outer
+group fold, using five folds and seeds 7, 11 and 13. A full Stage C refit supplies
+future deployment parameters, not an estimate of held-out performance. An arm
+must exceed the Symbolic selection score by at least 0.01 Macro F1; ties prefer
+lower call burden, then the stable arm name. If no eligible arm qualifies, the
+protocol retains Symbolic and reports the negative finding.
+
+\begin{table}[ht]
+\centering
+\caption{Archived Stage C reference results, $n=150$. These are training-set
+comparisons; the oracle is a gold-predicate diagnostic upper bound.}
+\begin{tabular}{lr}
+\toprule
+Configuration & Macro F1 \\
+\midrule
+Claude Direct & 0.4983309595 \\
+Claude Symbolic, independent & 0.7286821705 \\
+Claude Symbolic, joint (historical) & 0.7371338271 \\
+Claude self-verification, fixed parameters & 0.7040472599 \\
+Claude self-verification, nested seed 7 & 0.7195748331 \\
+Gold-predicate oracle & 0.9084143500 \\
+\bottomrule
+\end{tabular}
+\label{tab:historical}
+\end{table}
+
+The archived same-model verifier repeated 61 of 102 first-pass predicate errors;
+pooled error correlation was approximately $\phi=0.565$\cite{e006}. This motivates
+measuring complementary errors, but does not establish that any GPT model will
+correct them. The new analysis records conditional verifier error, corrected and
+introduced errors, rare-action support, and the additional inference burden.
+
+\begin{table}[ht]
+\centering
+\caption{GPT cross-model reporting template. No row below has been executed.}
+\begin{tabular}{llll}
+\toprule
+Arm & Exact model ID & Macro F1 & Difference / 95\% CI \\
+\midrule
+GPT standalone & \pending & \pending & \pending \\
+Claude + GPT verification & \pending & \pending & \pending \\
+Claude/GPT average & \pending & \pending & \pending \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Strong-Estimator Component Ablations (E203)}
+The prepared evaluator uses complete, fixed, policy-blind GPT marginals on all
+568 training examples. Scenario groups remain intact in five outer folds, with
+seeds 42, 123 and 2027. Inner folds are rebuilt within each outer training
+partition. Coupling estimates, temperature selection, class-bias calibration and
+optional ensemble weights never use the current outer fold's labels. A regression
+test perturbs only outer-test labels and verifies that the fitted parameters and
+all predictions in that fold remain unchanged.
+
+The comparisons include independent versus joint state distributions; hard
+marginal decoding, coherent MAP and probabilistic policy execution; fixed and
+selected temperatures; a coupling-strength grid; decision calibration; and
+optional complete policy-compatible Direct/ensemble arms. Fixed-estimator
+marginals do not require model retraining inside folds, but every label-dependent
+downstream fit is confined to the appropriate training partition.
+
+\begin{table}[ht]
+\centering
+\caption{Strong-estimator ablation template. Population size is planned, not a
+claim of completed inference. All estimates and intervals remain pending.}
+\begin{tabular}{llll}
+\toprule
+Component contrast & Population & Effect & 95\% CI \\
+\midrule
+Joint versus independent & 568 / 302 groups & \pending & \pending \\
+Probabilistic versus hard & 568 / 302 groups & \pending & \pending \\
+Selected versus fixed temperature & 568 / 302 groups & \pending & \pending \\
+Calibrated versus uncalibrated decision & 568 / 302 groups & \pending & \pending \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+ST1 MAE, ST2a/b mean Jaccard, ST3 Macro F1, accuracy, per-class precision/recall/F1
+and intervention error rates are reported together. Macro F1 follows the existing
+repository convention of averaging over reference-present intervention classes.
+Paired scenario-group bootstrap intervals use 5,000 resamples and seed 2027.
+Intervals condition on the fitted out-of-fold predictions; model selection is not
+repeated inside each bootstrap draw. The report discloses draws lacking rare
+reference classes, per-seed scores and the displayed seed. These are grouped
+training-set estimates, not independent confirmation.
+
+\section{Policy Transfer and Compilation}
+\paragraph{E204.} The prepared study retains the exact 40 E101a mutations, eight
+per edit kind, and adds the consistently rendered base. This requires
+$41\times150=6{,}150$ Direct responses per GPT model. The 150 policy-blind risk
+responses can be reused only under identical complete request identities.
+Correct switches, incorrect switches, false switches and policy-wise F1 are
+measured on shared scenario pairs. E101b's six-policy scope alone is insufficient
+for a complete E204 comparison. The archived policy-family construction itself
+used training annotations, so this study remains exploratory.
+
+\paragraph{E205.} Each compiler receives only a policy text and the frozen DSL
+specification. Independently authored reference translations remain separate until
+all committed compiler outputs are present. Every legal risk state is enumerated
+to distinguish syntactic validity from semantic equivalence. Unsupported clauses,
+rule priority, negation/exception handling and threshold mistakes remain visible
+in per-policy results. No actual Dishank holdout suite was available; synthetic
+policy tests validate the software and provide no evidence for H4's target
+equivalence rate. Pairwise agreement with Claude is pending compatible archived
+compiler outputs on the identical policy suite.
+
+\appendix
+\section{Reproducibility and Access}
+The dataset revision is
+\texttt{8aad17eb835bde22a8d093e0c8f12734d2f1881a}. The Stage C baseline, policy,
+request inventories and raw-response digests are frozen separately. E005 replay
+matched all 2,850 predictions across 19 configurations; E006 recovered all 99
+verifier responses\cite{e005,e006}. The policy digest matched; the historical source
+analysis digest matched after in-memory CRLF conversion. The aggregate source
+digest recorded at the historical freeze remains unresolved.
+
+The inspected Codex CLI version was 0.172.0-alpha.2 and reported ChatGPT
+authentication. The read-only model/account probe timed out before returning
+model IDs or quota data. Those facts do not establish available Astra/Sol models.
+The current adapter also lacks a verified tool-free/no-extra-context boundary
+and therefore blocks production invocation. Installing a CLI is not a quota reset,
+and this work did not purchase API access or attempt another provider fallback.
+
+The adapter records exact deployment and request identities, ordered schemas,
+explicit categorical normalization, latency, usage and durable bounded attempts.
+Zero probability mass, non-finite values, wrong model IDs, tool events and
+quota errors are rejected. Raw rationale stays private. Collectors retain request
+and cache provenance; reports retain their protocol-specific plan, response-bundle
+or numerical bindings. These digests do not independently authenticate provider
+execution, and original private archives remain necessary. Public reports
+distinguish imported calculations, synthetic
+engineering validation, deployment qualification and actual research inference.
+
+\section{Pending Team Decisions}
+Before scientific execution, verify the exact intended GPT IDs and permitted
+inference boundary, restore authorized quota, freeze model settings and budgets,
+and retain the complete comparison scope. E202--E204 jointly require 6,817 logical
+responses per model for the core workload if all compatible Stage C risk estimates
+are reused: 568 risk, 99 verifier and 6,150 Direct. Optional full-training E203
+Direct/ensemble arms require their additional policy-compatible Direct coverage;
+compiler requests add the still-unassigned policy-suite workload. Retries increase
+physical attempts.
+
+Independent confirmation requires a new lockbox, separately committed labels,
+complete predictions before scoring, an immutable completion receipt and a joint
+team hypothesis family. Holm adjustment should be specified prospectively with
+the team; no confirmatory $p$-values were produced here. Official evaluation is
+listed for 10--31 January 2027; the system-paper deadline remains tentative in
+February\cite{task}. The team's January 2--8 milestones are internal targets.
+
+\begin{thebibliography}{9}
+\bibitem{e005} PACT-Risk repository. Frozen Stage C baseline and independent replay.
+\url{https://github.com/Shafwansafi06/pact-risk/blob/main/registry/frozen/stageC_baselines.json}
+\bibitem{e006} PACT-Risk repository. E005/E006 cache-only replay and predicate counts.
+\url{https://github.com/Shafwansafi06/pact-risk/tree/feat/e205-local-crossmodel/runs/e205/historical-replay}
+\bibitem{task} AgentRisk organizers. SemEval 2027 shared-task website. Checked
+19 December 2026. \url{https://agentrisk-semeval.lovable.app/}
+\end{thebibliography}
+\end{document}
