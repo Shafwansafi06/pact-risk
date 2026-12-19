@@ -1,0 +1,61 @@
+name: E206 deployment qualification
+
+"on":
+  workflow_dispatch:
+  push:
+    branches: [ci/e206-qualification]
+    paths:
+      - .github/workflows/e206-qualification.yml
+      - .github/scripts/e206_qualify.py
+      - .github/e206-ci-assets.json
+      - .github/e206-ci-requirements.txt
+      - src/pact/**
+      - scripts/e206_*.py
+      - configs/e206/deployments/qwen.json
+      - configs/e206/deployments/ministral.json
+
+permissions:
+  contents: read
+
+concurrency:
+  group: e206-deployment-qualification
+  cancel-in-progress: false
+
+jobs:
+  qualify:
+    if: ${{ github.event.repository.private == false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 200
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      PYTHONHASHSEED: "2027"
+      E206_CI_SUBDIR: e206-qualification-${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - name: Check out the exact workflow commit
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Install the pinned numerical environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3.12 -m venv "$RUNNER_TEMP/e206-ci-venv"
+          "$RUNNER_TEMP/e206-ci-venv/bin/python" -m pip install --disable-pip-version-check --no-cache-dir --only-binary=:all: -r .github/e206-ci-requirements.txt
+
+      - name: Qualify both deployments sequentially
+        timeout-minutes: 185
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/e206-ci-venv/bin/python" .github/scripts/e206_qualify.py --repo "$GITHUB_WORKSPACE" --work "$RUNNER_TEMP/$E206_CI_SUBDIR" --execute
+
+      - name: Emit the bounded evidence bundle in the job log
+        if: ${{ always() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3.12 .github/scripts/e206_qualify.py --repo "$GITHUB_WORKSPACE" --work "$RUNNER_TEMP/$E206_CI_SUBDIR" --emit-log-bundle
