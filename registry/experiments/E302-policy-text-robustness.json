@@ -1,0 +1,18 @@
+{
+  "id": "E302-policy-text-robustness",
+  "date": "2026-12-20",
+  "question": "How robust is the deterministic policy-text parser to controlled formatting, structural, and wording changes in rendered policy text?",
+  "split": "Synthetic rendered illustrative-v1 policy; no train or dev labels used",
+  "n": 8,
+  "findings_positive": [
+    "Planned: identify text transformations that preserve successful parsing and semantic equivalence."
+  ],
+  "findings_negative": [
+    "Planned: identify transformations that cause parsing failures or semantic changes."
+  ],
+  "artifacts": [
+    "scripts/e302_policy_text_robustness.py",
+    "runs/e302/robustness_report.json"
+  ],
+  "methodology": "Apply eight preregistered text variants to the deterministic rendering of illustrative-v1. Record parser acceptance, compilation success, and exhaustive semantic equivalence over the 6160 legal risk states where compilation succeeds. Treat wording changes as negative robustness tests, not as a general NLP capability benchmark."
+}
