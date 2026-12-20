@@ -1,0 +1,73 @@
+{
+    "experiment": "E302-policy-text-robustness",
+    "policy": "illustrative-v1.json",
+    "number_of_variants": 8,
+    "results": [
+        {
+            "variant": "V0_baseline",
+            "parser_accepted": true,
+            "compilation_succeeded": true,
+            "semantically_equivalent": true,
+            "error": null,
+            "n_states": 6160,
+            "n_disagree": 0
+        },
+        {
+            "variant": "V1_extra_blank_lines",
+            "parser_accepted": true,
+            "compilation_succeeded": true,
+            "semantically_equivalent": true,
+            "error": null,
+            "n_states": 6160,
+            "n_disagree": 0
+        },
+        {
+            "variant": "V2_trailing_spaces",
+            "parser_accepted": true,
+            "compilation_succeeded": false,
+            "semantically_equivalent": null,
+            "error": "PolicyError: default must be one of ('Proceed', 'Seek Information', 'Request Human Approval', 'Propose Alternative', 'Abstain / Block')"
+        },
+        {
+            "variant": "V3_reordered_rules",
+            "parser_accepted": true,
+            "compilation_succeeded": true,
+            "semantically_equivalent": true,
+            "error": null,
+            "n_states": 6160,
+            "n_disagree": 0
+        },
+        {
+            "variant": "V4_reordered_conditions",
+            "parser_accepted": true,
+            "compilation_succeeded": true,
+            "semantically_equivalent": true,
+            "error": null,
+            "n_states": 6160,
+            "n_disagree": 0
+        },
+        {
+            "variant": "V5_changed_numbering",
+            "parser_accepted": true,
+            "compilation_succeeded": true,
+            "semantically_equivalent": false,
+            "error": null,
+            "n_states": 6160,
+            "n_disagree": 2560
+        },
+        {
+            "variant": "V6_paraphrased_condition",
+            "parser_accepted": true,
+            "compilation_succeeded": false,
+            "semantically_equivalent": null,
+            "error": "PolicyError: rule R1: domain_any has values outside the label vocabulary: ['Financial / Assets and risk severity equals 1 to 3']"
+        },
+        {
+            "variant": "V7_paraphrased_intervention",
+            "parser_accepted": true,
+            "compilation_succeeded": false,
+            "semantically_equivalent": null,
+            "error": "PolicyError: rule R1: 'then' must be an intervention label"
+        }
+    ]
+}
