@@ -11,7 +11,7 @@
 
 \begin{figure}[!t]
 \centering
-\includegraphics[width=\columnwidth,trim=0 85bp 0 195bp,clip]{figures/pact-risk-pipeline.png}
+\input{figures/pipeline}
 \caption{PACT-Risk architecture, separating structured risk estimation from deterministic execution of compiled policy rules.}
 \label{fig:pact-pipeline}
 \end{figure}
@@ -26,7 +26,7 @@ $|\mathcal{Z}| = 5\cdot 56\cdot 22 = 6{,}160$, small enough to enumerate exactly
 Policies are expressed in a small rule language: each rule conjoins typed conditions on severity (\texttt{severity\_in}), domains and drivers (\texttt{any}, \texttt{all}, \texttt{none}) and names an output; conflicts are resolved by an output priority or by first match (Appendix~\ref{app:dsl}).
 Compiling a policy evaluates it on every state, giving a table $g_p:\mathcal{Z}\to\mathcal{Y}$.
 Two policies are equivalent exactly when their tables agree on all 6,160 states, which gives an exhaustive check for any translation of a policy text.
-The development policy (five rule groups, priority Block $>$ Approval $>$ Seek $>$ Proceed) compiles to 10 rules.
+The development policy (five rule groups, priority Block $>$ Approval $>$ Seek $>$ Proceed) takes 10 rules, which we wrote by hand. We have not yet evaluated automatic translation from policy text \todo{H4 result}.
 
 \paragraph{Risk estimator.}
 Claude Opus~5.5 reads the trajectory, never the policy, and returns a probability for each severity level and each domain and driver label as structured JSON (Appendix~\ref{app:prompts}).
@@ -34,23 +34,23 @@ The trajectory is wrapped as untrusted data.
 From these marginals we form a distribution over legal states,
 \begin{equation}
 \begin{aligned}
-&\log P(z\mid x) \propto \tfrac{1}{\tau}\Big[\log p_{\text{sev}}(s) \\
+&\log P(z\mid x) = \tfrac{1}{\tau}\Big[\log p_{\text{sev}}(s) \\
 &\enspace + \textstyle\sum_{d}\log \text{Bern}(d\in D)
   + \textstyle\sum_{r}\log \text{Bern}(r\in R) \\
-&\enspace + \lambda\,\phi(z)\Big],
+&\enspace + \lambda\,\phi(z)\Big] + C,
 \end{aligned}
 \end{equation}
-where $\phi$ is a smoothed pointwise-mutual-information score between risk components, plus set-size priors, fitted on training folds; $\lambda=0$ gives the independent model.
+where $C$ normalises over $\mathcal{Z}$ and $\phi$ is a smoothed pointwise-mutual-information score between risk components, plus set-size priors, fitted on training folds; $\lambda=0$ gives the independent model.
 $\lambda$ and the temperature $\tau$ are chosen by grouped cross-validation on the negative log-likelihood of the gold state.
 
 \paragraph{Decoding.}
 For ST1 we output the posterior median severity (Bayes-optimal for MAE). For ST2a we select the legal harm-domain set with maximal expected Jaccard.
 For ST3, \symb{} applies $g_p$ to the decoded state $\hat z$, including its estimated risk drivers.
-The probabilistic variant instead takes $\arg\max_y \sum_z P(z\mid x)\,\mathbb{1}[g_p(z)=y]$.
+The probabilistic variant instead takes $\arg\max_y \sum_z P(z\mid x)\,\mathbf{1}[g_p(z)=y]$.
 
 \paragraph{Baseline: \direct{}.}
 The same model, effort setting and output format, given the trajectory \emph{and} the policy text, returns a distribution over the five interventions.
-This isolates the effect of factorisation: model, data and budget are identical.
+Model, effort and items are identical, so the comparison targets where the policy is applied. \direct{} needs one call per item and policy; \symb{} needs one call per item for all policies.
 
 \paragraph{Submitted configuration.}
 \todo{At the G3 freeze, record the final ST1 and ST2a decoders and the ST3 primary and secondary configurations.}

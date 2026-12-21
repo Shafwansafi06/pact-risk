@@ -40,15 +40,15 @@ TF-IDF \symb{}                    & 0.51 & 0.12 & 0.20 & -- \\
 \bottomrule
 \end{tabular}
 % source: runs/pilot_analysis_C_20261217-221139.json; registry/frozen/stageC_baselines.json
-\caption{ST3 on the 150 exploration items against silver labels. Symbolic $-$ Direct: +0.230 [+0.097, +0.354].}
+\caption{ST3 on the 150 exploration items against silver labels. \direct{} reads the organisers' policy text. Symbolic $-$ Direct: +0.230 [+0.097, +0.354].}
 \label{tab:st3}
 \end{table}
 
-\paragraph{Factorisation beats direct policy reading.}
-With the same model, \symb{} reaches 0.73 macro-F1 against 0.50 for \direct{} (Table~\ref{tab:st3}; $\Delta$ +0.23 [+0.10, +0.35]).
+\paragraph{Development policy.}
+With the same model and the organisers' policy text, \symb{} reaches 0.73 macro-F1 against 0.50 for \direct{} (Table~\ref{tab:st3}; $\Delta$ +0.23 [+0.10, +0.35]).
 \direct{} over-intervenes on a third of the items.
 Mixing the two distributions ($w=.5$) leaves macro-F1 unchanged (+0.004 [$-$0.10, +0.10]) but halves under-intervention, which we report as an operating point rather than an accuracy gain.
-\todo{confirmation-set replication (370 items) once run.}
+\todo{replication on the remaining 370 items once run.}
 
 \begin{table}[t]
 \centering

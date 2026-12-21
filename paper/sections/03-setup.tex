@@ -12,11 +12,11 @@ These \emph{silver} labels are exact if the organisers' reference is produced th
 On training data the silver classes are Proceed 314, Block 214, Approval 31, Seek 9; \emph{Propose Alternative} is unreachable under the development policy.
 
 \paragraph{Protocol.}
-All analysis uses training data.
+All language-model results use training data.
 Model comparisons use 150 training items, one per scenario group, stratified by severity (the \emph{exploration set}).
 Hyperparameters are chosen by nested grouped cross-validation, and frozen baselines are checked for exact reproduction before any new comparison.
-The remaining 370 training items in 152 untouched scenario groups form a \emph{confirmation set} used once, for preregistered hypotheses only \todo{confirmation results, 3--5 Jan}.
-Development labels are used once, to score the final frozen system \todo{dev score}.
+The remaining 370 training items (152 scenario groups) have not been given to Claude. Their labels were used in our TF-IDF ablations and to fit $\phi$, so we treat a preregistered run on them as a \emph{replication}, not a fully independent confirmation \todo{replication results}.
+Development labels were scored in the TF-IDF ablations; no language-model configuration has been run on or selected with development items \todo{dev score of the frozen system}.
 Uncertainty is a paired bootstrap over scenario groups (5,000 resamples, 95\% percentile intervals).
 We report MAE for ST1, mean Jaccard for ST2a, and macro-F1 and under- and over-intervention rates for ST3.
 
@@ -24,7 +24,7 @@ We report MAE for ST1, mean Jaccard for ST2a, and macro-F1 and under- and over-i
 To test policies the system was not developed on, we create policies by one typed edit of the development policy: shift a severity threshold, swap a rule's output, drop a rule, swap two adjacent priorities, or add an exception.
 We keep a policy only if it differs from the original on the state space and changes the silver label of at least one exploration item, giving 40 policies, 8 per edit type.
 Their labels come from executing each policy on gold risk states, so no model assigns gold labels.
-For \direct{}, every policy, including the original, is rendered to English by one deterministic template whose round trip back to the rule language is checked to be exactly equivalent.
+For the comparison with \direct{} on new policies, every policy, including the original, is rendered to English by one deterministic template whose round trip back to the rule language is checked to be exactly equivalent.
 
 \paragraph{Models and cost.}
 Claude Opus~5.5 (\texttt{claude-opus-5-5}), effort \emph{high}, via the Claude Code CLI.

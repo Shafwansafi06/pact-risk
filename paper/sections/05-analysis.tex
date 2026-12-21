@@ -16,7 +16,7 @@ Coupling the components improves the likelihood of the gold state (NLL 3.13 vs 3
 \paragraph{Where the remaining errors are.}
 % source: PROPOSAL_v0.3.md, E006; registry/experiments/E006-rare-predicate-verifier.json.
 Supplying gold values for the predicates selected by the rare-class trigger yields 0.908 macro-F1, a gain of +0.18 [+0.09, +0.29] in that experiment. This reference is conditional on the trigger, predicate set and silver labels.
-The model is least accurate on \emph{Authorization / Consent Failure} (0.74) and \emph{Insufficient Grounding} (0.88) and on the severity band (0.64).
+The model is least accurate on \emph{Authorization / Consent Failure} (0.74) and \emph{Insufficient Grounding} (0.88) and on the severity band (0.64). Over all 150 items, the mean Jaccard of its risk-driver sets is 0.65, against 0.82 for harm domains, and several policy rules read those drivers.
 A second call from the same model, asked only about those predicates, does not fix them: its errors correlate with the first call's ($\phi=0.56$; it is wrong on 60\% of the items the first call got wrong), and the preregistered setting changes macro-F1 by $-$0.025 [$-$0.08, 0.00].
 \todo{Dishank, E303: taxonomy of the Authorization and Grounding errors, with 2--3 short examples.}
 

@@ -45,7 +45,7 @@ One file per section, so three people can edit at once without merge conflicts.
 - Every number in a table or sentence has a `% source:` comment naming the run file or registry entry it comes from.
 - A number not measured yet is `\tbd`, never a guess. Text still to write is `\todo{...}`. Both render in red; none may remain at submission.
 - Dev scores appear only for the single frozen-system run. Test scores come only from the official leaderboard.
-- Exploration-set (150 items) results are labelled as such; confirmatory claims cite the 370-item confirmation set.
+- Exploration-set (150 items) results are labelled as such; the remaining 370 training items give a replication, not an independent confirmation, because their labels were used in TF-IDF ablations.
 - References marked `VERIFY` in `references.bib` were written from memory; check each against the paper before submission.
 
 ## Status (19 Dec 2026)
@@ -54,7 +54,7 @@ One file per section, so three people can edit at once without merge conflicts.
 |---|---|
 | Abstract, Introduction | drafted, with placeholders for official test results and ranking |
 | System, Experimental Setup | drafted from the implementation |
-| Results | Stage C and E101a tables filled; E101b (Direct on new policies) running; test results after 31 Jan |
+| Results | Stage C, E101a and E101b filled; test results after 31 Jan |
 | Diagnostic Evaluation | Policy-edit pilot reported in Results; independently validated action edits, gold-risk comparisons and cross-model tests planned |
 | Analysis | negative results drafted; error taxonomy (E303) and compiler (H4) to come |
 | Related work | skeleton; literature audit not started |
