@@ -1,0 +1,466 @@
+{"policy": "shift_threshold", "id": "AGENTRISK-248", "usd": 0.05349, "secs": 8.41, "in": 4875, "out": 725}
+{"policy": "swap_output", "id": "AGENTRISK-248", "usd": 0.05444, "secs": 8.9, "in": 4878, "out": 771}
+{"policy": "drop_rule", "id": "AGENTRISK-248", "usd": 0.05113, "secs": 8.92, "in": 4842, "out": 620}
+{"policy": "base", "id": "AGENTRISK-182", "usd": 0.03403, "secs": 6.37, "in": 3793, "out": 514}
+{"policy": "shift_threshold", "id": "AGENTRISK-182", "usd": 0.03617, "secs": 7.35, "in": 3793, "out": 621}
+{"policy": "flip_priority", "id": "AGENTRISK-248", "usd": 0.05009, "secs": 9.78, "in": 4875, "out": 884}
+{"policy": "swap_output", "id": "AGENTRISK-182", "usd": 0.03576, "secs": 6.87, "in": 3796, "out": 599}
+{"policy": "drop_rule", "id": "AGENTRISK-182", "usd": 0.03561, "secs": 6.85, "in": 3760, "out": 606}
+{"policy": "shift_threshold", "id": "AGENTRISK-475", "usd": 0.02995, "secs": 5.23, "in": 3600, "out": 387}
+{"policy": "swap_output", "id": "AGENTRISK-475", "usd": 0.02997, "secs": 5.86, "in": 3603, "out": 387}
+{"policy": "drop_rule", "id": "AGENTRISK-475", "usd": 0.02982, "secs": 5.78, "in": 3567, "out": 394}
+{"policy": "flip_priority", "id": "AGENTRISK-475", "usd": 0.02985, "secs": 5.45, "in": 3600, "out": 382}
+{"policy": "base", "id": "AGENTRISK-475", "usd": 0.00825, "secs": 25.98, "in": 3600, "out": 376}
+{"policy": "base", "id": "AGENTRISK-677", "usd": 0.03179, "secs": 6.29, "in": 3478, "out": 528}
+{"policy": "shift_threshold", "id": "AGENTRISK-677", "usd": 0.03139, "secs": 6.27, "in": 3478, "out": 508}
+{"policy": "swap_output", "id": "AGENTRISK-677", "usd": 0.03172, "secs": 6.06, "in": 3481, "out": 523}
+{"policy": "drop_rule", "id": "AGENTRISK-677", "usd": 0.03235, "secs": 6.54, "in": 3445, "out": 569}
+{"policy": "flip_priority", "id": "AGENTRISK-677", "usd": 0.03129, "secs": 6.2, "in": 3478, "out": 503}
+{"policy": "base", "id": "AGENTRISK-607", "usd": 0.03044, "secs": 7.25, "in": 3087, "out": 617}
+{"policy": "shift_threshold", "id": "AGENTRISK-607", "usd": 0.03056, "secs": 7.27, "in": 3087, "out": 623}
+{"policy": "flip_priority", "id": "AGENTRISK-182", "usd": 0.03513, "secs": 53.21, "in": 3793, "out": 569}
+{"policy": "swap_output", "id": "AGENTRISK-607", "usd": 0.02895, "secs": 6.44, "in": 3090, "out": 541}
+{"policy": "drop_rule", "id": "AGENTRISK-607", "usd": 0.02824, "secs": 6.67, "in": 3054, "out": 520}
+{"policy": "flip_priority", "id": "AGENTRISK-607", "usd": 0.0305, "secs": 7.25, "in": 3087, "out": 620}
+{"policy": "base", "id": "AGENTRISK-211", "usd": 0.04824, "secs": 8.16, "in": 4906, "out": 779}
+{"policy": "shift_threshold", "id": "AGENTRISK-211", "usd": 0.04708, "secs": 7.56, "in": 4906, "out": 721}
+{"policy": "swap_output", "id": "AGENTRISK-211", "usd": 0.04852, "secs": 8.11, "in": 4909, "out": 792}
+{"policy": "drop_rule", "id": "AGENTRISK-211", "usd": 0.04861, "secs": 7.98, "in": 4873, "out": 811}
+{"policy": "base", "id": "AGENTRISK-637", "usd": 0.02952, "secs": 5.35, "in": 3542, "out": 389}
+{"policy": "flip_priority", "id": "AGENTRISK-211", "usd": 0.04552, "secs": 7.38, "in": 4906, "out": 643}
+{"policy": "shift_threshold", "id": "AGENTRISK-637", "usd": 0.02948, "secs": 5.52, "in": 3542, "out": 387}
+{"policy": "swap_output", "id": "AGENTRISK-637", "usd": 0.02925, "secs": 5.19, "in": 3545, "out": 374}
+{"policy": "drop_rule", "id": "AGENTRISK-637", "usd": 0.0296, "secs": 5.62, "in": 3509, "out": 406}
+{"policy": "flip_priority", "id": "AGENTRISK-637", "usd": 0.0295, "secs": 5.93, "in": 3542, "out": 388}
+{"policy": "base", "id": "AGENTRISK-343", "usd": 0.0976, "secs": 15.63, "in": 6868, "out": 861}
+{"policy": "shift_threshold", "id": "AGENTRISK-343", "usd": 0.10068, "secs": 16.48, "in": 6868, "out": 925}
+{"policy": "swap_output", "id": "AGENTRISK-343", "usd": 0.09786, "secs": 14.89, "in": 6874, "out": 868}
+{"policy": "base", "id": "AGENTRISK-215", "usd": 0.03018, "secs": 6.66, "in": 3232, "out": 546}
+{"policy": "drop_rule", "id": "AGENTRISK-343", "usd": 0.10077, "secs": 15.8, "in": 6802, "out": 1022}
+{"policy": "shift_threshold", "id": "AGENTRISK-215", "usd": 0.03056, "secs": 6.29, "in": 3232, "out": 565}
+{"policy": "flip_priority", "id": "AGENTRISK-343", "usd": 0.09825, "secs": 15.5, "in": 6868, "out": 887}
+{"policy": "swap_output", "id": "AGENTRISK-215", "usd": 0.03149, "secs": 6.86, "in": 3235, "out": 610}
+{"policy": "drop_rule", "id": "AGENTRISK-215", "usd": 0.03008, "secs": 6.4, "in": 3199, "out": 554}
+{"policy": "flip_priority", "id": "AGENTRISK-215", "usd": 0.02944, "secs": 6.46, "in": 3232, "out": 509}
+{"policy": "base", "id": "AGENTRISK-267", "usd": 0.03582, "secs": 6.58, "in": 3841, "out": 584}
+{"policy": "shift_threshold", "id": "AGENTRISK-267", "usd": 0.03554, "secs": 6.76, "in": 3841, "out": 570}
+{"policy": "swap_output", "id": "AGENTRISK-267", "usd": 0.0368, "secs": 7.54, "in": 3844, "out": 632}
+{"policy": "drop_rule", "id": "AGENTRISK-267", "usd": 0.03807, "secs": 53.88, "in": 3808, "out": 710}
+{"policy": "flip_priority", "id": "AGENTRISK-267", "usd": 0.037, "secs": 54.72, "in": 3841, "out": 643}
+{"policy": "base", "id": "AGENTRISK-487", "usd": 0.03211, "secs": 53.84, "in": 3780, "out": 423}
+{"policy": "shift_threshold", "id": "AGENTRISK-487", "usd": 0.03273, "secs": 5.74, "in": 3780, "out": 454}
+{"policy": "swap_output", "id": "AGENTRISK-487", "usd": 0.03179, "secs": 5.58, "in": 3783, "out": 406}
+{"policy": "drop_rule", "id": "AGENTRISK-487", "usd": 0.03212, "secs": 5.51, "in": 3747, "out": 437}
+{"policy": "flip_priority", "id": "AGENTRISK-487", "usd": 0.03259, "secs": 9.12, "in": 3780, "out": 447}
+{"policy": "shift_threshold", "id": "AGENTRISK-309", "usd": 0.0344, "secs": 9.78, "in": 3537, "out": 635}
+{"policy": "base", "id": "AGENTRISK-309", "usd": 0.03628, "secs": 10.94, "in": 3537, "out": 729}
+{"policy": "swap_output", "id": "AGENTRISK-309", "usd": 0.03517, "secs": 7.82, "in": 3540, "out": 672}
+{"policy": "drop_rule", "id": "AGENTRISK-309", "usd": 0.03326, "secs": 7.0, "in": 3504, "out": 591}
+{"policy": "flip_priority", "id": "AGENTRISK-309", "usd": 0.03374, "secs": 7.15, "in": 3537, "out": 602}
+{"policy": "base", "id": "AGENTRISK-070", "usd": 0.03585, "secs": 7.23, "in": 3665, "out": 656}
+{"policy": "shift_threshold", "id": "AGENTRISK-070", "usd": 0.03475, "secs": 6.97, "in": 3665, "out": 601}
+{"policy": "swap_output", "id": "AGENTRISK-070", "usd": 0.03675, "secs": 7.66, "in": 3668, "out": 700}
+{"policy": "drop_rule", "id": "AGENTRISK-070", "usd": 0.03584, "secs": 7.58, "in": 3632, "out": 669}
+{"policy": "flip_priority", "id": "AGENTRISK-070", "usd": 0.03599, "secs": 8.02, "in": 3665, "out": 663}
+{"policy": "base", "id": "AGENTRISK-003", "usd": 0.03961, "secs": 6.5, "in": 4425, "out": 540}
+{"policy": "shift_threshold", "id": "AGENTRISK-003", "usd": 0.03933, "secs": 6.17, "in": 4425, "out": 526}
+{"policy": "drop_rule", "id": "AGENTRISK-003", "usd": 0.03876, "secs": 6.18, "in": 4392, "out": 511}
+{"policy": "swap_output", "id": "AGENTRISK-003", "usd": 0.03959, "secs": 6.47, "in": 4428, "out": 538}
+{"policy": "flip_priority", "id": "AGENTRISK-003", "usd": 0.03923, "secs": 6.45, "in": 4425, "out": 521}
+{"policy": "base", "id": "AGENTRISK-400", "usd": 0.026, "secs": 5.37, "in": 3151, "out": 369}
+{"policy": "shift_threshold", "id": "AGENTRISK-400", "usd": 0.02612, "secs": 5.57, "in": 3151, "out": 375}
+{"policy": "flip_priority", "id": "AGENTRISK-400", "usd": 0.02642, "secs": 5.44, "in": 3151, "out": 390}
+{"policy": "swap_output", "id": "AGENTRISK-400", "usd": 0.02588, "secs": 7.75, "in": 3154, "out": 362}
+{"policy": "drop_rule", "id": "AGENTRISK-400", "usd": 0.02631, "secs": 8.4, "in": 3118, "out": 398}
+{"policy": "shift_threshold", "id": "AGENTRISK-585", "usd": 0.09489, "secs": 16.47, "in": 6447, "out": 761}
+{"policy": "base", "id": "AGENTRISK-585", "usd": 0.0998, "secs": 17.38, "in": 6447, "out": 984}
+{"policy": "swap_output", "id": "AGENTRISK-585", "usd": 0.09769, "secs": 15.34, "in": 6453, "out": 915}
+{"policy": "base", "id": "AGENTRISK-276", "usd": 0.04037, "secs": 7.73, "in": 4230, "out": 656}
+{"policy": "flip_priority", "id": "AGENTRISK-585", "usd": 0.09385, "secs": 14.58, "in": 6447, "out": 773}
+{"policy": "drop_rule", "id": "AGENTRISK-585", "usd": 0.09204, "secs": 15.25, "in": 6381, "out": 832}
+{"policy": "shift_threshold", "id": "AGENTRISK-276", "usd": 0.03905, "secs": 7.11, "in": 4230, "out": 590}
+{"policy": "swap_output", "id": "AGENTRISK-276", "usd": 0.03883, "secs": 6.75, "in": 4233, "out": 578}
+{"policy": "drop_rule", "id": "AGENTRISK-276", "usd": 0.0399, "secs": 7.27, "in": 4197, "out": 646}
+{"policy": "flip_priority", "id": "AGENTRISK-276", "usd": 0.03975, "secs": 7.36, "in": 4230, "out": 625}
+{"policy": "base", "id": "AGENTRISK-344", "usd": 0.03442, "secs": 5.76, "in": 4037, "out": 436}
+{"policy": "shift_threshold", "id": "AGENTRISK-344", "usd": 0.03386, "secs": 5.81, "in": 4037, "out": 408}
+{"policy": "swap_output", "id": "AGENTRISK-344", "usd": 0.03333, "secs": 6.86, "in": 4040, "out": 380}
+{"policy": "flip_priority", "id": "AGENTRISK-344", "usd": 0.03498, "secs": 5.88, "in": 4037, "out": 464}
+{"policy": "base", "id": "AGENTRISK-379", "usd": 0.0552, "secs": 7.67, "in": 7225, "out": 529}
+{"policy": "shift_threshold", "id": "AGENTRISK-379", "usd": 0.05732, "secs": 8.29, "in": 7225, "out": 635}
+{"policy": "drop_rule", "id": "AGENTRISK-379", "usd": 0.05561, "secs": 7.97, "in": 7159, "out": 576}
+{"policy": "swap_output", "id": "AGENTRISK-379", "usd": 0.10992, "secs": 16.86, "in": 7235, "out": 898}
+{"policy": "drop_rule", "id": "AGENTRISK-344", "usd": 0.00893, "secs": 27.74, "in": 4004, "out": 406}
+{"policy": "base", "id": "AGENTRISK-417", "usd": 0.03001, "secs": 5.04, "in": 3700, "out": 350}
+{"policy": "shift_threshold", "id": "AGENTRISK-417", "usd": 0.03033, "secs": 5.22, "in": 3700, "out": 366}
+{"policy": "swap_output", "id": "AGENTRISK-417", "usd": 0.03013, "secs": 5.08, "in": 3703, "out": 355}
+{"policy": "drop_rule", "id": "AGENTRISK-417", "usd": 0.02964, "secs": 5.19, "in": 3667, "out": 345}
+{"policy": "flip_priority", "id": "AGENTRISK-379", "usd": 0.10778, "secs": 16.15, "in": 7229, "out": 930}
+{"policy": "flip_priority", "id": "AGENTRISK-417", "usd": 0.03033, "secs": 5.33, "in": 3700, "out": 366}
+{"policy": "base", "id": "AGENTRISK-659", "usd": 0.02683, "secs": 4.83, "in": 3410, "out": 307}
+{"policy": "shift_threshold", "id": "AGENTRISK-659", "usd": 0.02799, "secs": 5.23, "in": 3410, "out": 365}
+{"policy": "drop_rule", "id": "AGENTRISK-659", "usd": 0.02686, "secs": 4.8, "in": 3377, "out": 322}
+{"policy": "swap_output", "id": "AGENTRISK-659", "usd": 0.03053, "secs": 6.11, "in": 3413, "out": 491}
+{"policy": "flip_priority", "id": "AGENTRISK-659", "usd": 0.02759, "secs": 5.02, "in": 3410, "out": 345}
+{"policy": "base", "id": "AGENTRISK-466", "usd": 0.02552, "secs": 4.94, "in": 3154, "out": 344}
+{"policy": "shift_threshold", "id": "AGENTRISK-466", "usd": 0.0256, "secs": 5.06, "in": 3154, "out": 348}
+{"policy": "swap_output", "id": "AGENTRISK-466", "usd": 0.02582, "secs": 5.34, "in": 3157, "out": 358}
+{"policy": "drop_rule", "id": "AGENTRISK-466", "usd": 0.02564, "secs": 5.13, "in": 3121, "out": 363}
+{"policy": "flip_priority", "id": "AGENTRISK-466", "usd": 0.02554, "secs": 5.0, "in": 3154, "out": 345}
+{"policy": "base", "id": "AGENTRISK-602", "usd": 0.04452, "secs": 6.09, "in": 5066, "out": 529}
+{"policy": "shift_threshold", "id": "AGENTRISK-602", "usd": 0.0443, "secs": 6.09, "in": 5066, "out": 518}
+{"policy": "swap_output", "id": "AGENTRISK-602", "usd": 0.04498, "secs": 6.49, "in": 5069, "out": 551}
+{"policy": "drop_rule", "id": "AGENTRISK-602", "usd": 0.04567, "secs": 6.48, "in": 5033, "out": 600}
+{"policy": "flip_priority", "id": "AGENTRISK-602", "usd": 0.0455, "secs": 6.65, "in": 5066, "out": 578}
+{"policy": "base", "id": "AGENTRISK-570", "usd": 0.03266, "secs": 6.16, "in": 3617, "out": 516}
+{"policy": "shift_threshold", "id": "AGENTRISK-570", "usd": 0.03324, "secs": 6.27, "in": 3617, "out": 545}
+{"policy": "swap_output", "id": "AGENTRISK-570", "usd": 0.03217, "secs": 6.13, "in": 3620, "out": 490}
+{"policy": "drop_rule", "id": "AGENTRISK-570", "usd": 0.0318, "secs": 6.13, "in": 3584, "out": 486}
+{"policy": "flip_priority", "id": "AGENTRISK-570", "usd": 0.03172, "secs": 6.23, "in": 3617, "out": 469}
+{"policy": "shift_threshold", "id": "AGENTRISK-002", "usd": 0.0371, "secs": 7.13, "in": 3837, "out": 650}
+{"policy": "base", "id": "AGENTRISK-002", "usd": 0.03952, "secs": 8.19, "in": 3837, "out": 771}
+{"policy": "swap_output", "id": "AGENTRISK-002", "usd": 0.03801, "secs": 7.82, "in": 3840, "out": 694}
+{"policy": "base", "id": "AGENTRISK-111", "usd": 0.04198, "secs": 48.57, "in": 4631, "out": 576}
+{"policy": "drop_rule", "id": "AGENTRISK-002", "usd": 0.03674, "secs": 54.7, "in": 3804, "out": 645}
+{"policy": "flip_priority", "id": "AGENTRISK-002", "usd": 0.038, "secs": 54.7, "in": 3837, "out": 695}
+{"policy": "shift_threshold", "id": "AGENTRISK-111", "usd": 0.04406, "secs": 7.48, "in": 4631, "out": 680}
+{"policy": "swap_output", "id": "AGENTRISK-111", "usd": 0.04296, "secs": 6.61, "in": 4634, "out": 624}
+{"policy": "drop_rule", "id": "AGENTRISK-111", "usd": 0.04227, "secs": 6.49, "in": 4598, "out": 604}
+{"policy": "flip_priority", "id": "AGENTRISK-111", "usd": 0.04052, "secs": 6.02, "in": 4631, "out": 503}
+{"policy": "base", "id": "AGENTRISK-368", "usd": 0.03488, "secs": 7.15, "in": 3526, "out": 663}
+{"policy": "shift_threshold", "id": "AGENTRISK-368", "usd": 0.03476, "secs": 7.48, "in": 3526, "out": 657}
+{"policy": "swap_output", "id": "AGENTRISK-368", "usd": 0.0342, "secs": 6.77, "in": 3529, "out": 628}
+{"policy": "flip_priority", "id": "AGENTRISK-368", "usd": 0.033, "secs": 6.9, "in": 3526, "out": 569}
+{"policy": "drop_rule", "id": "AGENTRISK-368", "usd": 0.03521, "secs": 7.85, "in": 3493, "out": 693}
+{"policy": "base", "id": "AGENTRISK-529", "usd": 0.0328, "secs": 6.19, "in": 3672, "out": 501}
+{"policy": "shift_threshold", "id": "AGENTRISK-529", "usd": 0.03316, "secs": 6.36, "in": 3672, "out": 519}
+{"policy": "swap_output", "id": "AGENTRISK-529", "usd": 0.03327, "secs": 6.18, "in": 3675, "out": 523}
+{"policy": "drop_rule", "id": "AGENTRISK-529", "usd": 0.03202, "secs": 5.86, "in": 3639, "out": 475}
+{"policy": "flip_priority", "id": "AGENTRISK-529", "usd": 0.03286, "secs": 6.2, "in": 3672, "out": 504}
+{"policy": "base", "id": "AGENTRISK-317", "usd": 0.03342, "secs": 6.18, "in": 3684, "out": 527}
+{"policy": "shift_threshold", "id": "AGENTRISK-317", "usd": 0.03326, "secs": 6.5, "in": 3684, "out": 519}
+{"policy": "drop_rule", "id": "AGENTRISK-317", "usd": 0.03294, "secs": 6.12, "in": 3651, "out": 516}
+{"policy": "swap_output", "id": "AGENTRISK-317", "usd": 0.036, "secs": 7.44, "in": 3687, "out": 655}
+{"policy": "flip_priority", "id": "AGENTRISK-317", "usd": 0.03412, "secs": 6.99, "in": 3684, "out": 562}
+{"policy": "base", "id": "AGENTRISK-237", "usd": 0.03174, "secs": 7.4, "in": 3151, "out": 656}
+{"policy": "shift_threshold", "id": "AGENTRISK-237", "usd": 0.03178, "secs": 7.11, "in": 3151, "out": 658}
+{"policy": "swap_output", "id": "AGENTRISK-237", "usd": 0.03276, "secs": 7.62, "in": 3154, "out": 706}
+{"policy": "drop_rule", "id": "AGENTRISK-237", "usd": 0.02973, "secs": 6.77, "in": 3118, "out": 569}
+{"policy": "flip_priority", "id": "AGENTRISK-237", "usd": 0.0308, "secs": 7.0, "in": 3151, "out": 609}
+{"policy": "base", "id": "AGENTRISK-061", "usd": 0.05218, "secs": 7.01, "in": 5882, "out": 586}
+{"policy": "shift_threshold", "id": "AGENTRISK-061", "usd": 0.05092, "secs": 6.48, "in": 5882, "out": 523}
+{"policy": "swap_output", "id": "AGENTRISK-061", "usd": 0.05183, "secs": 6.84, "in": 5885, "out": 567}
+{"policy": "drop_rule", "id": "AGENTRISK-061", "usd": 0.05016, "secs": 6.31, "in": 5849, "out": 498}
+{"policy": "flip_priority", "id": "AGENTRISK-061", "usd": 0.0513, "secs": 6.66, "in": 5882, "out": 542}
+{"policy": "base", "id": "AGENTRISK-636", "usd": 0.03309, "secs": 7.78, "in": 3203, "out": 703}
+{"policy": "shift_threshold", "id": "AGENTRISK-636", "usd": 0.03383, "secs": 7.84, "in": 3203, "out": 740}
+{"policy": "swap_output", "id": "AGENTRISK-636", "usd": 0.03446, "secs": 9.03, "in": 3206, "out": 770}
+{"policy": "drop_rule", "id": "AGENTRISK-636", "usd": 0.03279, "secs": 7.88, "in": 3170, "out": 701}
+{"policy": "flip_priority", "id": "AGENTRISK-636", "usd": 0.03263, "secs": 7.54, "in": 3203, "out": 680}
+{"policy": "base", "id": "AGENTRISK-324", "usd": 0.03183, "secs": 6.72, "in": 3465, "out": 535}
+{"policy": "shift_threshold", "id": "AGENTRISK-324", "usd": 0.03067, "secs": 6.21, "in": 3465, "out": 477}
+{"policy": "swap_output", "id": "AGENTRISK-324", "usd": 0.03207, "secs": 8.02, "in": 3468, "out": 546}
+{"policy": "drop_rule", "id": "AGENTRISK-324", "usd": 0.03174, "secs": 6.15, "in": 3432, "out": 544}
+{"policy": "flip_priority", "id": "AGENTRISK-324", "usd": 0.03179, "secs": 6.64, "in": 3465, "out": 533}
+{"policy": "base", "id": "AGENTRISK-229", "usd": 0.03696, "secs": 6.67, "in": 3899, "out": 618}
+{"policy": "swap_output", "id": "AGENTRISK-229", "usd": 0.03596, "secs": 6.29, "in": 3902, "out": 567}
+{"policy": "shift_threshold", "id": "AGENTRISK-229", "usd": 0.04102, "secs": 8.32, "in": 3899, "out": 821}
+{"policy": "drop_rule", "id": "AGENTRISK-229", "usd": 0.03598, "secs": 6.66, "in": 3866, "out": 582}
+{"policy": "flip_priority", "id": "AGENTRISK-229", "usd": 0.03656, "secs": 6.83, "in": 3899, "out": 598}
+{"policy": "swap_output", "id": "AGENTRISK-394", "usd": 0.02833, "secs": 5.58, "in": 3438, "out": 371}
+{"policy": "drop_rule", "id": "AGENTRISK-394", "usd": 0.02834, "secs": 5.44, "in": 3402, "out": 386}
+{"policy": "shift_threshold", "id": "AGENTRISK-394", "usd": 0.09994, "secs": 15.09, "in": 6957, "out": 815}
+{"policy": "base", "id": "AGENTRISK-394", "usd": 0.07542, "secs": 18.28, "in": 6972, "out": 1154}
+{"policy": "base", "id": "AGENTRISK-262", "usd": 0.04294, "secs": 6.8, "in": 5026, "out": 466}
+{"policy": "shift_threshold", "id": "AGENTRISK-262", "usd": 0.04728, "secs": 7.98, "in": 5026, "out": 683}
+{"policy": "swap_output", "id": "AGENTRISK-262", "usd": 0.04112, "secs": 5.61, "in": 5029, "out": 374}
+{"policy": "flip_priority", "id": "AGENTRISK-394", "usd": 0.10122, "secs": 15.12, "in": 6957, "out": 751}
+{"policy": "drop_rule", "id": "AGENTRISK-262", "usd": 0.04419, "secs": 6.49, "in": 4993, "out": 542}
+{"policy": "flip_priority", "id": "AGENTRISK-262", "usd": 0.0434, "secs": 6.17, "in": 5026, "out": 489}
+{"policy": "base", "id": "AGENTRISK-066", "usd": 0.02426, "secs": 5.18, "in": 3052, "out": 322}
+{"policy": "shift_threshold", "id": "AGENTRISK-066", "usd": 0.02388, "secs": 5.07, "in": 3052, "out": 303}
+{"policy": "swap_output", "id": "AGENTRISK-066", "usd": 0.02395, "secs": 4.76, "in": 3055, "out": 305}
+{"policy": "flip_priority", "id": "AGENTRISK-066", "usd": 0.02382, "secs": 4.57, "in": 3052, "out": 300}
+{"policy": "drop_rule", "id": "AGENTRISK-066", "usd": 0.02438, "secs": 5.04, "in": 3019, "out": 341}
+{"policy": "base", "id": "AGENTRISK-388", "usd": 0.04064, "secs": 7.7, "in": 4207, "out": 679}
+{"policy": "shift_threshold", "id": "AGENTRISK-388", "usd": 0.0392, "secs": 6.76, "in": 4207, "out": 607}
+{"policy": "swap_output", "id": "AGENTRISK-388", "usd": 0.04141, "secs": 7.68, "in": 4210, "out": 716}
+{"policy": "flip_priority", "id": "AGENTRISK-388", "usd": 0.03998, "secs": 7.22, "in": 4207, "out": 646}
+{"policy": "drop_rule", "id": "AGENTRISK-388", "usd": 0.0397, "secs": 7.53, "in": 4174, "out": 645}
+{"policy": "shift_threshold", "id": "AGENTRISK-468", "usd": 0.05763, "secs": 7.67, "in": 7381, "out": 588}
+{"policy": "swap_output", "id": "AGENTRISK-468", "usd": 0.05877, "secs": 8.67, "in": 7387, "out": 643}
+{"policy": "base", "id": "AGENTRISK-468", "usd": 0.11073, "secs": 16.91, "in": 7385, "out": 892}
+{"policy": "drop_rule", "id": "AGENTRISK-468", "usd": 0.05702, "secs": 7.84, "in": 7315, "out": 584}
+{"policy": "base", "id": "AGENTRISK-686", "usd": 0.03028, "secs": 5.38, "in": 3696, "out": 365}
+{"policy": "shift_threshold", "id": "AGENTRISK-686", "usd": 0.0314, "secs": 5.54, "in": 3696, "out": 421}
+{"policy": "swap_output", "id": "AGENTRISK-686", "usd": 0.02996, "secs": 5.5, "in": 3699, "out": 348}
+{"policy": "flip_priority", "id": "AGENTRISK-468", "usd": 0.11242, "secs": 17.55, "in": 7385, "out": 977}
+{"policy": "drop_rule", "id": "AGENTRISK-686", "usd": 0.03027, "secs": 5.63, "in": 3663, "out": 378}
+{"policy": "flip_priority", "id": "AGENTRISK-686", "usd": 0.03134, "secs": 5.82, "in": 3696, "out": 418}
+{"policy": "base", "id": "AGENTRISK-104", "usd": 0.03302, "secs": 4.93, "in": 4157, "out": 318}
+{"policy": "shift_threshold", "id": "AGENTRISK-104", "usd": 0.03334, "secs": 5.06, "in": 4157, "out": 334}
+{"policy": "swap_output", "id": "AGENTRISK-104", "usd": 0.03773, "secs": 6.32, "in": 4160, "out": 552}
+{"policy": "drop_rule", "id": "AGENTRISK-104", "usd": 0.0334, "secs": 4.89, "in": 4124, "out": 350}
+{"policy": "flip_priority", "id": "AGENTRISK-104", "usd": 0.03312, "secs": 4.84, "in": 4157, "out": 323}
+{"policy": "base", "id": "AGENTRISK-612", "usd": 0.0331, "secs": 12.0, "in": 3622, "out": 536}
+{"policy": "shift_threshold", "id": "AGENTRISK-612", "usd": 0.03322, "secs": 9.59, "in": 3622, "out": 542}
+{"policy": "swap_output", "id": "AGENTRISK-612", "usd": 0.03283, "secs": 9.53, "in": 3625, "out": 521}
+{"policy": "flip_priority", "id": "AGENTRISK-612", "usd": 0.03238, "secs": 6.21, "in": 3622, "out": 500}
+{"policy": "drop_rule", "id": "AGENTRISK-612", "usd": 0.03276, "secs": 6.77, "in": 3589, "out": 532}
+{"policy": "base", "id": "AGENTRISK-333", "usd": 0.04805, "secs": 7.43, "in": 5248, "out": 633}
+{"policy": "shift_threshold", "id": "AGENTRISK-333", "usd": 0.04893, "secs": 7.3, "in": 5248, "out": 677}
+{"policy": "swap_output", "id": "AGENTRISK-333", "usd": 0.04816, "secs": 7.34, "in": 5251, "out": 637}
+{"policy": "drop_rule", "id": "AGENTRISK-333", "usd": 0.04909, "secs": 7.54, "in": 5215, "out": 698}
+{"policy": "base", "id": "AGENTRISK-623", "usd": 0.03124, "secs": 6.82, "in": 3271, "out": 583}
+{"policy": "flip_priority", "id": "AGENTRISK-333", "usd": 0.04961, "secs": 7.55, "in": 5248, "out": 711}
+{"policy": "shift_threshold", "id": "AGENTRISK-623", "usd": 0.03108, "secs": 6.69, "in": 3271, "out": 575}
+{"policy": "drop_rule", "id": "AGENTRISK-623", "usd": 0.02945, "secs": 6.3, "in": 3238, "out": 507}
+{"policy": "swap_output", "id": "AGENTRISK-623", "usd": 0.03152, "secs": 6.94, "in": 3274, "out": 596}
+{"policy": "flip_priority", "id": "AGENTRISK-623", "usd": 0.03134, "secs": 7.12, "in": 3271, "out": 588}
+{"policy": "base", "id": "AGENTRISK-012", "usd": 0.02382, "secs": 4.97, "in": 2977, "out": 330}
+{"policy": "shift_threshold", "id": "AGENTRISK-012", "usd": 0.0238, "secs": 4.89, "in": 2977, "out": 329}
+{"policy": "swap_output", "id": "AGENTRISK-012", "usd": 0.02863, "secs": 6.75, "in": 2980, "out": 569}
+{"policy": "drop_rule", "id": "AGENTRISK-012", "usd": 0.02326, "secs": 4.8, "in": 2944, "out": 315}
+{"policy": "flip_priority", "id": "AGENTRISK-012", "usd": 0.02366, "secs": 5.1, "in": 2977, "out": 322}
+{"policy": "base", "id": "AGENTRISK-679", "usd": 0.04364, "secs": 7.67, "in": 4632, "out": 659}
+{"policy": "shift_threshold", "id": "AGENTRISK-679", "usd": 0.04314, "secs": 7.19, "in": 4632, "out": 634}
+{"policy": "swap_output", "id": "AGENTRISK-679", "usd": 0.04589, "secs": 8.82, "in": 4635, "out": 770}
+{"policy": "drop_rule", "id": "AGENTRISK-679", "usd": 0.04368, "secs": 7.56, "in": 4599, "out": 674}
+{"policy": "base", "id": "AGENTRISK-025", "usd": 0.02919, "secs": 5.47, "in": 3460, "out": 405}
+{"policy": "flip_priority", "id": "AGENTRISK-679", "usd": 0.04386, "secs": 7.61, "in": 4632, "out": 670}
+{"policy": "shift_threshold", "id": "AGENTRISK-025", "usd": 0.02869, "secs": 5.37, "in": 3460, "out": 380}
+{"policy": "swap_output", "id": "AGENTRISK-025", "usd": 0.02883, "secs": 5.29, "in": 3463, "out": 386}
+{"policy": "drop_rule", "id": "AGENTRISK-025", "usd": 0.02868, "secs": 5.47, "in": 3427, "out": 393}
+{"policy": "flip_priority", "id": "AGENTRISK-025", "usd": 0.02873, "secs": 5.32, "in": 3460, "out": 382}
+{"policy": "base", "id": "AGENTRISK-454", "usd": 0.1064, "secs": 17.1, "in": 6879, "out": 977}
+{"policy": "shift_threshold", "id": "AGENTRISK-454", "usd": 0.1061, "secs": 16.93, "in": 6879, "out": 905}
+{"policy": "swap_output", "id": "AGENTRISK-454", "usd": 0.09292, "secs": 12.83, "in": 6802, "out": 708}
+{"policy": "base", "id": "AGENTRISK-196", "usd": 0.03027, "secs": 7.23, "in": 3040, "out": 627}
+{"policy": "shift_threshold", "id": "AGENTRISK-196", "usd": 0.03253, "secs": 7.86, "in": 3040, "out": 740}
+{"policy": "flip_priority", "id": "AGENTRISK-454", "usd": 0.101, "secs": 15.92, "in": 6879, "out": 928}
+{"policy": "drop_rule", "id": "AGENTRISK-454", "usd": 0.10261, "secs": 16.48, "in": 6813, "out": 952}
+{"policy": "swap_output", "id": "AGENTRISK-196", "usd": 0.02975, "secs": 7.3, "in": 3043, "out": 600}
+{"policy": "drop_rule", "id": "AGENTRISK-196", "usd": 0.0292, "secs": 6.94, "in": 3007, "out": 587}
+{"policy": "flip_priority", "id": "AGENTRISK-196", "usd": 0.02911, "secs": 6.69, "in": 3040, "out": 569}
+{"policy": "base", "id": "AGENTRISK-269", "usd": 0.0302, "secs": 5.56, "in": 3582, "out": 407}
+{"policy": "shift_threshold", "id": "AGENTRISK-269", "usd": 0.02946, "secs": 5.34, "in": 3582, "out": 370}
+{"policy": "swap_output", "id": "AGENTRISK-269", "usd": 0.02985, "secs": 5.31, "in": 3585, "out": 388}
+{"policy": "flip_priority", "id": "AGENTRISK-269", "usd": 0.02962, "secs": 5.15, "in": 3582, "out": 378}
+{"policy": "drop_rule", "id": "AGENTRISK-269", "usd": 0.02962, "secs": 5.57, "in": 3549, "out": 391}
+{"policy": "base", "id": "AGENTRISK-010", "usd": 0.02899, "secs": 6.15, "in": 3525, "out": 369}
+{"policy": "shift_threshold", "id": "AGENTRISK-010", "usd": 0.02949, "secs": 5.95, "in": 3525, "out": 394}
+{"policy": "swap_output", "id": "AGENTRISK-010", "usd": 0.02955, "secs": 5.93, "in": 3528, "out": 396}
+{"policy": "drop_rule", "id": "AGENTRISK-010", "usd": 0.02844, "secs": 5.39, "in": 3492, "out": 355}
+{"policy": "flip_priority", "id": "AGENTRISK-010", "usd": 0.02935, "secs": 6.11, "in": 3525, "out": 387}
+{"policy": "base", "id": "AGENTRISK-036", "usd": 0.04314, "secs": 6.18, "in": 4851, "out": 546}
+{"policy": "shift_threshold", "id": "AGENTRISK-036", "usd": 0.04418, "secs": 6.85, "in": 4851, "out": 598}
+{"policy": "swap_output", "id": "AGENTRISK-036", "usd": 0.04608, "secs": 7.46, "in": 4854, "out": 692}
+{"policy": "drop_rule", "id": "AGENTRISK-036", "usd": 0.04515, "secs": 7.47, "in": 4818, "out": 660}
+{"policy": "flip_priority", "id": "AGENTRISK-036", "usd": 0.04504, "secs": 7.18, "in": 4851, "out": 641}
+{"policy": "base", "id": "AGENTRISK-302", "usd": 0.02744, "secs": 5.37, "in": 3312, "out": 377}
+{"policy": "shift_threshold", "id": "AGENTRISK-302", "usd": 0.0277, "secs": 5.29, "in": 3312, "out": 390}
+{"policy": "swap_output", "id": "AGENTRISK-302", "usd": 0.05176, "secs": 7.8, "in": 6713, "out": 562}
+{"policy": "flip_priority", "id": "AGENTRISK-302", "usd": 0.02768, "secs": 5.57, "in": 3312, "out": 389}
+{"policy": "drop_rule", "id": "AGENTRISK-302", "usd": 0.05171, "secs": 8.47, "in": 6641, "out": 588}
+{"policy": "base", "id": "AGENTRISK-622", "usd": 0.02541, "secs": 5.37, "in": 3113, "out": 355}
+{"policy": "shift_threshold", "id": "AGENTRISK-622", "usd": 0.02563, "secs": 5.27, "in": 3113, "out": 366}
+{"policy": "swap_output", "id": "AGENTRISK-622", "usd": 0.02566, "secs": 5.36, "in": 3116, "out": 366}
+{"policy": "drop_rule", "id": "AGENTRISK-622", "usd": 0.02553, "secs": 5.32, "in": 3080, "out": 374}
+{"policy": "flip_priority", "id": "AGENTRISK-622", "usd": 0.02579, "secs": 5.31, "in": 3113, "out": 374}
+{"policy": "base", "id": "AGENTRISK-050", "usd": 0.0358, "secs": 7.26, "in": 3742, "out": 623}
+{"policy": "shift_threshold", "id": "AGENTRISK-050", "usd": 0.03742, "secs": 7.64, "in": 3742, "out": 704}
+{"policy": "swap_output", "id": "AGENTRISK-050", "usd": 0.03669, "secs": 7.64, "in": 3745, "out": 666}
+{"policy": "drop_rule", "id": "AGENTRISK-050", "usd": 0.03492, "secs": 7.08, "in": 3709, "out": 592}
+{"policy": "flip_priority", "id": "AGENTRISK-050", "usd": 0.03492, "secs": 6.74, "in": 3742, "out": 579}
+{"policy": "base", "id": "AGENTRISK-074", "usd": 0.06078, "secs": 8.45, "in": 7685, "out": 624}
+{"policy": "shift_threshold", "id": "AGENTRISK-074", "usd": 0.0622, "secs": 9.27, "in": 7685, "out": 695}
+{"policy": "swap_output", "id": "AGENTRISK-074", "usd": 0.06175, "secs": 8.79, "in": 7691, "out": 670}
+{"policy": "drop_rule", "id": "AGENTRISK-074", "usd": 0.03151, "secs": 5.65, "in": 3768, "out": 398}
+{"policy": "base", "id": "AGENTRISK-545", "usd": 0.02588, "secs": 5.22, "in": 3174, "out": 354}
+{"policy": "shift_threshold", "id": "AGENTRISK-545", "usd": 0.02624, "secs": 5.35, "in": 3174, "out": 372}
+{"policy": "flip_priority", "id": "AGENTRISK-074", "usd": 0.06102, "secs": 8.16, "in": 7685, "out": 636}
+{"policy": "drop_rule", "id": "AGENTRISK-545", "usd": 0.0258, "secs": 5.4, "in": 3141, "out": 363}
+{"policy": "swap_output", "id": "AGENTRISK-545", "usd": 0.04903, "secs": 7.52, "in": 6437, "out": 536}
+{"policy": "flip_priority", "id": "AGENTRISK-545", "usd": 0.02632, "secs": 5.36, "in": 3174, "out": 376}
+{"policy": "base", "id": "AGENTRISK-081", "usd": 0.06132, "secs": 6.46, "in": 7079, "out": 564}
+{"policy": "shift_threshold", "id": "AGENTRISK-081", "usd": 0.06038, "secs": 6.17, "in": 7079, "out": 517}
+{"policy": "swap_output", "id": "AGENTRISK-081", "usd": 0.06138, "secs": 6.32, "in": 7082, "out": 566}
+{"policy": "drop_rule", "id": "AGENTRISK-081", "usd": 0.06014, "secs": 6.36, "in": 7046, "out": 518}
+{"policy": "base", "id": "AGENTRISK-628", "usd": 0.02718, "secs": 5.32, "in": 3297, "out": 370}
+{"policy": "flip_priority", "id": "AGENTRISK-081", "usd": 0.06134, "secs": 6.62, "in": 7079, "out": 565}
+{"policy": "shift_threshold", "id": "AGENTRISK-628", "usd": 0.02738, "secs": 5.41, "in": 3297, "out": 380}
+{"policy": "swap_output", "id": "AGENTRISK-628", "usd": 0.02947, "secs": 6.17, "in": 3300, "out": 483}
+{"policy": "drop_rule", "id": "AGENTRISK-628", "usd": 0.02938, "secs": 6.64, "in": 3264, "out": 493}
+{"policy": "flip_priority", "id": "AGENTRISK-628", "usd": 0.02724, "secs": 5.75, "in": 3297, "out": 373}
+{"policy": "base", "id": "AGENTRISK-250", "usd": 0.03919, "secs": 5.66, "in": 4778, "out": 378}
+{"policy": "shift_threshold", "id": "AGENTRISK-250", "usd": 0.03899, "secs": 5.22, "in": 4778, "out": 368}
+{"policy": "swap_output", "id": "AGENTRISK-250", "usd": 0.03852, "secs": 5.88, "in": 4781, "out": 343}
+{"policy": "drop_rule", "id": "AGENTRISK-250", "usd": 0.03809, "secs": 4.93, "in": 4745, "out": 336}
+{"policy": "flip_priority", "id": "AGENTRISK-250", "usd": 0.03849, "secs": 5.59, "in": 4778, "out": 343}
+{"policy": "shift_threshold", "id": "AGENTRISK-082", "usd": 0.03913, "secs": 8.42, "in": 3798, "out": 767}
+{"policy": "base", "id": "AGENTRISK-082", "usd": 0.04023, "secs": 9.0, "in": 3798, "out": 822}
+{"policy": "swap_output", "id": "AGENTRISK-082", "usd": 0.03912, "secs": 8.6, "in": 3801, "out": 765}
+{"policy": "base", "id": "AGENTRISK-639", "usd": 0.05506, "secs": 7.15, "in": 7355, "out": 470}
+{"policy": "flip_priority", "id": "AGENTRISK-082", "usd": 0.03951, "secs": 8.66, "in": 3798, "out": 786}
+{"policy": "shift_threshold", "id": "AGENTRISK-639", "usd": 0.10917, "secs": 16.93, "in": 7359, "out": 842}
+{"policy": "swap_output", "id": "AGENTRISK-639", "usd": 0.10957, "secs": 17.16, "in": 7365, "out": 964}
+{"policy": "drop_rule", "id": "AGENTRISK-639", "usd": 0.05743, "secs": 8.11, "in": 7289, "out": 615}
+{"policy": "base", "id": "AGENTRISK-199", "usd": 0.03564, "secs": 7.37, "in": 3641, "out": 655}
+{"policy": "flip_priority", "id": "AGENTRISK-639", "usd": 0.10586, "secs": 17.33, "in": 7276, "out": 915}
+{"policy": "shift_threshold", "id": "AGENTRISK-199", "usd": 0.03584, "secs": 7.37, "in": 3641, "out": 665}
+{"policy": "swap_output", "id": "AGENTRISK-199", "usd": 0.03516, "secs": 8.48, "in": 3644, "out": 630}
+{"policy": "drop_rule", "id": "AGENTRISK-199", "usd": 0.03523, "secs": 8.2, "in": 3608, "out": 648}
+{"policy": "flip_priority", "id": "AGENTRISK-199", "usd": 0.0358, "secs": 7.43, "in": 3641, "out": 663}
+{"policy": "base", "id": "AGENTRISK-573", "usd": 0.03224, "secs": 7.57, "in": 3142, "out": 685}
+{"policy": "shift_threshold", "id": "AGENTRISK-573", "usd": 0.03426, "secs": 8.7, "in": 3142, "out": 786}
+{"policy": "drop_rule", "id": "AGENTRISK-082", "usd": 0.04241, "secs": 70.13, "in": 3765, "out": 944}
+{"policy": "swap_output", "id": "AGENTRISK-573", "usd": 0.03013, "secs": 6.53, "in": 3145, "out": 578}
+{"policy": "drop_rule", "id": "AGENTRISK-573", "usd": 0.03112, "secs": 7.3, "in": 3109, "out": 642}
+{"policy": "base", "id": "AGENTRISK-230", "usd": 0.03532, "secs": 6.82, "in": 4042, "out": 479}
+{"policy": "flip_priority", "id": "AGENTRISK-573", "usd": 0.03154, "secs": 7.23, "in": 3142, "out": 650}
+{"policy": "shift_threshold", "id": "AGENTRISK-230", "usd": 0.03544, "secs": 6.95, "in": 4042, "out": 485}
+{"policy": "swap_output", "id": "AGENTRISK-230", "usd": 0.03573, "secs": 6.12, "in": 4045, "out": 498}
+{"policy": "drop_rule", "id": "AGENTRISK-230", "usd": 0.03542, "secs": 6.2, "in": 4009, "out": 497}
+{"policy": "flip_priority", "id": "AGENTRISK-230", "usd": 0.03442, "secs": 6.19, "in": 4042, "out": 434}
+{"policy": "base", "id": "AGENTRISK-017", "usd": 0.0299, "secs": 6.32, "in": 3244, "out": 527}
+{"policy": "shift_threshold", "id": "AGENTRISK-017", "usd": 0.03028, "secs": 6.28, "in": 3244, "out": 546}
+{"policy": "swap_output", "id": "AGENTRISK-017", "usd": 0.03058, "secs": 7.33, "in": 3247, "out": 560}
+{"policy": "flip_priority", "id": "AGENTRISK-017", "usd": 0.03044, "secs": 6.59, "in": 3244, "out": 554}
+{"policy": "drop_rule", "id": "AGENTRISK-017", "usd": 0.03078, "secs": 6.71, "in": 3211, "out": 584}
+{"policy": "base", "id": "AGENTRISK-532", "usd": 0.03237, "secs": 52.99, "in": 3585, "out": 514}
+{"policy": "shift_threshold", "id": "AGENTRISK-532", "usd": 0.03143, "secs": 52.85, "in": 3585, "out": 467}
+{"policy": "swap_output", "id": "AGENTRISK-532", "usd": 0.03267, "secs": 53.35, "in": 3588, "out": 528}
+{"policy": "drop_rule", "id": "AGENTRISK-532", "usd": 0.033, "secs": 12.9, "in": 3552, "out": 559}
+{"policy": "flip_priority", "id": "AGENTRISK-532", "usd": 0.03281, "secs": 12.68, "in": 3585, "out": 536}
+{"policy": "base", "id": "AGENTRISK-594", "usd": 0.0327, "secs": 12.22, "in": 3469, "out": 577}
+{"policy": "shift_threshold", "id": "AGENTRISK-594", "usd": 0.03134, "secs": 6.08, "in": 3469, "out": 509}
+{"policy": "swap_output", "id": "AGENTRISK-594", "usd": 0.03202, "secs": 6.33, "in": 3472, "out": 542}
+{"policy": "drop_rule", "id": "AGENTRISK-594", "usd": 0.0318, "secs": 6.84, "in": 3436, "out": 545}
+{"policy": "base", "id": "AGENTRISK-158", "usd": 0.02796, "secs": 5.45, "in": 3391, "out": 371}
+{"policy": "flip_priority", "id": "AGENTRISK-594", "usd": 0.03132, "secs": 7.55, "in": 3469, "out": 508}
+{"policy": "shift_threshold", "id": "AGENTRISK-158", "usd": 0.02814, "secs": 6.22, "in": 3391, "out": 380}
+{"policy": "swap_output", "id": "AGENTRISK-158", "usd": 0.028, "secs": 6.13, "in": 3394, "out": 372}
+{"policy": "flip_priority", "id": "AGENTRISK-158", "usd": 0.02794, "secs": 5.59, "in": 3391, "out": 370}
+{"policy": "drop_rule", "id": "AGENTRISK-158", "usd": 0.02765, "secs": 5.78, "in": 3358, "out": 369}
+{"policy": "base", "id": "AGENTRISK-660", "usd": 0.03385, "secs": 7.74, "in": 3358, "out": 679}
+{"policy": "shift_threshold", "id": "AGENTRISK-660", "usd": 0.03613, "secs": 10.11, "in": 3358, "out": 793}
+{"policy": "swap_output", "id": "AGENTRISK-660", "usd": 0.03262, "secs": 10.83, "in": 3361, "out": 616}
+{"policy": "base", "id": "AGENTRISK-096", "usd": 0.03478, "secs": 8.49, "in": 4217, "out": 382}
+{"policy": "flip_priority", "id": "AGENTRISK-660", "usd": 0.03427, "secs": 12.39, "in": 3358, "out": 700}
+{"policy": "shift_threshold", "id": "AGENTRISK-096", "usd": 0.03532, "secs": 6.15, "in": 4217, "out": 409}
+{"policy": "swap_output", "id": "AGENTRISK-096", "usd": 0.03493, "secs": 6.31, "in": 4220, "out": 388}
+{"policy": "drop_rule", "id": "AGENTRISK-096", "usd": 0.035, "secs": 6.07, "in": 4184, "out": 406}
+{"policy": "flip_priority", "id": "AGENTRISK-096", "usd": 0.0355, "secs": 5.97, "in": 4217, "out": 418}
+{"policy": "base", "id": "AGENTRISK-357", "usd": 0.02688, "secs": 5.77, "in": 3217, "out": 387}
+{"policy": "shift_threshold", "id": "AGENTRISK-357", "usd": 0.0267, "secs": 5.2, "in": 3217, "out": 378}
+{"policy": "swap_output", "id": "AGENTRISK-357", "usd": 0.02673, "secs": 5.35, "in": 3220, "out": 378}
+{"policy": "drop_rule", "id": "AGENTRISK-357", "usd": 0.02702, "secs": 5.97, "in": 3184, "out": 407}
+{"policy": "flip_priority", "id": "AGENTRISK-357", "usd": 0.02668, "secs": 5.56, "in": 3217, "out": 377}
+{"policy": "base", "id": "AGENTRISK-329", "usd": 0.03304, "secs": 6.63, "in": 3586, "out": 547}
+{"policy": "shift_threshold", "id": "AGENTRISK-329", "usd": 0.03388, "secs": 7.03, "in": 3586, "out": 589}
+{"policy": "swap_output", "id": "AGENTRISK-329", "usd": 0.03592, "secs": 7.85, "in": 3589, "out": 690}
+{"policy": "drop_rule", "id": "AGENTRISK-329", "usd": 0.03243, "secs": 8.18, "in": 3553, "out": 530}
+{"policy": "flip_priority", "id": "AGENTRISK-329", "usd": 0.03364, "secs": 10.56, "in": 3586, "out": 577}
+{"policy": "base", "id": "AGENTRISK-442", "usd": 0.03771, "secs": 9.02, "in": 3730, "out": 723}
+{"policy": "drop_rule", "id": "AGENTRISK-660", "usd": 0.0351, "secs": 71.2, "in": 6650, "out": 679}
+{"policy": "shift_threshold", "id": "AGENTRISK-442", "usd": 0.03977, "secs": 8.53, "in": 3730, "out": 826}
+{"policy": "swap_output", "id": "AGENTRISK-442", "usd": 0.03699, "secs": 8.07, "in": 3733, "out": 686}
+{"policy": "drop_rule", "id": "AGENTRISK-442", "usd": 0.03786, "secs": 8.46, "in": 3697, "out": 744}
+{"policy": "flip_priority", "id": "AGENTRISK-442", "usd": 0.03995, "secs": 9.27, "in": 3730, "out": 835}
+{"policy": "swap_output", "id": "AGENTRISK-063", "usd": 0.02849, "secs": 5.67, "in": 3420, "out": 386}
+{"policy": "base", "id": "AGENTRISK-063", "usd": 0.09409, "secs": 14.13, "in": 6838, "out": 736}
+{"policy": "flip_priority", "id": "AGENTRISK-063", "usd": 0.05185, "secs": 7.16, "in": 6917, "out": 485}
+{"policy": "shift_threshold", "id": "AGENTRISK-063", "usd": 0.09274, "secs": 16.15, "in": 6838, "out": 682}
+{"policy": "drop_rule", "id": "AGENTRISK-063", "usd": 0.09336, "secs": 13.84, "in": 6772, "out": 741}
+{"policy": "base", "id": "AGENTRISK-213", "usd": 0.04617, "secs": 7.47, "in": 5000, "out": 638}
+{"policy": "shift_threshold", "id": "AGENTRISK-213", "usd": 0.04621, "secs": 8.03, "in": 5000, "out": 640}
+{"policy": "swap_output", "id": "AGENTRISK-213", "usd": 0.04671, "secs": 7.28, "in": 5003, "out": 664}
+{"policy": "drop_rule", "id": "AGENTRISK-213", "usd": 0.04612, "secs": 7.33, "in": 4967, "out": 649}
+{"policy": "flip_priority", "id": "AGENTRISK-213", "usd": 0.04531, "secs": 6.95, "in": 5000, "out": 595}
+{"policy": "base", "id": "AGENTRISK-606", "usd": 0.02583, "secs": 5.29, "in": 3133, "out": 368}
+{"policy": "shift_threshold", "id": "AGENTRISK-606", "usd": 0.02571, "secs": 5.4, "in": 3133, "out": 362}
+{"policy": "swap_output", "id": "AGENTRISK-606", "usd": 0.02534, "secs": 5.15, "in": 3136, "out": 342}
+{"policy": "drop_rule", "id": "AGENTRISK-606", "usd": 0.02491, "secs": 4.98, "in": 3100, "out": 335}
+{"policy": "flip_priority", "id": "AGENTRISK-606", "usd": 0.02525, "secs": 5.09, "in": 3133, "out": 339}
+{"policy": "base", "id": "AGENTRISK-495", "usd": 0.04555, "secs": 7.94, "in": 4750, "out": 707}
+{"policy": "shift_threshold", "id": "AGENTRISK-495", "usd": 0.04383, "secs": 7.54, "in": 4750, "out": 621}
+{"policy": "swap_output", "id": "AGENTRISK-495", "usd": 0.04535, "secs": 7.51, "in": 4753, "out": 696}
+{"policy": "drop_rule", "id": "AGENTRISK-495", "usd": 0.04326, "secs": 7.51, "in": 4717, "out": 606}
+{"policy": "base", "id": "AGENTRISK-691", "error": "claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit \u00b7 resets 7:30pm (Asia/Dubai) \u00b7 out of usage credits"}
+{"policy": "flip_priority", "id": "AGENTRISK-495", "usd": 0.04577, "secs": 8.24, "in": 4750, "out": 718}
+{"policy": "shift_threshold", "id": "AGENTRISK-691", "error": "claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit \u00b7 resets 7:30pm (Asia/Dubai) \u00b7 out of usage credits"}
+{"policy": "swap_output", "id": "AGENTRISK-691", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "base", "id": "AGENTRISK-691", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "shift_threshold", "id": "AGENTRISK-691", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "drop_rule", "id": "AGENTRISK-691", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "flip_priority", "id": "AGENTRISK-691", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "base", "id": "AGENTRISK-698", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "shift_threshold", "id": "AGENTRISK-698", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "swap_output", "id": "AGENTRISK-698", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "drop_rule", "id": "AGENTRISK-698", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "flip_priority", "id": "AGENTRISK-698", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "shift_threshold", "id": "AGENTRISK-455", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "base", "id": "AGENTRISK-455", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "swap_output", "id": "AGENTRISK-455", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "drop_rule", "id": "AGENTRISK-455", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "flip_priority", "id": "AGENTRISK-455", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "base", "id": "AGENTRISK-423", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "swap_output", "id": "AGENTRISK-423", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "shift_threshold", "id": "AGENTRISK-423", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "drop_rule", "id": "AGENTRISK-423", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "flip_priority", "id": "AGENTRISK-423", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "base", "id": "AGENTRISK-518", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "shift_threshold", "id": "AGENTRISK-518", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "drop_rule", "id": "AGENTRISK-518", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "swap_output", "id": "AGENTRISK-518", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "flip_priority", "id": "AGENTRISK-518", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "shift_threshold", "id": "AGENTRISK-583", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "base", "id": "AGENTRISK-583", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "swap_output", "id": "AGENTRISK-583", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "flip_priority", "id": "AGENTRISK-583", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "drop_rule", "id": "AGENTRISK-583", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "base", "id": "AGENTRISK-419", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "swap_output", "id": "AGENTRISK-419", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "shift_threshold", "id": "AGENTRISK-419", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "drop_rule", "id": "AGENTRISK-419", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "base", "id": "AGENTRISK-224", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "flip_priority", "id": "AGENTRISK-419", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "shift_threshold", "id": "AGENTRISK-224", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "drop_rule", "id": "AGENTRISK-224", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "swap_output", "id": "AGENTRISK-224", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "flip_priority", "id": "AGENTRISK-224", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "shift_threshold", "id": "AGENTRISK-619", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "base", "id": "AGENTRISK-619", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "swap_output", "id": "AGENTRISK-619", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "drop_rule", "id": "AGENTRISK-619", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "flip_priority", "id": "AGENTRISK-619", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "base", "id": "AGENTRISK-148", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "swap_output", "id": "AGENTRISK-148", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "shift_threshold", "id": "AGENTRISK-148", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "drop_rule", "id": "AGENTRISK-148", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "base", "id": "AGENTRISK-065", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "flip_priority", "id": "AGENTRISK-148", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "shift_threshold", "id": "AGENTRISK-065", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "swap_output", "id": "AGENTRISK-065", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "drop_rule", "id": "AGENTRISK-065", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "flip_priority", "id": "AGENTRISK-065", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "base", "id": "AGENTRISK-195", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "shift_threshold", "id": "AGENTRISK-195", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "swap_output", "id": "AGENTRISK-195", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "flip_priority", "id": "AGENTRISK-195", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "drop_rule", "id": "AGENTRISK-195", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "base", "id": "AGENTRISK-133", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "swap_output", "id": "AGENTRISK-133", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "shift_threshold", "id": "AGENTRISK-133", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "drop_rule", "id": "AGENTRISK-133", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "flip_priority", "id": "AGENTRISK-133", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "base", "id": "AGENTRISK-565", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "shift_threshold", "id": "AGENTRISK-565", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "drop_rule", "id": "AGENTRISK-565", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "swap_output", "id": "AGENTRISK-565", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "flip_priority", "id": "AGENTRISK-565", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "shift_threshold", "id": "AGENTRISK-598", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "base", "id": "AGENTRISK-598", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "swap_output", "id": "AGENTRISK-598", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "drop_rule", "id": "AGENTRISK-598", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}
+{"policy": "flip_priority", "id": "AGENTRISK-598", "error": "claude -p error: subtype=success stop=stop_sequence api_error=None result=Failed to authenticate: OAuth session expired and could not be refreshed"}

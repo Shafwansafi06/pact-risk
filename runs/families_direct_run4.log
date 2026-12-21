@@ -1,0 +1,22 @@
+464 Direct calls not yet cached (of 900); per pass: up to 900 calls, notional cap $45.00, 3 workers; wait on usage limit: True
+  25 done, 0 failed, notional $0.87, 83s
+  50 done, 0 failed, notional $2.07, 198s
+  75 done, 0 failed, notional $2.97, 270s
+  100 done, 0 failed, notional $4.26, 341s
+  125 done, 0 failed, notional $5.12, 437s
+  150 done, 0 failed, notional $6.01, 495s
+  175 done, 0 failed, notional $7.04, 561s
+  200 done, 0 failed, notional $8.18, 622s
+  225 done, 0 failed, notional $9.04, 680s
+  250 done, 0 failed, notional $10.20, 746s
+  275 done, 0 failed, notional $11.10, 802s
+  300 done, 0 failed, notional $12.15, 857s
+  325 done, 0 failed, notional $13.29, 947s
+  350 done, 0 failed, notional $14.08, 1064s
+  375 done, 0 failed, notional $15.12, 1148s
+usage limit reached: claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit · resets 7:30pm (Asia/Dubai) · out of usage credits
+pass: 389 calls, 2 failed, notional $15.66 (total $15.66); 75 left
+waiting 30 min for the usage window to reset (15:19)
+pass: 0 calls, 75 failed, notional $0.00 (total $15.66); 75 left
+only failures, none of them usage limits: stopping
+finished; 75 calls left; log C:\Users\shafw\Downloads\Research\SemEval\pact-risk\runs\families_direct_calls_20261220-145931.jsonl
