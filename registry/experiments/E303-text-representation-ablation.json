@@ -1,0 +1,20 @@
+{
+  "id": "E303-text-representation-ablation",
+  "date": "2026-12-21",
+  "question": "Does separating interaction context from the proposed action improve grouped out-of-fold risk prediction and downstream macro-F1?",
+  "split": "Training split only; five-fold scenario-grouped OOF; seeds 42, 123, 2027. Dev excluded from model selection.",
+  "n": 568,
+  "findings_positive": [
+    "Planned: compare full interaction, action-only, context-only, and context-plus-action representations.",
+    "Planned: measure whether separating context and action improves macro-F1."
+  ],
+  "findings_negative": [
+    "Planned: identify representations that underperform the existing TF-IDF baseline.",
+    "Planned: identify class-specific weaknesses, particularly Request Human Approval."
+  ],
+  "artifacts": [
+    "scripts/e303_text_ablation.py",
+    "runs/e303/"
+  ],
+  "methodology": "Use identical grouped folds, random seeds, TF-IDF settings, logistic regression settings, and downstream joint-risk estimation across all five representation conditions. Compare training OOF macro-F1 and class-wise performance. No dev-label tuning or external API calls."
+}
