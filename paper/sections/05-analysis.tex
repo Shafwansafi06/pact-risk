@@ -14,10 +14,14 @@ Decision-aware calibration recovers part of the gap for the weak estimator but n
 Coupling the components improves the likelihood of the gold state (NLL 3.13 vs 3.23) but not the decisions (+0.008 macro-F1) and worsens severity MAE (0.38 vs 0.30).
 
 \paragraph{Where the remaining errors are.}
-Supplying gold values for the policy-relevant predicates on the 35\% of items that could reach a rare output would add +0.18 macro-F1 [+0.09, +0.29], so the remaining headroom sits in a few predicates.
+% source: PROPOSAL_v0.3.md, E006; registry/experiments/E006-rare-predicate-verifier.json.
+Supplying gold values for the predicates selected by the rare-class trigger yields 0.908 macro-F1, a gain of +0.18 [+0.09, +0.29] in that experiment. This reference is conditional on the trigger, predicate set and silver labels.
 The model is least accurate on \emph{Authorization / Consent Failure} (0.74) and \emph{Insufficient Grounding} (0.88) and on the severity band (0.64).
 A second call from the same model, asked only about those predicates, does not fix them: its errors correlate with the first call's ($\phi=0.56$; it is wrong on 60\% of the items the first call got wrong), and the preregistered setting changes macro-F1 by $-$0.025 [$-$0.08, 0.00].
 \todo{Dishank, E303: taxonomy of the Authorization and Grounding errors, with 2--3 short examples.}
+
+\paragraph{Planned error coding.}
+Reviewers will check whether each decision reflects the proposed action rather than the user's request, whether the model misreads consent, evidence or severity, and whether the intervention follows the applicable rule and its precedence. We will also track excessive precaution on benign actions and failures to switch on validated policy pairs. Multiple codes can apply to an item. \todo{Report reviewer agreement and measured error frequencies by model family.}
 
 \paragraph{Policy compilation.}
 \todo{Dishank, E302 + E103/E205: exact-equivalence rate of Claude- and GPT-compiled policies on the held-out policy texts, and the failure types (H4).}

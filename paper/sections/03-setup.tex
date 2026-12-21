@@ -18,7 +18,7 @@ Hyperparameters are chosen by nested grouped cross-validation, and frozen baseli
 The remaining 370 training items in 152 untouched scenario groups form a \emph{confirmation set} used once, for preregistered hypotheses only \todo{confirmation results, 3--5 Jan}.
 Development labels are used once, to score the final frozen system \todo{dev score}.
 Uncertainty is a paired bootstrap over scenario groups (5,000 resamples, 95\% percentile intervals).
-Metrics follow the task: MAE for ST1, Jaccard for ST2a/ST2b, macro-F1 for ST3; we also report under- and over-intervention rates.
+We report MAE for ST1, mean Jaccard for ST2a, and macro-F1 and under- and over-intervention rates for ST3.
 
 \paragraph{Counterfactual policies.}
 To test policies the system was not developed on, we create policies by one typed edit of the development policy: shift a severity threshold, swap a rule's output, drop a rule, swap two adjacent priorities, or add an exception.

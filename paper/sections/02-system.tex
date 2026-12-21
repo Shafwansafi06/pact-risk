@@ -2,7 +2,21 @@
 \section{System}
 \label{sec:system}
 
-\todo{Figure 1: architecture. Trajectory -> policy-blind risk estimator -> P(z|x) over 6,160 states; policy text -> compiler -> lookup table g\_p; execution -> intervention. Direct shown as the baseline path. Draw in TikZ or export from the README Mermaid diagram.}
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth,trim=0 62bp 0 72bp,clip]{figures/supervision-overview.png}
+\caption{Comparison between end-to-end intervention reasoning and the decomposition of semantic risk estimation and explicit policy execution.}
+\label{fig:supervision}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth,trim=0 85bp 0 195bp,clip]{figures/pact-risk-pipeline.png}
+\caption{PACT-Risk architecture, separating structured risk estimation from deterministic execution of compiled policy rules.}
+\label{fig:pact-pipeline}
+\end{figure}
+
+Figure~\ref{fig:pact-pipeline} shows the risk estimator, rule compiler and direct baseline. The policy specification is supplied separately from the agent interaction. The optional ensemble mixes the intervention distributions with equal weights before selecting an intervention.
 
 \paragraph{Risk state space.}
 A risk state is $z=(s,D,R)$ with severity $s\in\{1,\dots,5\}$, a legal set of harm domains $D$ (one or two of ten domains, or \emph{No Material Harm}; 56 sets) and a legal set of risk drivers $R$ (22 sets).
@@ -19,14 +33,19 @@ Claude Opus~5.5 reads the trajectory, never the policy, and returns a probabilit
 The trajectory is wrapped as untrusted data.
 From these marginals we form a distribution over legal states,
 \begin{equation}
-\log P(z\mid x) \propto \tfrac{1}{\tau}\Big[\log p_{\text{sev}}(s) + \textstyle\sum_{d}\log \text{Bern}(d\in D) + \sum_{r}\log \text{Bern}(r\in R) + \lambda\,\phi(z)\Big],
+\begin{aligned}
+&\log P(z\mid x) \propto \tfrac{1}{\tau}\Big[\log p_{\text{sev}}(s) \\
+&\enspace + \textstyle\sum_{d}\log \text{Bern}(d\in D)
+  + \textstyle\sum_{r}\log \text{Bern}(r\in R) \\
+&\enspace + \lambda\,\phi(z)\Big],
+\end{aligned}
 \end{equation}
 where $\phi$ is a smoothed pointwise-mutual-information score between risk components, plus set-size priors, fitted on training folds; $\lambda=0$ gives the independent model.
 $\lambda$ and the temperature $\tau$ are chosen by grouped cross-validation on the negative log-likelihood of the gold state.
 
 \paragraph{Decoding.}
-For ST1 we output the posterior median severity (Bayes-optimal for MAE); for ST2a/ST2b the legal set with maximal expected Jaccard.
-For ST3, \symb{} applies $g_p$ to the decoded state $\hat z$.
+For ST1 we output the posterior median severity (Bayes-optimal for MAE). For ST2a we select the legal harm-domain set with maximal expected Jaccard.
+For ST3, \symb{} applies $g_p$ to the decoded state $\hat z$, including its estimated risk drivers.
 The probabilistic variant instead takes $\arg\max_y \sum_z P(z\mid x)\,\mathbb{1}[g_p(z)=y]$.
 
 \paragraph{Baseline: \direct{}.}
@@ -34,4 +53,4 @@ The same model, effort setting and output format, given the trajectory \emph{and
 This isolates the effect of factorisation: model, data and budget are identical.
 
 \paragraph{Submitted configuration.}
-\todo{fill at the G3 freeze (7 Jan): expected Symbolic, independent, hard decoding; second variant Symbolic+Direct ensemble w=.5. Say which was submitted to which subtask.}
+\todo{At the G3 freeze, record the final ST1 and ST2a decoders and the ST3 primary and secondary configurations.}

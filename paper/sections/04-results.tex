@@ -4,18 +4,19 @@
 \label{sec:results}
 
 \paragraph{Official results.}
-\todo{Table: test-phase scores for ST1 (MAE), ST2a/ST2b (Jaccard), ST3 (macro-F1) with rank and the organisers' baselines. Available after 31 Jan.}
+\todo{Report test-phase scores for ST1 (MAE), ST2a (mean Jaccard) and ST3 (macro-F1), with ranks and organisers' baselines.}
 
 \begin{table}[t]
 \centering
 \small
-\begin{tabular}{lccc}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{.5\columnwidth}cc@{}}
 \toprule
-Risk estimator & ST1 MAE$\downarrow$ & ST2a J$\uparrow$ & ST2b J$\uparrow$ \\
+Risk estimator & ST1 MAE$\downarrow$ & ST2a Jaccard$\uparrow$ \\
 \midrule
-TF-IDF + LR (grouped OOF) & 0.65 & 0.66 & 0.49 \\
-Claude, independent        & \textbf{0.30} & \textbf{0.82} & \textbf{0.65} \\
-Claude, joint ($\lambda>0$) & 0.38 & 0.81 & 0.65 \\
+TF-IDF + LR (grouped OOF) & 0.65 & 0.66 \\
+Claude, independent        & \textbf{0.30} & \textbf{0.82} \\
+Claude, joint ($\lambda>0$) & 0.38 & 0.81 \\
 \bottomrule
 \end{tabular}
 % source: runs/pilot_analysis_C_20261217-221139.json (risk), PROPOSAL section 18
@@ -26,10 +27,10 @@ Claude, joint ($\lambda>0$) & 0.38 & 0.81 & 0.65 \\
 \begin{table}[t]
 \centering
 \small
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{lcccc}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}p{.4\columnwidth}cccc@{}}
 \toprule
-ST3 system (same model) & macro-F1 & under & over & Appr./Seek F1 \\
+ST3 system & macro-F1 & under & over & \shortstack{Appr./Seek\\F1} \\
 \midrule
 \direct{}                         & 0.50 & 0.02 & 0.33 & 0.33 / 0.32 \\
 \symb{} (hard)                    & \textbf{0.73} & 0.07 & 0.06 & 0.44 / 0.67 \\
@@ -52,21 +53,22 @@ Mixing the two distributions ($w=.5$) leaves macro-F1 unchanged (+0.004 [$-$0.10
 \begin{table}[t]
 \centering
 \small
-\begin{tabular}{lccc}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{.45\columnwidth}ccc@{}}
 \toprule
-40 new policies & macro-F1 & right on changed & false switch \\
+40 new policies & macro-F1 & \shortstack{right on\\changed} & \shortstack{false\\switch} \\
 \midrule
 Claude \symb{}        & \textbf{0.733} & \textbf{139/236} & \textbf{0.013} \\
 Claude probabilistic  & 0.683 & 116/236 & 0.017 \\
 TF-IDF \symb{}        & 0.512 & 88/236 & 0.025 \\
 \midrule
-\multicolumn{4}{l}{\emph{5 rendered policies (one per edit type), with \direct{}}} \\
-Claude \symb{}        & \tbd & \tbd & -- \\
-Claude \direct{}      & \tbd & \tbd & -- \\
+\multicolumn{4}{@{}l@{}}{\shortstack[l]{\emph{5 rendered policies (one per edit type),}\\\emph{with \direct{}}}} \\
+Claude \symb{}        & \textbf{0.742} & 7/21 & -- \\
+Claude \direct{}      & 0.610 & 5/21 & -- \\
 \bottomrule
 \end{tabular}
 % source (top): runs/families_llm_C_20261218-201702.json (E101a, no model calls)
-% source (bottom): E101b, runs/families_direct_<ts>.json -- 900 Direct calls, in progress; preregistration registry/frozen/E101b_preregistration.json
+% source (bottom): E101b, runs/families_direct_20261221-093307.json -- 900 Direct calls, 0 dropped; preregistration registry/frozen/E101b_preregistration.json
 \caption{Counterfactual policies on the 150 exploration items. ``Right on changed'': items whose label changes with the policy and which the system gets right under both policies.}
 \label{tab:families}
 \end{table}
@@ -74,7 +76,11 @@ Claude \direct{}      & \tbd & \tbd & -- \\
 \paragraph{New policies.}
 Because the risk estimator never sees the policy, one set of risk estimates serves every policy.
 Across 40 counterfactual policies, Claude \symb{} keeps its accuracy (0.733 mean macro-F1 against 0.729 on the original policy) and beats TF-IDF by +0.22 [+0.10, +0.36] (Table~\ref{tab:families}).
-\todo{E101b: Symbolic $-$ Direct on the five rendered policies, preregistered primary contrast, and Direct's sensitivity to policy wording (rendered vs original text).}
+% source: E101b, runs/families_direct_20261221-093307.json
+On five of these policies, one per edit type, we also ran \direct{} on rendered policy text. In this preregistered comparison \symb{} scores 0.742 and \direct{} 0.610 ($\Delta$ +0.13 [+0.03, +0.23]). \symb{} under-intervenes more often (0.075 vs 0.017; $\Delta$ +0.06 [+0.03, +0.09]), while \direct{} over-intervenes on 18--31\% of items. Only 21 item--policy pairs change label, too few to separate the systems on policy switching.
+
+\paragraph{Policy wording.}
+\direct{} depends on how the policy is phrased. On the original policy, replacing the organisers' text with our equivalent rendering raises its macro-F1 from 0.50 to 0.66 ($\Delta$ +0.16 [+0.07, +0.24]), and the two versions agree on 74\% of items. With the rendered text, the advantage of \symb{} on that policy is no longer significant (+0.07 [$-$0.05, +0.19]). \symb{} executes the compiled rules, so its output is the same for any wording that compiles to an equivalent policy.
 
 \paragraph{Ablations.}
 \todo{Harsh, E203: the decision-rule and joint-model ablation with a strong estimator on all 568 training items. Current evidence is TF-IDF at n=568 and Claude at n=150.}

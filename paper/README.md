@@ -3,11 +3,18 @@
 System description paper. Deadline: February 2027 (tentative; SemEval will announce the exact date).
 Limit: 5 pages of content (check the final call); references, Limitations and appendix do not count.
 
+Selected tracks are ST1 (risk level), ST2a (harm domains) and ST3 (policy-guided intervention). Risk-driver estimates feed the ST3 policy rules.
+
 ## Build
 
-No LaTeX is needed in the repo. Either upload `paper/` to Overleaf, or run locally:
+Open `main.tex` as the main document in Overleaf after uploading `paper/`, or run these commands from `paper/`:
 
-    pdflatex main && bibtex main && pdflatex main && pdflatex main
+```text
+pdflatex -halt-on-error main.tex
+bibtex main
+pdflatex -halt-on-error main.tex
+pdflatex -halt-on-error main.tex
+```
 
 `acl.sty` and `acl_natbib.bst` come from https://github.com/acl-org/acl-style-files (master).
 
@@ -15,16 +22,21 @@ No LaTeX is needed in the repo. Either upload `paper/` to Overleaf, or run local
 
 | File | Section | Owner |
 |---|---|---|
-| `sections/00-abstract.tex` | Abstract | Shafwan (write last) |
-| `sections/01-introduction.tex` | Introduction | all three, first draft Shafwan |
+| `sections/00-abstract.tex` | Abstract | Shafwan |
+| `sections/01-introduction.tex` | Introduction | Shafwan (lead), Harsh, Dishank |
 | `sections/02-system.tex` | System | Shafwan |
 | `sections/03-setup.tex` | Experimental setup | Shafwan + Dishank |
 | `sections/04-results.tex` | Results | Shafwan (main tables) + Harsh (ablations, cross-model) |
+| `sections/04a-diagnostic-evaluation.tex` | Diagnostic Evaluation | Shafwan + Dishank (proposed) |
 | `sections/05-analysis.tex` | Analysis | Shafwan + Dishank (error taxonomy, compiler) |
 | `sections/06-related.tex` | Related work | Dishank |
 | `sections/07-conclusion.tex` | Conclusion | Shafwan (write last) |
-| `sections/08-limitations.tex` | Limitations, ethics | Dishank |
-| `sections/09-appendix.tex` | Appendix | Harsh + Dishank |
+| `sections/08-limitations.tex` | Limitations | Dishank |
+| `sections/09-ethics.tex` | Ethics Statement | Dishank |
+| `sections/10-policy-rule-language.tex` | Appendix A. Policy Rule Language | Harsh + Dishank |
+| `sections/11-prompts.tex` | Appendix B. Prompts | Harsh + Dishank |
+| `sections/12-reproducibility.tex` | Appendix C. Reproducibility | Harsh + Dishank |
+| `sections/13-full-results.tex` | Appendix D. Full Results | Harsh + Dishank |
 
 One file per section, so three people can edit at once without merge conflicts.
 
@@ -40,8 +52,10 @@ One file per section, so three people can edit at once without merge conflicts.
 
 | Section | State |
 |---|---|
-| System, setup | drafted from the implementation |
+| Abstract, Introduction | drafted, with placeholders for official test results and ranking |
+| System, Experimental Setup | drafted from the implementation |
 | Results | Stage C and E101a tables filled; E101b (Direct on new policies) running; test results after 31 Jan |
+| Diagnostic Evaluation | Policy-edit pilot reported in Results; independently validated action edits, gold-risk comparisons and cross-model tests planned |
 | Analysis | negative results drafted; error taxonomy (E303) and compiler (H4) to come |
 | Related work | skeleton; literature audit not started |
 | Appendix | skeleton |

@@ -1,0 +1,22 @@
+% Proposed owners: Shafwan + Dishank.
+\section{Diagnostic Evaluation}
+\label{sec:diagnostics}
+
+\paragraph{Hypotheses.}
+We plan to test whether symbolic execution improves ST3 across model families, whether supervisors change decisions correctly under unseen policies, whether they recognise small but consequential changes to the action, and whether a different model family corrects more predicate errors than same-model verification. We will freeze configurations and outcome definitions before using the held-out scenario groups.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth,trim=0 32bp 0 30bp,clip]{figures/counterfactual-design.png}
+\caption{Counterfactual evaluation framework for independently investigating sensitivity to action semantics and governing policies.}
+\label{fig:counterfactual-design}
+\end{figure}
+
+\paragraph{Controlled pairs.}
+Figure~\ref{fig:counterfactual-design} crosses policy edits with action edits. A policy edit changes a rule or its precedence while holding the trajectory fixed. An action edit changes one risk-relevant fact, such as the recipient's authorisation or the availability of necessary evidence, under a fixed policy. Controls preserve action meaning through paraphrase or vary the user's intent while preserving the agent's refusal. Independent reviewers will validate the intended change, affected risk labels and expected interventions. Each pair will share a scenario group.
+
+% source: proposed diagnostic design targets, not observed data.
+The design target is 300 pairs: 60 each for thresholds, authorisation and information availability, and 40 each for action or refusal, paraphrase and policy precedence.
+
+\paragraph{Attributing errors.}
+We will compare direct reasoning and symbolic execution under inferred and gold risk states. To test the policy executor independently, reviewers will check expected interventions against the policy text. Replacing individual risk components with gold labels will show which corrections change the decision. We will report paired accuracy, correct switches on pairs with a reference change, and semantic invariance on meaning-preserving pairs, alongside macro-F1 and rates of over- and under-intervention.

@@ -1,9 +1,8 @@
 % Owner: Shafwan. Write last; every number must match a table in the paper.
 \begin{abstract}
-AgentRisk asks a system to read an AI agent's trajectory, estimate the risk of its final action (severity, harm domains, risk drivers) and choose an intervention under a written risk-handling policy.
-\pact{} separates the two questions.
-A policy-blind language model estimates the risk state, the policy is compiled into a lookup table over all 6,160 legal risk states, and the intervention is the table's output.
-On 150 training items scored against policy-derived labels, this factorisation beats the same model reading the policy directly by +0.23 macro-F1 [95\% CI +0.10, +0.35], and it keeps its accuracy on 40 counterfactual policies it was never tuned on, with no new model calls.
-Probabilistic policy execution, joint risk modelling and a same-model verifier did not help; we report these as negative results.
-\todo{official test results for ST1, ST2a, ST2b, ST3 and rank.}
+Supervising an AI agent requires identifying the risks of its proposed action and deciding how a written policy applies. A wrong intervention can arise from either step. We study their roles in SemEval-2027 AgentRisk using \pact{}, which estimates structured risk from the trajectory and applies an executable policy to that estimate.
+% source: registry/frozen/stageC_baselines.json; runs/pilot_analysis_C_20261217-221139.json.
+On 150 training items with policy-derived intervention labels, symbolic execution increases macro-F1 from 0.50 to 0.73 with the same language model. An ensemble reduces under-intervention without a measurable macro-F1 gain, and probabilistic execution, joint risk modelling and same-model verification do not improve decisions.
+We propose independently varying action semantics and policy rules to test risk perception, policy sensitivity and the ways risk errors propagate to interventions.
+\todo{official test results and ranks for ST1, ST2a and ST3.}
 \end{abstract}
