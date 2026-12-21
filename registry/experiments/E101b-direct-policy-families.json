@@ -1,0 +1,34 @@
+{
+  "id": "E101b-direct-policy-families",
+  "date": "2026-12-21",
+  "owner": "Shafwan",
+  "question": "With the same model, does Symbolic beat Direct on unseen policies (H1)?",
+  "estimator": "Claude Opus 5.5, effort high, claude -p",
+  "split": "train, Stage C items; no dev data read",
+  "n": 150,
+  "n_policies": 5,
+  "model_calls": 900,
+  "notional_usd": 39.44,
+  "preregistration": "registry/frozen/E101b_preregistration.json",
+  "findings_positive": [
+    "PRIMARY: Symbolic - Direct mean macro-F1 over 5 new policies +0.132 [+0.025, +0.234] (0.742 vs 0.610); Symbolic is higher on each of the five",
+    "Direct over-intervenes on 18-31% of items per policy, Symbolic on 5-6%",
+    "Direct is sensitive to policy wording: rendered vs original text of the same base policy +0.159 [+0.073, +0.241]; labels agree on only 74% of items"
+  ],
+  "findings_negative": [
+    "Symbolic under-intervenes more: 0.075 vs 0.017, difference +0.057 [+0.027, +0.092]",
+    "On the base policy with rendered text the advantage is not significant: +0.071 [-0.048, +0.185]; most of Stage C's +0.230 point estimate is tied to the original wording",
+    "Correct-switch is inconclusive: 7/21 vs 5/21 changed pairs, +0.095 [-0.115, +0.333]",
+    "Five single-edit policies of one base policy, silver labels, and the exploration items; not confirmatory on untouched groups",
+    "Wording effect compares one rendering with one original text, so it does not isolate which feature of the wording matters"
+  ],
+  "deviations": [
+    "Results were viewed at n=35, 57 and 135 complete items while calls were pending; n=150, policies, metrics and analysis were fixed in advance and did not change",
+    "Calls ran over several sessions due to usage limits, memory stops and one expired login; 0 items dropped"
+  ],
+  "artifacts": [
+    "runs/families_direct_20261221-093307.json",
+    "src/pact/families_direct.py",
+    "src/pact/policy_text.py"
+  ]
+}

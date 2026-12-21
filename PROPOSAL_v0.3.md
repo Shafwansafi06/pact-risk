@@ -589,6 +589,29 @@ Paired item (= group) bootstrap: Claude − TF-IDF mean macro-F1 **+0.221 [+0.09
 
 **Reading.** Factorised execution transfers to new policies without loss (0.733 vs 0.729 on the base policy). The remaining errors come from risk-estimate accuracy: 41 % of changed pairs are still wrong. This tests *execution* of a given DSL policy, not compilation of policy text (H4). The comparison that tests H1 on new policies, Claude Direct reading each new policy's text, is E101b. It needs a deterministic DSL-to-text renderer, applied to the base policy too so both arms read the same style of text, and about 150 calls per policy.
 
+## 23. E101b: Symbolic vs Direct on unseen policies (Shafwan, 2026-12-21)
+
+Preregistered in `registry/frozen/E101b_preregistration.json` before any call. The 150 Stage C items, the base policy and five new policies (the first E101a policy of each edit kind), all given to Direct as text from one renderer. 900 calls, $39.44 notional, 0 items dropped. Source: `runs/families_direct_20261221-093307.json`.
+
+| Policy | Symbolic F1 | Direct F1 | Symbolic under / over | Direct under / over |
+|---|---|---|---|---|
+| base (rendered) | 0.729 | 0.658 | 0.073 / 0.060 | 0.013 / 0.180 |
+| shift threshold | 0.754 | 0.625 | 0.047 / 0.053 | 0.013 / 0.200 |
+| swap output | 0.755 | 0.604 | 0.100 / 0.047 | 0.027 / 0.267 |
+| drop rule | 0.744 | 0.585 | 0.073 / 0.047 | 0.013 / 0.213 |
+| flip priority | 0.681 | 0.644 | 0.080 / 0.060 | 0.020 / 0.187 |
+| add exception | 0.774 | 0.590 | 0.073 / 0.060 | 0.013 / 0.307 |
+
+| Contrast (paired group bootstrap, 5,000) | Difference [95 % CI] |
+|---|---|
+| **Primary: Symbolic - Direct, mean macro-F1, 5 new policies** | **+0.132 [+0.025, +0.234]** |
+| Symbolic - Direct, macro-F1, base policy (rendered) | +0.071 [-0.048, +0.185] |
+| Symbolic - Direct, mean under-intervention | +0.057 [+0.027, +0.092] (Symbolic worse) |
+| Symbolic - Direct, correct-switch (7/21 vs 5/21) | +0.095 [-0.115, +0.333] |
+| Direct, rendered - original base text, macro-F1 | +0.159 [+0.073, +0.241] |
+
+**Reading.** The primary contrast supports factorisation on new policies. Two results limit it. Direct's score depends on wording, so Stage C's +0.230 must not be quoted without this control. Symbolic also misses more needed interventions, while Direct over-intervenes three to five times as often. Correct-switch is inconclusive. Results were viewed three times while calls were pending; the sample size and analysis did not change. The items are the exploration set, so the 370-item confirmation set is still needed.
+
 ## References and resources
 [1] Dataset: https://huggingface.co/datasets/AgentRisk/agentrisk-data-2027 (rev 8aad17eb)
 [2] Task site: https://agentrisk-semeval.lovable.app/
