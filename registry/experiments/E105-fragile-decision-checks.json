@@ -1,0 +1,33 @@
+{
+  "id": "E105-fragile-decision-checks",
+  "date": "2026-12-21",
+  "owner": "Shafwan",
+  "question": "Do consequence-first risk estimates plus blind checks of decision-critical labels improve Symbolic, without fitting anything?",
+  "estimator": "Claude Opus 5.5, effort high, claude -p",
+  "split": "train, 150 exploration items (one per scenario group); no dev or test data",
+  "n": 150,
+  "model_calls": 351,
+  "notional_usd": 24.35,
+  "preregistration": "registry/frozen/E105_preregistration.json",
+  "findings_positive": [
+    "LQ (primary) meets the preregistered adoption rule: macro-F1 0.734 vs 0.729 on the base policy, 0.740 vs 0.733 on the mean of 40 variants, under-intervention 0.053 vs 0.073 and 0.057 vs 0.076",
+    "Block items sent to Proceed fall from 6 to 3 under L, LQ and facts-alone",
+    "Severity questions with precedents: 80% correct vs 65% for the first estimate (60 questions, base and variant policies)",
+    "Exploratory, not a listed arm: the consequence-first estimate alone scores 0.772 (base) and 0.771 (variants), under-intervention 0.040"
+  ],
+  "findings_negative": [
+    "Primary effect is negligible: LQ - B0 = +0.005 [-0.064, +0.076]; variants +0.007 [-0.052, +0.067]",
+    "The adoption rule had no minimum effect size, so passing it is not evidence of a useful gain",
+    "Approval F1 falls from 0.444 to 0.353 under LQ; the targeted class got worse",
+    "Checks answer domain questions less accurately than the first estimate (77% vs 82%, 60 questions) and harm questions no better (4/10)",
+    "Precedent value not shown: LQ - LQ0 = +0.040 [-0.013, +0.122]; on the shared 42 questions the control answers were more accurate (76% vs 69%)",
+    "Blending gives no macro-F1 gain: L - B0 = -0.006 [-0.066, +0.036]",
+    "Facts-alone - B0 = +0.043 [-0.045, +0.140], chosen after seeing results; severity accuracy is lower (0.680 vs 0.707) and over-intervention higher (0.073 vs 0.060)",
+    "One run per item: run-to-run variation is not measured. The 40 variants share the same items and estimates and are not independent evidence"
+  ],
+  "artifacts": [
+    "runs/boundary_20261221-235025.json",
+    "src/pact/boundary.py",
+    "tests/test_boundary.py"
+  ]
+}
