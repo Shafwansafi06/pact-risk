@@ -1,0 +1,6 @@
+75 Direct calls not yet cached (of 900); per pass: up to 900 calls, notional cap $45.00, 3 workers; wait on usage limit: False
+  25 done, 0 failed, notional $1.23, 75s
+  50 done, 0 failed, notional $2.13, 139s
+  75 done, 0 failed, notional $3.98, 241s
+pass: 75 calls, 0 failed, notional $3.98 (total $3.98); 0 left
+finished; 0 calls left; log C:\Users\shafw\Downloads\Research\SemEval\pact-risk\runs\families_direct_calls_20261221-092819.jsonl
