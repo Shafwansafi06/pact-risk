@@ -1,0 +1,59 @@
+\documentclass[11pt]{article}
+% PACT-Risk at SemEval-2027 Task 10 -- system description paper
+% Build: pdflatex main && bibtex main && pdflatex main && pdflatex main   (or upload paper/ to Overleaf)
+% Limit: 5 pages of content for a system paper (check the final SemEval call); references and appendix unlimited.
+\usepackage{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+
+% Placeholders that must disappear before submission.
+% \todo{...}: text still to write.  \tbd: a number not measured yet (keep the table cell, never guess).
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\tbd}{\textcolor{red}{\textbf{tbd}}}
+\newcommand{\pact}{\textsc{PACT-Risk}}
+\newcommand{\direct}{\textsc{Direct}}
+\newcommand{\symb}{\textsc{Symbolic}}
+
+\title{\pact{} at SemEval-2027 Task 10: Disentangling Risk Perception and Policy Reasoning in Agent Safety}
+
+\author{
+  Shafwan Safi, Harsh \and Dishank \\
+  Indian Institute of Science Education and Research Bhopal \\
+  \texttt{\{shafwan24,harsh24,dishank24\}@iiserb.ac.in} \\
+}
+
+\begin{document}
+\maketitle
+
+\input{sections/00-abstract}
+\input{sections/01-introduction}
+\input{sections/02-system}
+\input{sections/03-setup}
+\input{sections/04-results}
+\input{sections/04a-diagnostic-evaluation}
+\input{sections/05-analysis}
+\input{sections/06-related}
+\input{sections/07-conclusion}
+\input{sections/08-limitations}
+\input{sections/09-ethics}
+
+\bibliography{references}
+
+\appendix
+\input{sections/10-policy-rule-language}
+\input{sections/11-prompts}
+\input{sections/12-reproducibility}
+\input{sections/13-full-results}
+
+\end{document}

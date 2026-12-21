@@ -1,0 +1,18 @@
+% Owner: Dishank. Source: the literature audit (PROPOSAL section 9). Target: about 0.4 page.
+% Every citation key below must be checked against the real paper (title, authors, venue, year) before submission.
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Neuro-symbolic reasoning.}
+Executing a symbolic program on the outputs of a neural model, and marginalising over its uncertain inputs, is the standard semantics of probabilistic logic programming \citep{manhaeve2018deepproblog,xu2018semantic}; concept bottleneck models predict interpretable intermediate concepts before a decision \citep{koh2020concept}.
+Our study uses this structure to test which errors arise from action-level risk judgments and which arise when the policy changes.
+
+\paragraph{Executable guardrails.}
+% Written from arXiv abstracts read 2026-12-21. Dishank: read the full papers before keeping any comparison.
+Separating semantic grounding from policy reasoning is not new. PL-Guard maps prompt--response pairs to predicate probabilities and infers over a symbolic policy with probabilistic logic \citep{chatterji2026plguard}. ShieldAgent checks agent trajectories against rules extracted into probabilistic circuits \citep{chen2025shieldagent}. \citet{palumbo2026formal} enforce Datalog policies at run time, and VEPA revises executable rules from deployment feedback under a deterministic verifier \citep{nguyen2026vepa}.
+We do not claim the architecture as a contribution. We use it to measure how direct policy reasoning and symbolic execution respond when a policy, or only its wording, changes.
+\todo{Check whether any of these papers runs an equivalent-wording comparison.}
+
+\paragraph{Policy-conditioned benchmarks.}
+SafePyramid tests whether models identify violated rules under application-specific policies; the best of its ten frontier models identifies the full set in 54.0\% of cases at the easiest level and 12.9\% at the hardest \citep{zhang2026safepyramid}. AgentDoG diagnoses the source, failure mode and consequence of unsafe agent trajectories \citep{liu2026agentdog}.
+\todo{the AgentRisk task paper.}

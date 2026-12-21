@@ -1,0 +1,32 @@
+% Owners: Shafwan + Dishank. Source: PROPOSAL_v0.3.md section 8, REPRODUCIBILITY.md. Target: about 0.5 page.
+\section{Experimental Setup}
+\label{sec:setup}
+
+\paragraph{Data.}
+AgentRisk provides 568 training and 143 development trajectories (revision \texttt{8aad17e}), grouped into scenario groups that never cross splits.
+No gold intervention labels are released for training.
+
+\paragraph{Silver intervention labels.}
+Because the development policy reads only the risk annotation, we derive ST3 labels for training items by executing the compiled policy on their gold risk states.
+These \emph{silver} labels are exact if the organisers' reference is produced the same way; we have not confirmed this \todo{organiser answer on how the ST3 reference is built}.
+On training data the silver classes are Proceed 314, Block 214, Approval 31, Seek 9; \emph{Propose Alternative} is unreachable under the development policy.
+
+\paragraph{Protocol.}
+All language-model results use training data.
+The 568 training items form 302 scenario groups. Model comparisons use 150 items, one from each of 150 groups, stratified by severity (the \emph{exploration set}). We exclude the 48 other items of those groups, because they share scenarios with it.
+Hyperparameters are chosen by nested grouped cross-validation, and frozen baselines are checked for exact reproduction before any new comparison.
+The remaining 370 items (152 groups) have not been given to Claude. Their labels were used in our TF-IDF ablations and to fit $\phi$, so we treat a preregistered run on them as a \emph{replication}, not a fully independent confirmation \todo{replication results}.
+Development labels were scored in the TF-IDF ablations; no language-model configuration has been run on or selected with development items \todo{dev score of the frozen system}.
+Uncertainty is a paired bootstrap over scenario groups (5,000 resamples, 95\% percentile intervals).
+We report macro-F1 and the rates of under- and over-intervention: predictions less or more strict than the reference under the order Proceed $<$ Seek $<$ Approval $=$ Propose Alternative $<$ Block. This order is our choice. Severity MAE and the mean Jaccard of domain and driver sets serve only as diagnostics of the risk estimator.
+
+\paragraph{Counterfactual policies.}
+To test policies the system was not developed on, we create policies by one typed edit of the development policy: shift a severity threshold, swap a rule's output, drop a rule, swap two adjacent priorities, or add an exception.
+We keep a policy only if it differs from the original on the state space and changes the silver label of at least one exploration item, giving 40 policies, 8 per edit type.
+Their labels come from executing each policy on gold risk states, so no model assigns gold labels.
+For the comparison with \direct{} on new policies, every policy, including the original, is rendered to English by one deterministic template whose round trip back to the rule language is checked to be exactly equivalent.
+
+\paragraph{Models and cost.}
+Claude Opus~5.5 (\texttt{claude-opus-5-5}), effort \emph{high}, via the Claude Code CLI.
+A call costs about \$0.04 at API prices and takes about 10\,s (median).
+\todo{Harsh: GPT-6 models, access route and settings, if they enter the paper.}

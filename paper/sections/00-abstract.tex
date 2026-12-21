@@ -1,0 +1,9 @@
+% Owner: Shafwan. Write last; every number must match a table in the paper.
+\begin{abstract}
+Supervising an AI agent requires identifying the risks of its proposed action and deciding how a written policy applies. A wrong intervention can arise from either step. We study their roles in Subtask 3 of SemEval-2027 AgentRisk using \pact{}, which estimates structured risk from the trajectory and applies an executable policy to that estimate.
+% source: registry/frozen/stageC_baselines.json; runs/pilot_analysis_C_20261217-221139.json; runs/families_direct_20261221-093307.json.
+On 150 training items with policy-derived intervention labels, symbolic execution averages 0.74 macro-F1 over five unseen policies, against 0.61 for the same language model reading each policy ($\Delta$ +0.13 [+0.03, +0.23]).
+On the development policy the gap depends on wording: direct reasoning scores 0.50 with the organisers' text and 0.66 with an equivalent rendering, against 0.73 for symbolic execution.
+Symbolic execution misses more needed interventions, while direct reasoning over-intervenes. Probabilistic execution, joint risk modelling and same-model verification bring no measurable gain.
+\todo{official ST3 test score and rank.}
+\end{abstract}
