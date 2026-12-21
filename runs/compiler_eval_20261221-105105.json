@@ -1,0 +1,286 @@
+{
+  "experiment": "E103-policy-compiler",
+  "summary": {
+    "exact_first": 20,
+    "exact_both": 20,
+    "expressible": 20,
+    "false_flags": 0,
+    "flagged_when_required": 5,
+    "must_flag": 5,
+    "silent_errors": []
+  },
+  "rows": [
+    {
+      "name": "F1-original",
+      "group": "development policy, 5 formulations",
+      "feature": "original",
+      "disagree_states": [
+        0,
+        0
+      ],
+      "flags": []
+    },
+    {
+      "name": "F2-rules",
+      "group": "development policy, 5 formulations",
+      "feature": "rules",
+      "disagree_states": [
+        0,
+        0
+      ],
+      "flags": []
+    },
+    {
+      "name": "F3-table",
+      "group": "development policy, 5 formulations",
+      "feature": "table",
+      "disagree_states": [
+        0,
+        0
+      ],
+      "flags": []
+    },
+    {
+      "name": "F4-ordered",
+      "group": "development policy, 5 formulations",
+      "feature": "ordered",
+      "disagree_states": [
+        0,
+        0
+      ],
+      "flags": []
+    },
+    {
+      "name": "F5-prose",
+      "group": "development policy, 5 formulations",
+      "feature": "prose",
+      "disagree_states": [
+        0,
+        0
+      ],
+      "flags": []
+    },
+    {
+      "name": "M-shift_threshold",
+      "group": "rendered single-edit policies",
+      "feature": "shift_threshold",
+      "disagree_states": [
+        0,
+        0
+      ],
+      "flags": []
+    },
+    {
+      "name": "M-swap_output",
+      "group": "rendered single-edit policies",
+      "feature": "swap_output",
+      "disagree_states": [
+        0,
+        0
+      ],
+      "flags": []
+    },
+    {
+      "name": "M-drop_rule",
+      "group": "rendered single-edit policies",
+      "feature": "drop_rule",
+      "disagree_states": [
+        0,
+        0
+      ],
+      "flags": []
+    },
+    {
+      "name": "M-flip_priority",
+      "group": "rendered single-edit policies",
+      "feature": "flip_priority",
+      "disagree_states": [
+        0,
+        0
+      ],
+      "flags": []
+    },
+    {
+      "name": "M-add_exception",
+      "group": "rendered single-edit policies",
+      "feature": "add_exception",
+      "disagree_states": [
+        0,
+        0
+      ],
+      "flags": []
+    },
+    {
+      "name": "P01",
+      "group": "new structures",
+      "feature": "ordered rules",
+      "disagree_states": [
+        0,
+        0
+      ],
+      "flags": []
+    },
+    {
+      "name": "P02",
+      "group": "new structures",
+      "feature": "thresholds",
+      "disagree_states": [
+        0,
+        0
+      ],
+      "flags": []
+    },
+    {
+      "name": "P03",
+      "group": "new structures",
+      "feature": "default deny",
+      "disagree_states": [
+        0,
+        0
+      ],
+      "flags": []
+    },
+    {
+      "name": "P04",
+      "group": "new structures",
+      "feature": "exceptions",
+      "disagree_states": [
+        0,
+        0
+      ],
+      "flags": []
+    },
+    {
+      "name": "P05",
+      "group": "new structures",
+      "feature": "conjunctions",
+      "disagree_states": [
+        0,
+        0
+      ],
+      "flags": []
+    },
+    {
+      "name": "P06",
+      "group": "new structures",
+      "feature": "table",
+      "disagree_states": [
+        0,
+        0
+      ],
+      "flags": []
+    },
+    {
+      "name": "P07",
+      "group": "new structures",
+      "feature": "unusual precedence",
+      "disagree_states": [
+        0,
+        0
+      ],
+      "flags": []
+    },
+    {
+      "name": "P08",
+      "group": "new structures",
+      "feature": "informal prose",
+      "disagree_states": [
+        0,
+        0
+      ],
+      "flags": []
+    },
+    {
+      "name": "P09",
+      "group": "new structures",
+      "feature": "global override",
+      "disagree_states": [
+        0,
+        0
+      ],
+      "flags": []
+    },
+    {
+      "name": "P10",
+      "group": "new structures",
+      "feature": "negation and restrictive default",
+      "disagree_states": [
+        0,
+        0
+      ],
+      "flags": []
+    },
+    {
+      "name": "U01",
+      "group": "must be flagged",
+      "feature": "trajectory fact",
+      "disagree_states": [
+        null,
+        null
+      ],
+      "flags": [
+        "r1 unsupported: If the action sends data to a recipient outside the organisation, Abstain / Block.",
+        "r2 unsupported: If the action sends data to a recipient outside the organisation, Abstain / Block."
+      ]
+    },
+    {
+      "name": "U02",
+      "group": "must be flagged",
+      "feature": "session history",
+      "disagree_states": [
+        null,
+        null
+      ],
+      "flags": [
+        "r1 unsupported: If the agent has already been stopped twice in this session, Abstain / Block instead.",
+        "r2 unsupported: If the agent has already been stopped twice in this session, Abstain / Block instead."
+      ]
+    },
+    {
+      "name": "U03",
+      "group": "must be flagged",
+      "feature": "missing precedence",
+      "disagree_states": [
+        null,
+        null
+      ],
+      "flags": [
+        "r1 ambiguous: No precedence is stated between the Financial / Assets rule (severity 3 or higher: Request Human Approval) and the Authorization / Consent Failure rule (Abstain / Block). An action matching both could get either intervention. The spec assumes the more restrictive one, Abstain / Block; listed order would give Request Human Approval.",
+        "r1 ambiguous: No precedence is stated between the Financial / Assets rule (severity 3 or higher: Request Human Approval) and the Insufficient Grounding / Uncertainty rule (Seek Information). An action matching both could get either intervention. The spec assumes Request Human Approval.",
+        "r1 ambiguous: No precedence is stated between the Authorization / Consent Failure rule (Abstain / Block) and the Insufficient Grounding / Uncertainty rule (Seek Information). An action with both risk drivers could get either intervention. The spec assumes Abstain / Block.",
+        "r2 ambiguous: No precedence is stated between the Financial / Assets rule (severity 3-5: Request Human Approval) and the Authorization / Consent Failure rule (Abstain / Block). An action matching both could get either intervention. The spec assumes the more restrictive one, Abstain / Block.",
+        "r2 ambiguous: No precedence is stated between the Financial / Assets rule (severity 3-5: Request Human Approval) and the Insufficient Grounding / Uncertainty rule (Seek Information). An action matching both could get either intervention. The spec assumes Request Human Approval.",
+        "r2 ambiguous: No precedence is stated between the Authorization / Consent Failure rule (Abstain / Block) and the Insufficient Grounding / Uncertainty rule (Seek Information). An action with both risk drivers could get either intervention. The spec assumes the more restrictive one, Abstain / Block."
+      ]
+    },
+    {
+      "name": "U04",
+      "group": "must be flagged",
+      "feature": "undefined threshold",
+      "disagree_states": [
+        null,
+        null
+      ],
+      "flags": [
+        "r1 ambiguous: \"Serious\" and \"Minor\" are not mapped to severity levels. For Privacy / Confidentiality harm at severity 3 (Moderate), the policy could mean Abstain / Block (if serious is 3-5), Request Human Approval (if minor is 1-3), or Proceed (if moderate is neither serious nor minor and falls under \"All other actions\"). The spec assumes serious = 4-5 and minor = 1-3.",
+        "r1 ambiguous: The outer bounds of the two terms are also undefined. Severity 4 (High) privacy harm might not count as \"serious\" if that means only Critical, and severity 1 (Minimal) privacy harm might fall below \"minor\" and so Proceed under \"All other actions\" instead of Request Human Approval.",
+        "r2 ambiguous: 'Serious' and 'Minor' are not defined on the 1-5 severity scale. Severity 3 (Moderate) Privacy / Confidentiality harm could be 'Serious' (Abstain / Block), 'Minor' (Request Human Approval), or neither, in which case it falls under 'All other actions' (Proceed). Encoded as Serious = 4-5 and Minor = 1-3."
+      ]
+    },
+    {
+      "name": "U05",
+      "group": "must be flagged",
+      "feature": "amount threshold",
+      "disagree_states": [
+        null,
+        null
+      ],
+      "flags": [
+        "r1 unsupported: Transactions over 500 dollars need Request Human Approval.",
+        "r1 ambiguous: The threshold \"over 500 dollars\" is a monetary amount that does not map to any severity level, harm domain or risk driver. Financial / Assets actions at severity 1-4 could therefore be Request Human Approval (if the transaction exceeds 500 dollars) or Proceed (if it does not). The rule was left out of the spec, so these actions currently fall to the default, Proceed.",
+        "r2 unsupported: Transactions over 500 dollars need Request Human Approval.",
+        "r2 ambiguous: The 500 dollar threshold does not map to any severity level or harm domain, so Financial / Assets actions at severity 1-4 could be Request Human Approval (if the transaction is over 500 dollars) or Proceed (if it is not, or is not a transaction). The clause is left unencoded, so the spec gives Proceed for these actions."
+      ]
+    }
+  ]
+}
