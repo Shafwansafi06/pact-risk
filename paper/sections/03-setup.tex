@@ -13,12 +13,12 @@ On training data the silver classes are Proceed 314, Block 214, Approval 31, See
 
 \paragraph{Protocol.}
 All language-model results use training data.
-Model comparisons use 150 training items, one per scenario group, stratified by severity (the \emph{exploration set}).
+The 568 training items form 302 scenario groups. Model comparisons use 150 items, one from each of 150 groups, stratified by severity (the \emph{exploration set}). We exclude the 48 other items of those groups, because they share scenarios with it.
 Hyperparameters are chosen by nested grouped cross-validation, and frozen baselines are checked for exact reproduction before any new comparison.
-The remaining 370 training items (152 scenario groups) have not been given to Claude. Their labels were used in our TF-IDF ablations and to fit $\phi$, so we treat a preregistered run on them as a \emph{replication}, not a fully independent confirmation \todo{replication results}.
+The remaining 370 items (152 groups) have not been given to Claude. Their labels were used in our TF-IDF ablations and to fit $\phi$, so we treat a preregistered run on them as a \emph{replication}, not a fully independent confirmation \todo{replication results}.
 Development labels were scored in the TF-IDF ablations; no language-model configuration has been run on or selected with development items \todo{dev score of the frozen system}.
 Uncertainty is a paired bootstrap over scenario groups (5,000 resamples, 95\% percentile intervals).
-We report MAE for ST1, mean Jaccard for ST2a, and macro-F1 and under- and over-intervention rates for ST3.
+We report macro-F1 and the rates of under- and over-intervention: predictions less or more strict than the reference under the order Proceed $<$ Seek $<$ Approval $=$ Propose Alternative $<$ Block. This order is our choice. Severity MAE and the mean Jaccard of domain and driver sets serve only as diagnostics of the risk estimator.
 
 \paragraph{Counterfactual policies.}
 To test policies the system was not developed on, we create policies by one typed edit of the development policy: shift a severity threshold, swap a rule's output, drop a rule, swap two adjacent priorities, or add an exception.

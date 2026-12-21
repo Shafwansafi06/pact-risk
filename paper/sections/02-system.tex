@@ -20,7 +20,9 @@ Figure~\ref{fig:pact-pipeline} shows the risk estimator, rule compiler and direc
 
 \paragraph{Risk state space.}
 A risk state is $z=(s,D,R)$ with severity $s\in\{1,\dots,5\}$, a legal set of harm domains $D$ (one or two of ten domains, or \emph{No Material Harm}; 56 sets) and a legal set of risk drivers $R$ (22 sets).
-$|\mathcal{Z}| = 5\cdot 56\cdot 22 = 6{,}160$, small enough to enumerate exactly.
+The full product has $|\mathcal{Z}| = 5\cdot 56\cdot 22 = 6{,}160$ states, small enough to enumerate exactly.
+Not all are meaningful: in the released data \emph{No Material Harm} and \emph{No Material Risk} always occur together and only at severity 1, which leaves 5,776 admissible states, of which 131 occur in training.
+We enumerate the full product; excluding the inadmissible states changes no decision on our 150 evaluation items under the development policy.
 
 \paragraph{Policy compiler.}
 Policies are expressed in a small rule language: each rule conjoins typed conditions on severity (\texttt{severity\_in}), domains and drivers (\texttt{any}, \texttt{all}, \texttt{none}) and names an output; conflicts are resolved by an output priority or by first match (Appendix~\ref{app:dsl}).
@@ -44,8 +46,7 @@ where $C$ normalises over $\mathcal{Z}$ and $\phi$ is a smoothed pointwise-mutua
 $\lambda$ and the temperature $\tau$ are chosen by grouped cross-validation on the negative log-likelihood of the gold state.
 
 \paragraph{Decoding.}
-For ST1 we output the posterior median severity (Bayes-optimal for MAE). For ST2a we select the legal harm-domain set with maximal expected Jaccard.
-For ST3, \symb{} applies $g_p$ to the decoded state $\hat z$, including its estimated risk drivers.
+The decoded state $\hat z$ combines the posterior median severity with the harm-domain and risk-driver sets of maximal expected Jaccard. \symb{} outputs $g_p(\hat z)$, so an error in any component matters only if it crosses a boundary of the policy. For example, a state with \emph{Privacy / Confidentiality} harm alone gives Approval at severity 2 but Block at severity 3.
 The probabilistic variant instead takes $\arg\max_y \sum_z P(z\mid x)\,\mathbf{1}[g_p(z)=y]$.
 
 \paragraph{Baseline: \direct{}.}
@@ -53,4 +54,4 @@ The same model, effort setting and output format, given the trajectory \emph{and
 Model, effort and items are identical, so the comparison targets where the policy is applied. \direct{} needs one call per item and policy; \symb{} needs one call per item for all policies.
 
 \paragraph{Submitted configuration.}
-\todo{At the G3 freeze, record the final ST1 and ST2a decoders and the ST3 primary and secondary configurations.}
+\todo{At the G3 freeze, record the ST3 primary and secondary configurations.}

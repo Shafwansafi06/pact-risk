@@ -1,9 +1,6 @@
-% Proposed owners: Shafwan + Dishank.
+% Proposed owners: Shafwan + Dishank. Planned work: replace each paragraph with results, or cut it before submission.
 \section{Diagnostic Evaluation}
 \label{sec:diagnostics}
-
-\paragraph{Hypotheses.}
-We plan to test whether symbolic execution improves ST3 across model families, whether supervisors change decisions correctly under unseen policies, whether they recognise small but consequential changes to the action, and whether a different model family corrects more predicate errors than same-model verification. We will freeze configurations and outcome definitions before running them.
 
 \begin{figure}[!t]
 \centering
@@ -12,11 +9,12 @@ We plan to test whether symbolic execution improves ST3 across model families, w
 \label{fig:counterfactual-design}
 \end{figure}
 
-\paragraph{Controlled pairs.}
-Figure~\ref{fig:counterfactual-design} crosses policy edits with action edits. A policy edit changes a rule or its precedence while holding the trajectory fixed. An action edit changes one risk-relevant fact, such as the recipient's authorisation or the availability of necessary evidence, under a fixed policy. Controls preserve action meaning through paraphrase or vary the user's intent while preserving the agent's refusal. Independent reviewers will validate the intended change, affected risk labels and expected interventions. Each pair will share a scenario group.
+\paragraph{Policy paraphrase.}
+\todo{Planned: equivalent versions of each policy (organisers' text, rule list, decision table, if--then statements, free paraphrase), plus repeated calls with identical text to measure sampling variation. Report how often decisions change, per model.}
 
-% source: proposed diagnostic design targets, not observed data.
-The design target is 300 pairs: 60 each for thresholds, authorisation and information availability, and 40 each for action or refusal, paraphrase and policy precedence.
+\paragraph{Action and policy changes.}
+Figure~\ref{fig:counterfactual-design} crosses policy edits, which keep the trajectory fixed, with action edits, which change one risk-relevant fact under a fixed policy.
+\todo{Planned: pairs selected to change the intervention, with unchanged controls reported separately and expected outcomes checked by independent reviewers.}
 
 \paragraph{Attributing errors.}
-We will compare direct reasoning and symbolic execution under inferred and gold risk states. To test the policy executor independently, reviewers will check expected interventions against the policy text. Replacing individual risk components with gold labels will show which corrections change the decision. We will report paired accuracy, correct switches on pairs with a reference change, and semantic invariance on meaning-preserving pairs, alongside macro-F1 and rates of over- and under-intervention.
+\todo{Planned: \direct{} with explicit risk-extraction steps, with the predicted risk state, and with the gold risk state, to separate decomposition from policy execution.}

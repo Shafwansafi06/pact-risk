@@ -3,7 +3,7 @@
 System description paper. Deadline: February 2027 (tentative; SemEval will announce the exact date).
 Limit: 5 pages of content (check the final call); references, Limitations and appendix do not count.
 
-Selected tracks are ST1 (risk level), ST2a (harm domains) and ST3 (policy-guided intervention). Risk-driver estimates feed the ST3 policy rules.
+The team is registered for ST3 (policy-guided intervention) only. Severity, harm domains and risk drivers are an intermediate representation; their scores are diagnostics, not subtask results.
 
 ## Build
 
@@ -57,5 +57,5 @@ One file per section, so three people can edit at once without merge conflicts.
 | Results | Stage C, E101a and E101b filled; test results after 31 Jan |
 | Diagnostic Evaluation | Policy-edit pilot reported in Results; independently validated action edits, gold-risk comparisons and cross-model tests planned |
 | Analysis | negative results drafted; error taxonomy (E303) and compiler (H4) to come |
-| Related work | skeleton; literature audit not started |
+| Related work | drafted from abstracts; full papers still to be read |
 | Appendix | skeleton |

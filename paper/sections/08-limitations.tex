@@ -2,11 +2,11 @@
 \section*{Limitations}
 
 \begin{itemize}
-  \item \textbf{Silver labels.} Our intervention labels are derived by executing the policy on gold risk states. If the organisers' reference uses evidence beyond the risk state, our training-set numbers overstate agreement with it.
+  \item \textbf{Silver labels.} Our intervention labels are derived by executing the policy on gold risk states. \symb{} executes the same compiled rules that define these labels, so its remaining errors come only from risk estimation, whereas \direct{} can also differ in how it reads the policy. The comparison therefore favours \symb{} if the organisers' reference differs from these rules.
   \item \textbf{The risk-state bottleneck.} \symb{} can only use what the risk state encodes. Policies that depend on other trajectory evidence would need the policy-reading path.
   \item \textbf{Sample size.} Most comparisons use 150 items; the rare classes have 9 (Approval) and 5 (Seek) items, so per-class scores are noisy.
   \item \textbf{Label exposure.} Labels of all training items, and of the development set, were used in early TF-IDF ablations that informed our design. Only the official test set is fully unseen.
-  \item \textbf{One wording comparison.} The wording effect contrasts one original text with one rendering, so it does not show which feature of the wording matters.
+  \item \textbf{One wording comparison.} The wording effect contrasts one original text with one rendering, so it does not show which feature of the wording matters. We did not repeat calls with identical text, so part of the 26\% disagreement may be sampling variation.
   \item \textbf{Counterfactual policies are edits of one policy.} They test policy change, not policies written in a different style or with conditions outside the rule language.
   \item \textbf{One model family} for most results. \todo{update if cross-model results land.}
 \end{itemize}
