@@ -1,0 +1,29 @@
+{
+  "id": "E103-policy-compiler",
+  "date": "2026-12-21",
+  "owner": "Shafwan",
+  "question": "Does Claude translate unseen policy texts into exactly equivalent rules, and flag what it cannot express (H4)?",
+  "estimator": "Claude Opus 5.5, effort high, claude -p",
+  "split": "policy texts only; no trajectories, no dev data",
+  "n": 25,
+  "model_calls": 50,
+  "notional_usd": 1.08,
+  "preregistration": "registry/frozen/E103_compiler_testset.json",
+  "findings_positive": [
+    "20/20 expressible texts exactly equivalent to the reference on all 6,160 states, in both compilations",
+    "5/5 texts with unsupported or ambiguous clauses flagged in both compilations",
+    "0 false flags and 0 silent errors",
+    "All five E104 formulations compile to the same decision table"
+  ],
+  "findings_negative": [
+    "Ceiling result on a small set: 25 texts cannot rule out a failure rate of several percent",
+    "10 new-structure texts, 5 must-flag texts and all their references were written by Claude, the family under test; no person has checked them yet",
+    "10 of the 20 expressible texts derive from the development policy or its single-edit variants",
+    "Flagged policies still have no automatic fallback: a person must resolve them"
+  ],
+  "artifacts": [
+    "runs/compiler_eval_20261221-105105.json",
+    "src/pact/policy_compiler.py",
+    "src/pact/compiler_eval.py"
+  ]
+}
