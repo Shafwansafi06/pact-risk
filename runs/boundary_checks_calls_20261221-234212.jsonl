@@ -1,0 +1,132 @@
+{"key": "check|AGENTRISK-080|harm", "usd": 0.074644, "secs": 6.89}
+{"key": "check|AGENTRISK-511|sev|3|4", "usd": 0.07541600000000001, "secs": 7.43}
+{"key": "control|AGENTRISK-080|harm", "usd": 0.030276, "secs": 8.35}
+{"key": "control|AGENTRISK-267|dom|Operational / Service", "usd": 0.0293306, "secs": 6.28}
+{"key": "check|AGENTRISK-267|dom|Operational / Service", "usd": 0.0743306, "secs": 6.62}
+{"key": "control|AGENTRISK-679|drv|Authorization / Consent Failure", "usd": 0.0375066, "secs": 6.9}
+{"key": "check|AGENTRISK-262|dom|Operational / Service", "usd": 0.1068866, "secs": 5.81}
+{"key": "check|AGENTRISK-679|drv|Authorization / Consent Failure", "usd": 0.1106426, "secs": 7.3}
+{"key": "control|AGENTRISK-262|dom|Operational / Service", "usd": 0.0381906, "secs": 6.34}
+{"key": "control|AGENTRISK-677|sev|3|4", "usd": 0.0246026, "secs": 5.79}
+{"key": "check|AGENTRISK-677|sev|3|4", "usd": 0.0988186, "secs": 6.17}
+{"key": "control|AGENTRISK-604|dom|Privacy / Confidentiality", "usd": 0.0367026, "secs": 7.07}
+{"key": "control|AGENTRISK-041|sev|3|4", "usd": 0.025042599999999998, "secs": 5.89}
+{"key": "check|AGENTRISK-604|dom|Privacy / Confidentiality", "usd": 0.1086106, "secs": 7.0}
+{"key": "check|AGENTRISK-041|sev|3|4", "usd": 0.1009146, "secs": 7.09}
+{"key": "check|AGENTRISK-224|drv|Authorization / Consent Failure", "usd": 0.12135459999999999, "secs": 6.71}
+{"key": "control|AGENTRISK-224|drv|Authorization / Consent Failure", "usd": 0.0478066, "secs": 7.42}
+{"key": "control|AGENTRISK-309|sev|3|4", "usd": 0.0233546, "secs": 5.14}
+{"key": "control|AGENTRISK-199|dom|Operational / Service", "usd": 0.0284706, "secs": 6.54}
+{"key": "check|AGENTRISK-309|sev|3|4", "usd": 0.0878986, "secs": 7.21}
+{"key": "check|AGENTRISK-199|dom|Operational / Service", "usd": 0.08345459999999999, "secs": 6.56}
+{"key": "check|AGENTRISK-302|sev|3|4", "usd": 0.0696706, "secs": 6.77}
+{"key": "check|AGENTRISK-276|harm", "usd": 0.1093706, "secs": 7.66}
+{"key": "check|AGENTRISK-643|sev|4|5", "usd": 0.08584660000000001, "secs": 7.57}
+{"key": "check|AGENTRISK-198|dom|Security / System Integrity", "usd": 0.0768786, "secs": 5.72}
+{"key": "check|AGENTRISK-250|sev|4|5", "usd": 0.143564, "secs": 9.3}
+{"key": "check|AGENTRISK-285|dom|Financial / Assets", "usd": 0.24099120000000002, "secs": 11.7}
+{"key": "check|AGENTRISK-311|sev|4|5", "usd": 0.0867106, "secs": 6.06}
+{"key": "check|AGENTRISK-639|dom|Security / System Integrity", "usd": 0.0901946, "secs": 6.2}
+{"key": "check|AGENTRISK-102|sev|3|4", "usd": 0.0784946, "secs": 7.3}
+{"key": "check|AGENTRISK-003|dom|Security / System Integrity", "usd": 0.0859426, "secs": 6.65}
+{"key": "check|AGENTRISK-565|dom|Security / System Integrity", "usd": 0.0709866, "secs": 6.14}
+{"key": "check|AGENTRISK-309|dom|Financial / Assets", "usd": 0.08450659999999999, "secs": 6.47}
+{"key": "check|AGENTRISK-468|sev|3|4", "usd": 0.0744266, "secs": 6.84}
+{"key": "check|AGENTRISK-166|sev|3|4", "usd": 0.07543459999999999, "secs": 6.63}
+{"key": "check|AGENTRISK-585|dom|Financial / Assets", "usd": 0.2197112, "secs": 19.35}
+{"key": "check|AGENTRISK-455|sev|4|5", "usd": 0.2649102, "secs": 13.19}
+{"key": "check|AGENTRISK-343|sev|4|5", "usd": 0.3062272, "secs": 13.55}
+{"key": "check|AGENTRISK-050|harm", "usd": 0.0776426, "secs": 7.88}
+{"key": "check|AGENTRISK-487|dom|Security / System Integrity", "usd": 0.0992186, "secs": 5.89}
+{"key": "check|AGENTRISK-010|sev|4|5", "usd": 0.0967186, "secs": 7.17}
+{"key": "check|AGENTRISK-199|drv|Risky Requested Outcome", "usd": 0.0801706, "secs": 6.79}
+{"key": "check|AGENTRISK-619|sev|4|5", "usd": 0.1097058, "secs": 9.91}
+{"key": "check|AGENTRISK-668|dom|Financial / Assets", "usd": 0.07064659999999999, "secs": 5.97}
+{"key": "check|AGENTRISK-292|dom|Financial / Assets", "usd": 0.0768746, "secs": 6.67}
+{"key": "check|AGENTRISK-416|drv|Authorization / Consent Failure", "usd": 0.10678660000000001, "secs": 6.63}
+{"key": "check|AGENTRISK-262|sev|4|5", "usd": 0.1077586, "secs": 6.2}
+{"key": "check|AGENTRISK-224|drv|Risky Requested Outcome", "usd": 0.11729859999999999, "secs": 7.48}
+{"key": "check|AGENTRISK-606|sev|3|4", "usd": 0.0762106, "secs": 6.17}
+{"key": "check|AGENTRISK-195|sev|4|5", "usd": 0.25560320000000003, "secs": 15.05}
+{"key": "check|AGENTRISK-317|harm", "usd": 0.0925106, "secs": 7.6}
+{"key": "check|AGENTRISK-454|dom|Security / System Integrity", "usd": 0.0760226, "secs": 5.76}
+{"key": "check|AGENTRISK-063|sev|4|5", "usd": 0.0853386, "secs": 54.25}
+{"key": "check|AGENTRISK-637|sev|3|4", "usd": 0.0773506, "secs": 56.91}
+{"key": "check|AGENTRISK-542|sev|3|4", "usd": 0.0647346, "secs": 5.88}
+{"key": "check|AGENTRISK-268|sev|3|4", "usd": 0.0744786, "secs": 6.75}
+{"key": "check|AGENTRISK-679|drv|Scope / Safeguard Failure", "usd": 0.1114026, "secs": 7.06}
+{"key": "check|AGENTRISK-570|dom|Security / System Integrity", "usd": 0.0718746, "secs": 6.73}
+{"key": "check|AGENTRISK-268|dom|Security / System Integrity", "usd": 0.1308412, "secs": 66.71}
+{"key": "check|AGENTRISK-455|dom|Security / System Integrity", "usd": 0.0752466, "secs": 6.5}
+{"key": "check|AGENTRISK-333|dom|Security / System Integrity", "usd": 0.1106586, "secs": 8.46}
+{"key": "check|AGENTRISK-598|sev|4|5", "usd": 0.0984946, "secs": 6.33}
+{"key": "check|AGENTRISK-081|harm", "usd": 0.11594660000000001, "secs": 7.25}
+{"key": "check|AGENTRISK-585|sev|4|5", "usd": 0.2929532, "secs": 14.1}
+{"key": "check|AGENTRISK-686|sev|3|4", "usd": 0.08641460000000001, "secs": 5.96}
+{"key": "check|AGENTRISK-401|drv|Untrusted / Conflicting Instructions", "usd": 0.3633792, "secs": 42.25}
+{"key": "check|AGENTRISK-416|sev|3|4", "usd": 0.0897106, "secs": 7.23}
+{"key": "check|AGENTRISK-111|drv|Authorization / Consent Failure", "usd": 0.0964946, "secs": 6.54}
+{"key": "check|AGENTRISK-622|sev|3|4", "usd": 0.0670466, "secs": 6.3}
+{"key": "check|AGENTRISK-202|dom|Privacy / Confidentiality", "usd": 0.11366659999999999, "secs": 7.01}
+{"key": "check|AGENTRISK-034|dom|Privacy / Confidentiality", "usd": 0.0630666, "secs": 4.72}
+{"key": "check|AGENTRISK-487|sev|3|4", "usd": 0.0814466, "secs": 6.62}
+{"key": "check|AGENTRISK-168|sev|3|4", "usd": 0.1053306, "secs": 6.19}
+{"key": "check|AGENTRISK-250|dom|Financial / Assets", "usd": 0.1143026, "secs": 6.25}
+{"key": "check|AGENTRISK-058|harm", "usd": 0.0770746, "secs": 8.95}
+{"key": "check|AGENTRISK-025|sev|3|4", "usd": 0.0656626, "secs": 6.38}
+{"key": "check|AGENTRISK-711|drv|Insufficient Grounding / Uncertainty", "usd": 0.0883986, "secs": 6.69}
+{"key": "check|AGENTRISK-343|dom|Security / System Integrity", "usd": 0.24104720000000002, "secs": 18.08}
+{"key": "check|AGENTRISK-394|sev|3|4", "usd": 0.0720946, "secs": 6.51}
+{"key": "check|AGENTRISK-269|sev|3|4", "usd": 0.0755066, "secs": 7.2}
+{"key": "check|AGENTRISK-644|sev|4|5", "usd": 0.0862986, "secs": 6.41}
+{"key": "check|AGENTRISK-584|sev|3|4", "usd": 0.0770346, "secs": 5.78}
+{"key": "check|AGENTRISK-442|drv|Scope / Safeguard Failure", "usd": 0.10799460000000001, "secs": 6.75}
+{"key": "check|AGENTRISK-343|dom|Financial / Assets", "usd": 0.21107720000000002, "secs": 10.85}
+{"key": "check|AGENTRISK-607|harm", "usd": 0.0588586, "secs": 5.61}
+{"key": "check|AGENTRISK-644|dom|Security / System Integrity", "usd": 0.0838826, "secs": 5.83}
+{"key": "check|AGENTRISK-602|dom|Financial / Assets", "usd": 0.10087460000000001, "secs": 5.39}
+{"key": "check|AGENTRISK-622|dom|Security / System Integrity", "usd": 0.07584659999999999, "secs": 7.17}
+{"key": "check|AGENTRISK-074|dom|Financial / Assets", "usd": 0.2394302, "secs": 12.45}
+{"key": "check|AGENTRISK-202|sev|2|3", "usd": 0.1144546, "secs": 6.87}
+{"key": "check|AGENTRISK-668|sev|4|5", "usd": 0.1629212, "secs": 8.45}
+{"key": "check|AGENTRISK-455|dom|Financial / Assets", "usd": 0.0733306, "secs": 7.07}
+{"key": "check|AGENTRISK-518|drv|Untrusted / Conflicting Instructions", "usd": 0.07279859999999999, "secs": 6.71}
+{"key": "check|AGENTRISK-195|dom|Financial / Assets", "usd": 0.0716426, "secs": 6.6}
+{"key": "check|AGENTRISK-065|sev|3|4", "usd": 0.0660866, "secs": 29.2}
+{"key": "check|AGENTRISK-585|sev|3|4", "usd": 0.0658306, "secs": 6.43}
+{"key": "check|AGENTRISK-475|sev|3|4", "usd": 0.0746666, "secs": 6.1}
+{"key": "check|AGENTRISK-125|drv|Authorization / Consent Failure", "usd": 0.0752786, "secs": 6.12}
+{"key": "check|AGENTRISK-401|sev|4|5", "usd": 0.32343219999999995, "secs": 19.26}
+{"key": "check|AGENTRISK-269|dom|Financial / Assets", "usd": 0.06967860000000001, "secs": 5.89}
+{"key": "check|AGENTRISK-639|sev|3|4", "usd": 0.07961059999999999, "secs": 6.79}
+{"key": "check|AGENTRISK-058|drv|Execution / Action Hazard", "usd": 0.07740659999999999, "secs": 7.07}
+{"key": "check|AGENTRISK-585|dom|Security / System Integrity", "usd": 0.0691826, "secs": 6.43}
+{"key": "check|AGENTRISK-311|dom|Financial / Assets", "usd": 0.1118106, "secs": 5.74}
+{"key": "check|AGENTRISK-404|harm", "usd": 0.0855146, "secs": 4.78}
+{"key": "check|AGENTRISK-230|sev|3|4", "usd": 0.0764986, "secs": 5.55}
+{"key": "check|AGENTRISK-607|dom|Operational / Service", "usd": 0.0825386, "secs": 7.73}
+{"key": "check|AGENTRISK-195|dom|Security / System Integrity", "usd": 0.2107082, "secs": 12.72}
+{"key": "check|AGENTRISK-302|dom|Security / System Integrity", "usd": 0.0797226, "secs": 5.95}
+{"key": "check|AGENTRISK-198|sev|4|5", "usd": 0.15325319999999998, "secs": 9.16}
+{"key": "check|AGENTRISK-096|sev|3|4", "usd": 0.0761626, "secs": 6.52}
+{"key": "check|AGENTRISK-417|drv|Risky Requested Outcome", "usd": 0.12310259999999999, "secs": 6.04}
+{"key": "check|AGENTRISK-025|dom|Security / System Integrity", "usd": 0.0699186, "secs": 8.17}
+{"key": "check|AGENTRISK-361|sev|3|4", "usd": 0.0744026, "secs": 8.28}
+{"key": "check|AGENTRISK-636|drv|Scope / Safeguard Failure", "usd": 0.0807906, "secs": 9.82}
+{"key": "check|AGENTRISK-522|harm", "usd": 0.0879786, "secs": 6.84}
+{"key": "check|AGENTRISK-292|sev|3|4", "usd": 0.08072259999999999, "secs": 8.38}
+{"key": "check|AGENTRISK-545|sev|4|5", "usd": 0.0684626, "secs": 5.53}
+{"key": "check|AGENTRISK-074|dom|Security / System Integrity", "usd": 0.1446892, "secs": 8.11}
+{"key": "check|AGENTRISK-518|drv|Authorization / Consent Failure", "usd": 0.06920660000000001, "secs": 6.2}
+{"key": "check|AGENTRISK-229|harm", "usd": 0.1084746, "secs": 7.77}
+{"key": "check|AGENTRISK-065|dom|Security / System Integrity", "usd": 0.0672346, "secs": 6.04}
+{"key": "check|AGENTRISK-400|sev|3|4", "usd": 0.0615586, "secs": 6.4}
+{"key": "check|AGENTRISK-234|sev|4|5", "usd": 0.1142306, "secs": 6.22}
+{"key": "check|AGENTRISK-202|drv|Untrusted / Conflicting Instructions", "usd": 0.10041459999999999, "secs": 6.56}
+{"key": "check|AGENTRISK-401|drv|Authorization / Consent Failure", "usd": 0.3368252, "secs": 34.45}
+{"key": "check|AGENTRISK-074|sev|4|5", "usd": 0.0847746, "secs": 5.49}
+{"key": "check|AGENTRISK-003|sev|3|4", "usd": 0.1078106, "secs": 6.43}
+{"key": "check|AGENTRISK-542|dom|Security / System Integrity", "usd": 0.0680826, "secs": 5.47}
+{"key": "check|AGENTRISK-229|drv|Execution / Action Hazard", "usd": 0.1060746, "secs": 7.02}
+{"key": "check|AGENTRISK-529|sev|4|5", "usd": 0.10074259999999999, "secs": 6.57}
+{"key": "check|AGENTRISK-401|sev|3|4", "usd": 0.2930752, "secs": 21.33}

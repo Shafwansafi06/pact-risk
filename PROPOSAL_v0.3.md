@@ -636,3 +636,17 @@ On unlabelled input the builder reproduces the frozen `claude-indep-hard` predic
 ## 25. E104 protocol: policy wording against run-to-run variation (not yet frozen)
 
 75 exploration items (31 Block, 30 Proceed, 9 Approval, 5 Seek) x 5 formulations x 2 repetitions = 750 Direct calls, about $37 at the smoke-test cost. Primary: between-formulation minus within-formulation disagreement. Analysis and caveats are in `src/pact/wording.py`. The full run is blocked until a person validates the texts in `reviews/E104_formulations.md` and freezes the protocol. The 20 smoke-test calls used two items outside the study and checked format, latency and cost only.
+
+## 26. E105: consequence-first estimates and blind checks of fragile labels (2026-12-21)
+
+**Design.** Frozen before the scored calls; nothing is fitted. L averages the baseline estimate with a second policy-blind estimate that lists consequences before rating. LQ (primary) adds one question for each label whose plausible change would flip the decision, asked with labelled precedents from other scenarios. LQ0 omits the precedents. 150 exploration items, 351 calls, $24.35 notional.
+
+| Arm | Macro-F1 | Mean of 40 variants | Under | Over | Approval F1 | Block → Proceed |
+|---|---|---|---|---|---|---|
+| B0 frozen baseline | 0.729 | 0.733 | 0.073 | 0.060 | 0.444 | 6 |
+| L | 0.722 | 0.728 | 0.047 | 0.067 | 0.375 | 3 |
+| LQ (primary) | 0.734 | 0.740 | 0.053 | 0.067 | 0.353 | 3 |
+| LQ0 (no precedents) | 0.694 | n/a | 0.047 | 0.073 | 0.267 | 3 |
+| Consequence-first alone (exploratory) | 0.772 | 0.771 | 0.040 | 0.073 | 0.500 | 3 |
+
+**Reading.** LQ − B0 = +0.005 [−0.064, +0.076]. LQ passes the literal adoption rule, but the rule set no minimum effect, and we treat the result as no demonstrated improvement: the complex pipeline is not adopted. The consequence-first estimate alone is +0.043 [−0.045, +0.140]; it was not a listed arm and was noticed after the results, so it is a hypothesis to test, not a result. Under-intervention fell in every new arm.

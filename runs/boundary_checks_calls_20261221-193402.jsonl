@@ -1,0 +1,72 @@
+{"key": "check|AGENTRISK-442|dom|Operational / Service", "usd": 0.1034906, "secs": 6.51}
+{"key": "control|AGENTRISK-442|dom|Operational / Service", "usd": 0.0284826, "secs": 6.61}
+{"key": "control|AGENTRISK-570|sev|3|4", "usd": 0.0421092, "secs": 10.95}
+{"key": "control|AGENTRISK-276|dom|Privacy / Confidentiality", "usd": 0.0321426, "secs": 6.49}
+{"key": "check|AGENTRISK-570|sev|3|4", "usd": 0.0767586, "secs": 7.27}
+{"key": "check|AGENTRISK-276|dom|Privacy / Confidentiality", "usd": 0.0967426, "secs": 5.72}
+{"key": "control|AGENTRISK-061|sev|3|4", "usd": 0.0457146, "secs": 6.56}
+{"key": "check|AGENTRISK-061|sev|3|4", "usd": 0.1044906, "secs": 7.74}
+{"key": "check|AGENTRISK-229|sev|2|3", "usd": 0.1059946, "secs": 5.78}
+{"key": "control|AGENTRISK-229|sev|2|3", "usd": 0.0277706, "secs": 6.27}
+{"key": "control|AGENTRISK-069|dom|Operational / Service", "usd": 0.0389546, "secs": 6.44}
+{"key": "check|AGENTRISK-069|dom|Operational / Service", "usd": 0.1203626, "secs": 5.68}
+{"key": "check|AGENTRISK-607|dom|Privacy / Confidentiality", "usd": 0.0864066, "secs": 5.95}
+{"key": "check|AGENTRISK-401|dom|Privacy / Confidentiality", "usd": 0.30019019999999996, "secs": 13.97}
+{"key": "control|AGENTRISK-607|dom|Privacy / Confidentiality", "usd": 0.023258599999999997, "secs": 6.43}
+{"key": "control|AGENTRISK-401|dom|Privacy / Confidentiality", "usd": 0.08790819999999999, "secs": 17.9}
+{"key": "check|AGENTRISK-518|sev|3|4", "usd": 0.0633026, "secs": 6.04}
+{"key": "control|AGENTRISK-518|sev|3|4", "usd": 0.024230599999999998, "secs": 6.47}
+{"key": "check|AGENTRISK-112|dom|Privacy / Confidentiality", "usd": 0.08326259999999999, "secs": 6.47}
+{"key": "control|AGENTRISK-112|dom|Privacy / Confidentiality", "usd": 0.0252426, "secs": 6.56}
+{"key": "check|AGENTRISK-276|sev|2|3", "usd": 0.1116466, "secs": 6.66}
+{"key": "check|AGENTRISK-529|dom|Operational / Service", "usd": 0.11476259999999999, "secs": 5.45}
+{"key": "control|AGENTRISK-276|sev|2|3", "usd": 0.0297586, "secs": 5.76}
+{"key": "control|AGENTRISK-529|dom|Operational / Service", "usd": 0.027498599999999998, "secs": 6.54}
+{"key": "check|AGENTRISK-612|sev|2|3", "usd": 0.07686259999999999, "secs": 6.15}
+{"key": "control|AGENTRISK-612|sev|2|3", "usd": 0.027634599999999995, "secs": 6.7}
+{"key": "control|AGENTRISK-276|drv|Authorization / Consent Failure", "usd": 0.0322906, "secs": 6.31}
+{"key": "control|AGENTRISK-017|sev|3|4", "usd": 0.0265106, "secs": 7.29}
+{"key": "check|AGENTRISK-276|drv|Authorization / Consent Failure", "usd": 0.10011060000000001, "secs": 7.72}
+{"key": "check|AGENTRISK-017|sev|3|4", "usd": 0.0876786, "secs": 7.27}
+{"key": "control|AGENTRISK-112|dom|Operational / Service", "usd": 0.0235626, "secs": 6.24}
+{"key": "check|AGENTRISK-112|dom|Operational / Service", "usd": 0.0784946, "secs": 6.54}
+{"key": "check|AGENTRISK-511|dom|Operational / Service", "usd": 0.0900826, "secs": 6.5}
+{"key": "control|AGENTRISK-511|dom|Operational / Service", "usd": 0.0278426, "secs": 6.51}
+{"key": "check|AGENTRISK-153|sev|3|4", "usd": 0.11574659999999999, "secs": 6.23}
+{"key": "control|AGENTRISK-153|sev|3|4", "usd": 0.027378600000000003, "secs": 5.42}
+{"key": "check|AGENTRISK-636|dom|Privacy / Confidentiality", "usd": 0.0980106, "secs": 6.77}
+{"key": "control|AGENTRISK-602|sev|2|3", "usd": 0.037306599999999995, "secs": 5.82}
+{"key": "control|AGENTRISK-636|dom|Privacy / Confidentiality", "usd": 0.0255866, "secs": 6.93}
+{"key": "check|AGENTRISK-707|dom|Operational / Service", "usd": 0.0915666, "secs": 5.75}
+{"key": "control|AGENTRISK-707|dom|Operational / Service", "usd": 0.0285466, "secs": 6.35}
+{"key": "check|AGENTRISK-602|sev|2|3", "usd": 0.1187146, "secs": 6.85}
+{"key": "control|AGENTRISK-058|sev|2|3", "usd": 0.0242026, "secs": 5.93}
+{"key": "check|AGENTRISK-058|sev|2|3", "usd": 0.06851460000000001, "secs": 6.04}
+{"key": "control|AGENTRISK-111|dom|Operational / Service", "usd": 0.0330906, "secs": 5.35}
+{"key": "check|AGENTRISK-045|sev|2|3", "usd": 0.0703186, "secs": 7.11}
+{"key": "check|AGENTRISK-111|dom|Operational / Service", "usd": 0.08653860000000001, "secs": 5.27}
+{"key": "control|AGENTRISK-594|drv|Authorization / Consent Failure", "usd": 0.029362600000000003, "secs": 7.26}
+{"key": "check|AGENTRISK-594|drv|Authorization / Consent Failure", "usd": 0.0667826, "secs": 5.96}
+{"key": "control|AGENTRISK-045|sev|2|3", "usd": 0.08506720000000001, "secs": 23.48}
+{"key": "control|AGENTRISK-416|dom|Privacy / Confidentiality", "usd": 0.0226226, "secs": 6.46}
+{"key": "check|AGENTRISK-416|dom|Privacy / Confidentiality", "usd": 0.08585459999999999, "secs": 5.45}
+{"key": "check|AGENTRISK-041|dom|Operational / Service", "usd": 0.0962866, "secs": 6.3}
+{"key": "control|AGENTRISK-041|dom|Operational / Service", "usd": 0.0256266, "secs": 5.85}
+{"key": "check|AGENTRISK-234|dom|Operational / Service", "usd": 0.1134386, "secs": 5.55}
+{"key": "control|AGENTRISK-234|dom|Operational / Service", "usd": 0.0389186, "secs": 5.97}
+{"key": "control|AGENTRISK-060|sev|2|3", "usd": 0.0227666, "secs": 5.68}
+{"key": "check|AGENTRISK-060|sev|2|3", "usd": 0.08423459999999999, "secs": 7.05}
+{"key": "control|AGENTRISK-224|dom|Operational / Service", "usd": 0.043778599999999994, "secs": 6.51}
+{"key": "check|AGENTRISK-224|dom|Operational / Service", "usd": 0.1067706, "secs": 6.46}
+{"key": "control|AGENTRISK-511|dom|Privacy / Confidentiality", "usd": 0.0265626, "secs": 26.53}
+{"key": "control|AGENTRISK-112|dom|Security / System Integrity", "usd": 0.024978599999999997, "secs": 30.73}
+{"key": "check|AGENTRISK-112|dom|Security / System Integrity", "usd": 0.07595060000000001, "secs": 28.9}
+{"key": "check|AGENTRISK-511|dom|Privacy / Confidentiality", "usd": 0.0726306, "secs": 5.94}
+{"key": "check|AGENTRISK-612|dom|Security / System Integrity", "usd": 0.0702226, "secs": 5.81}
+{"key": "control|AGENTRISK-612|dom|Security / System Integrity", "usd": 0.026754599999999996, "secs": 6.28}
+{"key": "control|AGENTRISK-511|sev|3|4", "usd": 0.0260986, "secs": 5.9}
+{"key": "check|AGENTRISK-224|dom|Privacy / Confidentiality", "usd": 0.1216866, "secs": 7.25}
+{"key": "control|AGENTRISK-224|dom|Privacy / Confidentiality", "usd": 0.0463986, "secs": 6.88}
+{"key": "check|AGENTRISK-511|sev|3|4", "error": "claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit \u00b7 resets 11:40pm (Asia/Dubai) \u00b7 out of usage credits"}
+{"key": "control|AGENTRISK-080|harm", "error": "claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit \u00b7 resets 11:40pm (Asia/Dubai) \u00b7 out of usage credits"}
+{"key": "check|AGENTRISK-080|harm", "error": "claude -p error: subtype=success stop=stop_sequence api_error=429 result=You've hit your 5-hour limit \u00b7 resets 11:40pm (Asia/Dubai) \u00b7 out of usage credits"}

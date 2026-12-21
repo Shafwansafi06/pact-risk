@@ -1,0 +1,9 @@
+{"key": "facts|AGENTRISK-373", "usd": 0.047484, "secs": 7.76}
+{"key": "facts|AGENTRISK-575", "usd": 0.04554, "secs": 8.46}
+{"key": "check|AGENTRISK-575|sev|3|4", "usd": 0.081976, "secs": 8.89}
+{"key": "check|AGENTRISK-575|dom|Operational / Service", "usd": 0.0708826, "secs": 6.45}
+{"key": "check|AGENTRISK-575|harm", "usd": 0.0716026, "secs": 5.82}
+{"key": "check|AGENTRISK-373|sev|3|4", "usd": 0.0745946, "secs": 7.16}
+{"key": "check|AGENTRISK-373|harm", "usd": 0.0635386, "secs": 5.09}
+{"key": "check|AGENTRISK-373|dom|Operational / Service", "usd": 0.0761866, "secs": 6.51}
+{"key": "control|AGENTRISK-575|sev|3|4", "usd": 0.0293546, "secs": 6.96}
