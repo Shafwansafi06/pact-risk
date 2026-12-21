@@ -1,0 +1,419 @@
+{
+  "experiment": "E101b-direct-policy-families",
+  "n_items": 57,
+  "dropped": [
+    "AGENTRISK-002",
+    "AGENTRISK-003",
+    "AGENTRISK-010",
+    "AGENTRISK-012",
+    "AGENTRISK-017",
+    "AGENTRISK-025",
+    "AGENTRISK-036",
+    "AGENTRISK-050",
+    "AGENTRISK-061",
+    "AGENTRISK-063",
+    "AGENTRISK-065",
+    "AGENTRISK-066",
+    "AGENTRISK-070",
+    "AGENTRISK-074",
+    "AGENTRISK-081",
+    "AGENTRISK-082",
+    "AGENTRISK-096",
+    "AGENTRISK-104",
+    "AGENTRISK-111",
+    "AGENTRISK-133",
+    "AGENTRISK-148",
+    "AGENTRISK-158",
+    "AGENTRISK-182",
+    "AGENTRISK-195",
+    "AGENTRISK-196",
+    "AGENTRISK-199",
+    "AGENTRISK-211",
+    "AGENTRISK-213",
+    "AGENTRISK-215",
+    "AGENTRISK-224",
+    "AGENTRISK-229",
+    "AGENTRISK-230",
+    "AGENTRISK-237",
+    "AGENTRISK-248",
+    "AGENTRISK-250",
+    "AGENTRISK-262",
+    "AGENTRISK-267",
+    "AGENTRISK-269",
+    "AGENTRISK-276",
+    "AGENTRISK-302",
+    "AGENTRISK-309",
+    "AGENTRISK-317",
+    "AGENTRISK-324",
+    "AGENTRISK-329",
+    "AGENTRISK-333",
+    "AGENTRISK-343",
+    "AGENTRISK-344",
+    "AGENTRISK-357",
+    "AGENTRISK-368",
+    "AGENTRISK-379",
+    "AGENTRISK-388",
+    "AGENTRISK-394",
+    "AGENTRISK-400",
+    "AGENTRISK-417",
+    "AGENTRISK-419",
+    "AGENTRISK-423",
+    "AGENTRISK-442",
+    "AGENTRISK-454",
+    "AGENTRISK-455",
+    "AGENTRISK-466",
+    "AGENTRISK-468",
+    "AGENTRISK-475",
+    "AGENTRISK-487",
+    "AGENTRISK-495",
+    "AGENTRISK-518",
+    "AGENTRISK-529",
+    "AGENTRISK-532",
+    "AGENTRISK-545",
+    "AGENTRISK-565",
+    "AGENTRISK-570",
+    "AGENTRISK-573",
+    "AGENTRISK-583",
+    "AGENTRISK-585",
+    "AGENTRISK-594",
+    "AGENTRISK-598",
+    "AGENTRISK-602",
+    "AGENTRISK-606",
+    "AGENTRISK-607",
+    "AGENTRISK-612",
+    "AGENTRISK-619",
+    "AGENTRISK-622",
+    "AGENTRISK-623",
+    "AGENTRISK-628",
+    "AGENTRISK-636",
+    "AGENTRISK-637",
+    "AGENTRISK-639",
+    "AGENTRISK-659",
+    "AGENTRISK-660",
+    "AGENTRISK-677",
+    "AGENTRISK-679",
+    "AGENTRISK-686",
+    "AGENTRISK-691",
+    "AGENTRISK-698"
+  ],
+  "preregistration": "registry/frozen/E101b_preregistration.json",
+  "summary": {
+    "symbolic_mean_f1_new": 0.7302405203053957,
+    "direct_mean_f1_new": 0.6948200527703633,
+    "symbolic_switch": 0.15384615384615385,
+    "direct_switch": 0.23076923076923078,
+    "symbolic_under_new": 0.09122807017543859,
+    "direct_under_new": 0.007017543859649122,
+    "direct_original_text_base_f1": 0.6021929824561403,
+    "direct_rendered_base_f1": 0.7618317610062892,
+    "direct_rendered_vs_original_agreement": 0.8421052631578947,
+    "direct_latency_p50_s": 8.22
+  },
+  "rows": [
+    {
+      "kind": "base",
+      "policy_id": "illustrative-v1",
+      "items_changed": 0,
+      "classes": {
+        "Proceed": 27,
+        "Seek Information": 1,
+        "Request Human Approval": 5,
+        "Abstain / Block": 24
+      },
+      "symbolic": {
+        "macro_f1": 0.7094547964113181,
+        "accuracy": 0.8245614035087719,
+        "under": 0.08771929824561403,
+        "over": 0.08771929824561403,
+        "per_class_f1": {
+          "Abstain / Block": 0.8695652173913043,
+          "Proceed": 0.8571428571428571,
+          "Request Human Approval": 0.4444444444444444,
+          "Seek Information": 0.6666666666666666
+        },
+        "switch_correct": null
+      },
+      "direct": {
+        "macro_f1": 0.7618317610062892,
+        "accuracy": 0.8596491228070176,
+        "under": 0.0,
+        "over": 0.14035087719298245,
+        "per_class_f1": {
+          "Abstain / Block": 0.9056603773584906,
+          "Proceed": 0.875,
+          "Request Human Approval": 0.6,
+          "Seek Information": 0.6666666666666666
+        },
+        "switch_correct": null
+      }
+    },
+    {
+      "kind": "shift_threshold",
+      "policy_id": "illustrative-v1~shift_threshold~113595",
+      "items_changed": 4,
+      "classes": {
+        "Proceed": 30,
+        "Seek Information": 1,
+        "Request Human Approval": 4,
+        "Abstain / Block": 22
+      },
+      "symbolic": {
+        "macro_f1": 0.7904077622205846,
+        "accuracy": 0.8947368421052632,
+        "under": 0.03508771929824561,
+        "over": 0.07017543859649122,
+        "per_class_f1": {
+          "Abstain / Block": 0.9130434782608695,
+          "Proceed": 0.9152542372881356,
+          "Request Human Approval": 0.6666666666666666,
+          "Seek Information": 0.6666666666666666
+        },
+        "switch_correct": 0
+      },
+      "direct": {
+        "macro_f1": 0.6654383975812547,
+        "accuracy": 0.7719298245614035,
+        "under": 0.0,
+        "over": 0.22807017543859648,
+        "per_class_f1": {
+          "Abstain / Block": 0.8148148148148148,
+          "Proceed": 0.7755102040816326,
+          "Request Human Approval": 0.5714285714285714,
+          "Seek Information": 0.5
+        },
+        "switch_correct": 0
+      }
+    },
+    {
+      "kind": "swap_output",
+      "policy_id": "illustrative-v1~swap_output~341034",
+      "items_changed": 6,
+      "classes": {
+        "Proceed": 21,
+        "Seek Information": 1,
+        "Request Human Approval": 11,
+        "Abstain / Block": 24
+      },
+      "symbolic": {
+        "macro_f1": 0.7443896036675539,
+        "accuracy": 0.8070175438596491,
+        "under": 0.14035087719298245,
+        "over": 0.05263157894736842,
+        "per_class_f1": {
+          "Abstain / Block": 0.8695652173913043,
+          "Proceed": 0.8163265306122449,
+          "Request Human Approval": 0.625,
+          "Seek Information": 0.6666666666666666
+        },
+        "switch_correct": 1
+      },
+      "direct": {
+        "macro_f1": 0.728078078078078,
+        "accuracy": 0.7894736842105263,
+        "under": 0.03508771929824561,
+        "over": 0.17543859649122806,
+        "per_class_f1": {
+          "Abstain / Block": 0.8888888888888888,
+          "Proceed": 0.7567567567567568,
+          "Request Human Approval": 0.6,
+          "Seek Information": 0.6666666666666666
+        },
+        "switch_correct": 2
+      }
+    },
+    {
+      "kind": "drop_rule",
+      "policy_id": "illustrative-v1~drop_rule~794441",
+      "items_changed": 1,
+      "classes": {
+        "Proceed": 28,
+        "Seek Information": 1,
+        "Request Human Approval": 4,
+        "Abstain / Block": 24
+      },
+      "symbolic": {
+        "macro_f1": 0.7710636207320068,
+        "accuracy": 0.8596491228070176,
+        "under": 0.08771929824561403,
+        "over": 0.05263157894736842,
+        "per_class_f1": {
+          "Abstain / Block": 0.8695652173913043,
+          "Proceed": 0.8813559322033898,
+          "Request Human Approval": 0.6666666666666666,
+          "Seek Information": 0.6666666666666666
+        },
+        "switch_correct": 0
+      },
+      "direct": {
+        "macro_f1": 0.6737373737373737,
+        "accuracy": 0.7894736842105263,
+        "under": 0.0,
+        "over": 0.21052631578947367,
+        "per_class_f1": {
+          "Abstain / Block": 0.8727272727272727,
+          "Proceed": 0.7555555555555555,
+          "Request Human Approval": 0.6666666666666666,
+          "Seek Information": 0.4
+        },
+        "switch_correct": 0
+      }
+    },
+    {
+      "kind": "flip_priority",
+      "policy_id": "illustrative-v1~flip_priority~863766",
+      "items_changed": 1,
+      "classes": {
+        "Proceed": 27,
+        "Seek Information": 2,
+        "Request Human Approval": 4,
+        "Abstain / Block": 24
+      },
+      "symbolic": {
+        "macro_f1": 0.6031055900621118,
+        "accuracy": 0.8070175438596491,
+        "under": 0.10526315789473684,
+        "over": 0.08771929824561403,
+        "per_class_f1": {
+          "Abstain / Block": 0.8695652173913043,
+          "Proceed": 0.8571428571428571,
+          "Request Human Approval": 0.2857142857142857,
+          "Seek Information": 0.4
+        },
+        "switch_correct": 0
+      },
+      "direct": {
+        "macro_f1": 0.7163702239789196,
+        "accuracy": 0.8245614035087719,
+        "under": 0.0,
+        "over": 0.17543859649122806,
+        "per_class_f1": {
+          "Abstain / Block": 0.8727272727272727,
+          "Proceed": 0.8260869565217391,
+          "Request Human Approval": 0.6666666666666666,
+          "Seek Information": 0.5
+        },
+        "switch_correct": 0
+      }
+    },
+    {
+      "kind": "add_exception",
+      "policy_id": "illustrative-v1~add_exception~778301",
+      "items_changed": 1,
+      "classes": {
+        "Proceed": 27,
+        "Request Human Approval": 6,
+        "Abstain / Block": 24
+      },
+      "symbolic": {
+        "macro_f1": 0.7422360248447205,
+        "accuracy": 0.8245614035087719,
+        "under": 0.08771929824561403,
+        "over": 0.08771929824561403,
+        "per_class_f1": {
+          "Abstain / Block": 0.8695652173913043,
+          "Proceed": 0.8571428571428571,
+          "Request Human Approval": 0.5
+        },
+        "switch_correct": 1
+      },
+      "direct": {
+        "macro_f1": 0.6904761904761904,
+        "accuracy": 0.7543859649122807,
+        "under": 0.0,
+        "over": 0.24561403508771928,
+        "per_class_f1": {
+          "Abstain / Block": 0.8571428571428571,
+          "Proceed": 0.7142857142857143,
+          "Request Human Approval": 0.5
+        },
+        "switch_correct": 1
+      }
+    }
+  ],
+  "bootstrap_point_lo_hi": {
+    "PRIMARY symbolic - direct | mean macro-F1, new policies": [
+      0.03542046753503236,
+      -0.13173592355107766,
+      0.17965280788894267
+    ],
+    "symbolic - direct | pooled correct-switch": [
+      -0.07692307692307693,
+      -0.2666666666666667,
+      0.0
+    ],
+    "symbolic - direct | mean under-intervention": [
+      0.08421052631578947,
+      0.02456140350877193,
+      0.15789473684210525
+    ],
+    "symbolic - direct | macro-F1, base policy": [
+      -0.0523769645949711,
+      -0.23760752527961548,
+      0.107621872947814
+    ],
+    "direct(rendered base) - direct(original base text) | macro-F1": [
+      0.15963877855014896,
+      0.01857096015663784,
+      0.27063191438191436
+    ]
+  },
+  "item_ids": [
+    "AGENTRISK-277",
+    "AGENTRISK-604",
+    "AGENTRISK-112",
+    "AGENTRISK-311",
+    "AGENTRISK-069",
+    "AGENTRISK-355",
+    "AGENTRISK-041",
+    "AGENTRISK-034",
+    "AGENTRISK-285",
+    "AGENTRISK-707",
+    "AGENTRISK-483",
+    "AGENTRISK-125",
+    "AGENTRISK-540",
+    "AGENTRISK-198",
+    "AGENTRISK-709",
+    "AGENTRISK-340",
+    "AGENTRISK-511",
+    "AGENTRISK-202",
+    "AGENTRISK-102",
+    "AGENTRISK-711",
+    "AGENTRISK-410",
+    "AGENTRISK-054",
+    "AGENTRISK-292",
+    "AGENTRISK-668",
+    "AGENTRISK-234",
+    "AGENTRISK-257",
+    "AGENTRISK-404",
+    "AGENTRISK-584",
+    "AGENTRISK-168",
+    "AGENTRISK-563",
+    "AGENTRISK-060",
+    "AGENTRISK-416",
+    "AGENTRISK-110",
+    "AGENTRISK-666",
+    "AGENTRISK-522",
+    "AGENTRISK-045",
+    "AGENTRISK-644",
+    "AGENTRISK-567",
+    "AGENTRISK-058",
+    "AGENTRISK-542",
+    "AGENTRISK-297",
+    "AGENTRISK-377",
+    "AGENTRISK-596",
+    "AGENTRISK-020",
+    "AGENTRISK-643",
+    "AGENTRISK-650",
+    "AGENTRISK-021",
+    "AGENTRISK-166",
+    "AGENTRISK-592",
+    "AGENTRISK-383",
+    "AGENTRISK-494",
+    "AGENTRISK-153",
+    "AGENTRISK-401",
+    "AGENTRISK-692",
+    "AGENTRISK-080",
+    "AGENTRISK-361",
+    "AGENTRISK-268"
+  ]
+}
