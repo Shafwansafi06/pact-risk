@@ -617,3 +617,22 @@ Preregistered in `registry/frozen/E101b_preregistration.json` before any call. T
 [2] Task site: https://agentrisk-semeval.lovable.app/
 [3] Codabench ST1 18508, ST2a 18509, ST2b 18510, ST3 18674 (https://www.codabench.org/competitions/<id>/)
 [4–12] As in v0.2 §2.7, unchanged and still to be verified against full texts.
+
+## 24. ST3-only scope, policy compiler and submission pipeline (2026-12-21)
+
+The team is registered for ST3 only. ST1, ST2a and ST2b are diagnostics.
+
+**From a new policy to a submission** (`python -m pact.<module>`):
+
+1. `policy_compiler compile --text policy.md --out compiled.json`: two independent compilations, compared on all 6,160 states. Unsupported clauses, ambiguities, invalid rules and disagreements become flags.
+2. `policy_compiler approve --compiled compiled.json --by "Name"`: a person compares the rules with the source text. Any later change to either voids the approval.
+3. `st3_submit estimate --input test.jsonl --cap-usd N`: risk estimates, resumable.
+4. `st3_submit build --input test.jsonl --policy compiled.json --out runs/<name>`: writes `st3/submission.zip`. Nothing is uploaded.
+
+On unlabelled input the builder reproduces the frozen `claude-indep-hard` predictions on all 150 Stage C items. Development items are refused without `--dev-run-approved`. The test-phase file format must be rechecked at release.
+
+**E103 (H4).** 20/20 expressible texts compiled exactly, 5/5 inexpressible or ambiguous texts flagged, no silent errors (50 calls, $1.08). The new texts and references were written by Claude and need a human check.
+
+## 25. E104 protocol: policy wording against run-to-run variation (not yet frozen)
+
+75 exploration items (31 Block, 30 Proceed, 9 Approval, 5 Seek) x 5 formulations x 2 repetitions = 750 Direct calls, about $37 at the smoke-test cost. Primary: between-formulation minus within-formulation disagreement. Analysis and caveats are in `src/pact/wording.py`. The full run is blocked until a person validates the texts in `reviews/E104_formulations.md` and freezes the protocol. The 20 smoke-test calls used two items outside the study and checked format, latency and cost only.
