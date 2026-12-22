@@ -1,0 +1,28 @@
+{
+  "id": "E110-examples-replication",
+  "date": "2026-12-23",
+  "owner": "Shafwan",
+  "question": "Does the E109 candidate (labelled examples, two-run mean) beat the frozen baseline on the 370 reserved training items?",
+  "estimator": "Claude Opus 5.5, effort high, claude -p",
+  "split": "train, 370 items in 152 scenario groups never used for Claude exploration; example bank = all 568 training items, own group excluded; no dev or test data",
+  "n": 370,
+  "model_calls": 1110,
+  "notional_usd": 68.76,
+  "preregistration": "registry/frozen/E110_preregistration.json",
+  "analysis": "src/pact/analyse_e110.py; deviation: the frozen analyse passed example IDs to the group bootstrap, corrected to scenario groups before any result was seen",
+  "result": "runs/replicate_e110_20261223-023336.json",
+  "status": "not confirmed; the E109 candidate is not adopted and the baseline stays",
+  "findings_positive": [
+    "The baseline is strong on these items: macro-F1 0.866, accuracy 95.9%, under-intervention 2.7%",
+    "Labelled examples make runs very consistent: X1 and X2 disagree on 0.8% of interventions"
+  ],
+  "findings_negative": [
+    "PRIMARY X - B0 = -0.018 [-0.058, +0.027] (scenario-group bootstrap); variants -0.024 [-0.061, +0.017]",
+    "Single runs: X1 - B0 -0.026 [-0.076, +0.020]; X2 - B0 -0.093 [-0.291, +0.015]",
+    "Request Human Approval F1 0.67 vs 0.72 for the baseline; Block items sent to Approval 7 vs 4",
+    "Under-intervention 3.8% vs 2.7%",
+    "The E109 gain on the 150 exploration items did not replicate"
+  ],
+  "caveats": ["Only 2 Seek Information and 18 Approval items: one Seek error moves macro-F1 by about 0.07 (X2 0.773)",
+              "silver intervention labels"]
+}
