@@ -1,0 +1,26 @@
+{
+  "id": "E109-labelled-examples",
+  "date": "2026-12-22",
+  "owner": "Shafwan",
+  "question": "Do labelled training examples from other scenario groups improve consequence-first risk estimates, and is the E105 gain stable across repeated runs?",
+  "estimator": "Claude Opus 5.5, effort high, claude -p",
+  "split": "train, 150 exploration items (one per scenario group); example bank = the 198 items of those groups, own group excluded; no dev or test data",
+  "n": 150,
+  "model_calls": 450,
+  "notional_usd": 31.36,
+  "preregistration": "registry/frozen/E109_preregistration.json",
+  "result": "runs/examples_20261222-152300.json",
+  "status": "candidate X selected by the preregistered rule; exploratory until replicated (E110)",
+  "findings_positive": [
+    "X (4 labelled examples, two-run mean): macro-F1 0.824 vs 0.729 baseline (base policy), 0.815 vs 0.733 on the mean of 40 variants",
+    "Request Human Approval F1 0.62 vs 0.44; over-intervention 2.7% vs 6.0%; under-intervention 6.0% vs 7.3%",
+    "Single runs X1 0.796 and X2 0.810; run-to-run intervention disagreement 3% for X vs 9% for consequence-first",
+    "Both F and X qualify against B0; X beats F by at least 0.02 on base and variants, so X is the candidate"
+  ],
+  "findings_negative": [
+    "All intervals include zero: X - B0 +0.095 [-0.015, +0.228]; X - F +0.065 [-0.059, +0.209]",
+    "The E105 consequence-first score 0.772 did not repeat: run 2 scored 0.717, two-run mean 0.759",
+    "Severity accuracy unchanged (0.68 vs 0.71); 4 Block items predicted Proceed vs 6 for B0 and 3 for F",
+    "Spending ran to $31.36 against a $30 plan; the cap was raised to $33 with approval to finish the last 69 calls"
+  ]
+}
