@@ -76,9 +76,14 @@ def _parse_levels(s: str) -> list[int]:
     return [int(x) for x in re.split(r", | or ", s)]
 
 
+_RULE_LIKE = re.compile(r"^\s*(?:\d+\s*[.):]|rule\s*\d+|[-*\u2022]\s)", re.I)
+
+
 def parse(text: str) -> dict:
+    """Inverse of ``render``. Fails loudly: a rule-like line it cannot read, no rules, no default, or a
+    priority policy with no priority line raises ValueError, instead of silently compiling to the default."""
     rules, prio, default, res = [], [], None, "priority"
-    for line in text.splitlines():
+    for n, line in enumerate(text.splitlines(), 1):
         m = re.match(r"^(\d+)\. If (.+): (.+)\.$", line)
         if m:
             when = {}
@@ -102,6 +107,14 @@ def parse(text: str) -> dict:
             res = "first_match"
         elif line.startswith("If no rule matches, "):
             default = line[len("If no rule matches, "):].rstrip(".")
+        elif _RULE_LIKE.match(line):
+            raise ValueError(f"line {n} looks like a rule but does not match the template: {line.strip()!r}")
+    if not rules:
+        raise ValueError("no rules found: refusing to compile a policy that would apply only its default")
+    if default is None:
+        raise ValueError("no 'If no rule matches, ...' line: the default is undefined")
+    if res == "priority" and not prio:
+        raise ValueError("no priority line: conflicts between matching rules are undefined")
     spec = {"policy_id": "parsed", "resolution": res, "default": default, "rules": rules}
     if res == "priority":
         spec["priority"] = prio

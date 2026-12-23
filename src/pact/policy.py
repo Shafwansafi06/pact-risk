@@ -147,6 +147,38 @@ class Policy:
         return {INTERVENTIONS[i] for i in set(self.table().tolist())}
 
 
+def lint(policy: Policy) -> list[str]:
+    """Checks for a policy that compiles but is probably not what its text says. Empty list = nothing suspicious.
+
+    These are warnings for the person approving a policy, except where the submission treats them as fatal
+    (see ``fatal_lint``): a compiled policy with no rules, or one that maps every risk state to one output.
+    """
+    flags, states, t = [], state_space(), policy.table()
+    if not policy.rules:
+        flags.append("no rules: every risk state gets the default " + repr(policy.default))
+    if len(set(t.tolist())) == 1:
+        flags.append(f"every one of the {len(states)} risk states maps to {INTERVENTIONS[int(t[0])]!r}")
+    for i, r in enumerate(policy.rules):
+        if not any(r.matches(*z) for z in states):
+            flags.append(f"rule {r.id} can never match (its conditions contradict each other or the 1-2 label limit)")
+            continue
+        if r.then == policy.default:
+            continue  # a rule that restates the default is redundant but harmless
+        rest = Policy(policy.policy_id, policy.rules[:i] + policy.rules[i + 1:], policy.default,
+                      policy.resolution, policy.priority, policy.source)
+        if (rest.table() == t).all():
+            flags.append(f"rule {r.id} ({r.then}) never changes the outcome: other rules always override it")
+    reach = policy.reachable_outputs()
+    for lab in policy.priority:
+        if lab not in reach and any(r.then == lab for r in policy.rules):
+            flags.append(f"output {lab!r} is used by a rule but no risk state produces it")
+    return flags
+
+
+def fatal_lint(policy: Policy) -> list[str]:
+    return [f for f in lint(policy) if f.startswith(("no rules", "every one of"))]
+
+
 def equivalence_report(p1: Policy, p2: Policy, max_examples: int = 5) -> dict:
     """Exhaustive semantic comparison over all 6,160 risk states."""
     t1, t2 = p1.table(), p2.table()
