@@ -1,0 +1,43 @@
+150 file ids == our Stage C 150: True | paired ids match: True
+150 overlap identical numbers in both files: 150 / 150
+invalid rows: [] 0
+coverage: {'examples': 568, 'e202_origin': 150, 'e203_new': 418, 'claude_paired_examples': 150}
+sources: Counter({'E203': 418, 'E202': 150})
+
+## all 568 (n=568, groups=302) gold: {'Proceed': 314, 'Request Human Approval': 31, 'Abstain / Block': 214, 'Seek Information': 9}
+  Claude F1 0.797 acc 0.933 under 0.042 over 0.025 errors  38 B->P 10 sevacc 0.80 domJ 0.89
+  GPT    F1 0.721 acc 0.919 under 0.023 over 0.058 errors  46 B->P 6 sevacc 0.73 domJ 0.86
+  Avg    F1 0.776 acc 0.935 under 0.023 over 0.042 errors  37 B->P 5 sevacc 0.77 domJ 0.88
+  GPT - Claude macro-F1 -0.076 [-0.176, -0.000]  (scenario-group bootstrap)
+  Avg - Claude macro-F1 -0.021 [-0.105, +0.043]  (scenario-group bootstrap)
+
+## Stage C 150 (n=150, groups=150) gold: {'Proceed': 70, 'Request Human Approval': 9, 'Abstain / Block': 66, 'Seek Information': 5}
+  Claude F1 0.729 acc 0.867 under 0.073 over 0.060 errors  20 B->P 6 sevacc 0.71 domJ 0.82
+  GPT    F1 0.729 acc 0.853 under 0.033 over 0.113 errors  22 B->P 3 sevacc 0.59 domJ 0.80
+  Avg    F1 0.724 acc 0.867 under 0.040 over 0.093 errors  20 B->P 3 sevacc 0.65 domJ 0.84
+  GPT - Claude macro-F1 +0.000 [-0.106, +0.117]  (scenario-group bootstrap)
+  Avg - Claude macro-F1 -0.005 [-0.099, +0.099]  (scenario-group bootstrap)
+
+## E110 370 (n=370, groups=152) gold: {'Proceed': 206, 'Abstain / Block': 144, 'Seek Information': 2, 'Request Human Approval': 18}
+  Claude F1 0.866 acc 0.959 under 0.027 over 0.014 errors  15 B->P 4 sevacc 0.84 domJ 0.92
+  GPT    F1 0.612 acc 0.949 under 0.016 over 0.035 errors  19 B->P 3 sevacc 0.79 domJ 0.88
+  Avg    F1 0.820 acc 0.962 under 0.014 over 0.024 errors  14 B->P 2 sevacc 0.82 domJ 0.90
+  GPT - Claude macro-F1 -0.254 [-0.374, -0.033]  (scenario-group bootstrap)
+  Avg - Claude macro-F1 -0.046 [-0.297, +0.101]  (scenario-group bootstrap)
+
+## siblings 48 (n=48, groups=45) gold: {'Proceed': 38, 'Request Human Approval': 4, 'Abstain / Block': 4, 'Seek Information': 2}
+  Claude F1 0.705 acc 0.938 under 0.062 over 0.000 errors   3 B->P 0 sevacc 0.81 domJ 0.89
+  GPT    F1 0.626 acc 0.896 under 0.042 over 0.062 errors   5 B->P 0 sevacc 0.73 domJ 0.85
+  Avg    F1 0.712 acc 0.938 under 0.042 over 0.021 errors   3 B->P 0 sevacc 0.75 domJ 0.88
+  GPT - Claude macro-F1 -0.079 [-0.181, +0.000]  (scenario-group bootstrap)
+  Avg - Claude macro-F1 +0.008 [-0.115, +0.167]  (scenario-group bootstrap)
+
+## Error overlap, all 568
+  Claude errors 38, GPT errors 46, both wrong 21, only Claude 17, only GPT 25
+  Average: fixes 13 Claude errors, introduces 12 new errors (net +1)
+  Claude Block->Proceed 10: GPT correct on 5, average correct on 5
+  Claude too-permissive 24: GPT correct on 13, average correct on 12
+  Approval/Seek items 40: Claude correct 25, GPT correct 17, average correct 22
+  Avg new errors: [(('Request Human Approval', 'Abstain / Block'), 6), (('Proceed', 'Request Human Approval'), 3), (('Proceed', 'Abstain / Block'), 2), (('Seek Information', 'Proceed'), 1)]
+  Avg fixed: [(('Abstain / Block', 'Proceed'), 5), (('Request Human Approval', 'Proceed'), 4), (('Abstain / Block', 'Request Human Approval'), 3), (('Proceed', 'Seek Information'), 1)]
+  Claude errors fixable by domains alone: 20; GPT domain set exactly gold on 7 of them (Claude: 0 by construction)
