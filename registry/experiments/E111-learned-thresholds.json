@@ -1,0 +1,22 @@
+{
+  "id": "E111-learned-thresholds",
+  "date": "2026-12-23",
+  "owner": "Shafwan",
+  "question": "Do a severity cut-off and per-domain biases, learned from training risk labels, improve ST3 by grouped cross-fitting?",
+  "estimator": "frozen Claude baseline estimates (claude-indep-hard), no new model calls",
+  "split": "train, all 568 items, 302 scenario groups; 5-fold GroupKFold x 5 repeats; no dev or test data",
+  "n": 568,
+  "model_calls": 0,
+  "preregistration": "registry/frozen/E111_preregistration.json",
+  "result": "runs/thresholds_e111_20261223-123325.json",
+  "status": "not adopted; the baseline decoder stays",
+  "findings_positive": [
+    "Severity accuracy rises from 0.805 to 0.821 (cross-fitted mean); the learned cut-off is 0.40 instead of the median"
+  ],
+  "findings_negative": [
+    "Macro-F1 falls on the base policy and on the mean of 40 variants (0.794 -> 0.767); under-intervention rises 4.2% -> 4.9%",
+    "Domain Jaccard unchanged (0.890); learned domain biases do not transfer across scenario groups",
+    "Repeat-0 paired bootstrap -0.042 [-0.111, +0.004]",
+    "Better risk-label accuracy did not translate into better interventions: the errors that matter sit at policy boundaries"
+  ]
+}
