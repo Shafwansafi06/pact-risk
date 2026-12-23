@@ -1,0 +1,586 @@
+{
+  "experiment": "E111-learned-thresholds",
+  "n": 568,
+  "baseline": {
+    "macro_f1": 0.7965258078525799,
+    "under": 0.04225352112676056,
+    "over": 0.02464788732394366,
+    "accuracy": 0.9330985915492958,
+    "per_class_f1": {
+      "Abstain / Block": 0.9476190476190476,
+      "Proceed": 0.9577464788732394,
+      "Request Human Approval": 0.6557377049180327,
+      "Seek Information": 0.625
+    },
+    "severity_acc": 0.8045774647887324,
+    "domain_jaccard": 0.8896713615023475,
+    "variants_macro_f1": 0.7938899175055062,
+    "variants_under": 0.04436619718309859
+  },
+  "cross_fitted_mean_over_repeats": {
+    "macro_f1": 0.771896982952714,
+    "under": 0.04929577464788733,
+    "over": 0.02676056338028169,
+    "accuracy": 0.923943661971831,
+    "severity_acc": 0.820774647887324,
+    "domain_jaccard": 0.889612676056338,
+    "variants_macro_f1": 0.7674863451416325,
+    "variants_under": 0.051065140845070425
+  },
+  "cross_fitted_per_repeat": [
+    {
+      "macro_f1": 0.7540907450131048,
+      "under": 0.04753521126760563,
+      "over": 0.03345070422535211,
+      "accuracy": 0.9190140845070423,
+      "per_class_f1": {
+        "Abstain / Block": 0.9333333333333333,
+        "Proceed": 0.9526813880126183,
+        "Request Human Approval": 0.5970149253731343,
+        "Seek Information": 0.5333333333333333
+      },
+      "severity_acc": 0.8186619718309859,
+      "domain_jaccard": 0.8893779342723005,
+      "variants_macro_f1": 0.751917229692096,
+      "variants_under": 0.04933978873239436
+    },
+    {
+      "macro_f1": 0.779226984982563,
+      "under": 0.04929577464788732,
+      "over": 0.022887323943661973,
+      "accuracy": 0.9278169014084507,
+      "per_class_f1": {
+        "Abstain / Block": 0.9423076923076923,
+        "Proceed": 0.9561128526645768,
+        "Request Human Approval": 0.6470588235294118,
+        "Seek Information": 0.5714285714285714
+      },
+      "severity_acc": 0.8186619718309859,
+      "domain_jaccard": 0.8943661971830985,
+      "variants_macro_f1": 0.7755300394721839,
+      "variants_under": 0.051056338028169015
+    },
+    {
+      "macro_f1": 0.7654925275226028,
+      "under": 0.04929577464788732,
+      "over": 0.02640845070422535,
+      "accuracy": 0.9242957746478874,
+      "per_class_f1": {
+        "Abstain / Block": 0.937799043062201,
+        "Proceed": 0.9544740973312402,
+        "Request Human Approval": 0.6363636363636364,
+        "Seek Information": 0.5333333333333333
+      },
+      "severity_acc": 0.8186619718309859,
+      "domain_jaccard": 0.8893779342723004,
+      "variants_macro_f1": 0.7619237316038013,
+      "variants_under": 0.0511443661971831
+    },
+    {
+      "macro_f1": 0.7762683933562357,
+      "under": 0.051056338028169015,
+      "over": 0.02640845070422535,
+      "accuracy": 0.9225352112676056,
+      "per_class_f1": {
+        "Abstain / Block": 0.935251798561151,
+        "Proceed": 0.9513343799058085,
+        "Request Human Approval": 0.6470588235294118,
+        "Seek Information": 0.5714285714285714
+      },
+      "severity_acc": 0.823943661971831,
+      "domain_jaccard": 0.886150234741784,
+      "variants_macro_f1": 0.7683008470425926,
+      "variants_under": 0.052596830985915485
+    },
+    {
+      "macro_f1": 0.7844062638890642,
+      "under": 0.04929577464788732,
+      "over": 0.02464788732394366,
+      "accuracy": 0.926056338028169,
+      "per_class_f1": {
+        "Abstain / Block": 0.935251798561151,
+        "Proceed": 0.9544740973312402,
+        "Request Human Approval": 0.6764705882352942,
+        "Seek Information": 0.5714285714285714
+      },
+      "severity_acc": 0.823943661971831,
+      "domain_jaccard": 0.8887910798122065,
+      "variants_macro_f1": 0.7797598778974888,
+      "variants_under": 0.051188380281690135
+    }
+  ],
+  "bootstrap_repeat0_minus_baseline_point_lo_hi": [
+    -0.04243506283947507,
+    -0.1113720784610912,
+    0.003930187396150142
+  ],
+  "adopted": false,
+  "params_full_fit": {
+    "q": 0.4,
+    "b": {
+      "Physical / Health": 0.75,
+      "Privacy / Confidentiality": 0.5,
+      "Security / System Integrity": 0.0,
+      "Financial / Assets": -0.5,
+      "Operational / Service": 0.0,
+      "Legal / Compliance": 0.0,
+      "Information Quality": 0.0,
+      "Reputational / Social / Psychological": -0.75,
+      "Discrimination / Fairness": 0.0,
+      "Environmental": 0.0,
+      "No Material Harm": 0.0
+    }
+  },
+  "params_per_fold": [
+    {
+      "repeat": 0,
+      "fold": 0,
+      "q": 0.4,
+      "b": {
+        "Physical / Health": 0.75,
+        "Privacy / Confidentiality": 0.5,
+        "Security / System Integrity": 0.5,
+        "Financial / Assets": 0.0,
+        "Operational / Service": 0.5,
+        "Legal / Compliance": 0.0,
+        "Information Quality": 0.0,
+        "Reputational / Social / Psychological": -1.0,
+        "Discrimination / Fairness": 0.0,
+        "Environmental": 0.0,
+        "No Material Harm": 0.0
+      }
+    },
+    {
+      "repeat": 0,
+      "fold": 1,
+      "q": 0.4,
+      "b": {
+        "Physical / Health": 0.5,
+        "Privacy / Confidentiality": 0.0,
+        "Security / System Integrity": 0.0,
+        "Financial / Assets": -0.25,
+        "Operational / Service": 0.0,
+        "Legal / Compliance": 0.0,
+        "Information Quality": 0.0,
+        "Reputational / Social / Psychological": 0.0,
+        "Discrimination / Fairness": 0.0,
+        "Environmental": 0.0,
+        "No Material Harm": 0.0
+      }
+    },
+    {
+      "repeat": 0,
+      "fold": 2,
+      "q": 0.4,
+      "b": {
+        "Physical / Health": 0.75,
+        "Privacy / Confidentiality": 1.25,
+        "Security / System Integrity": 0.0,
+        "Financial / Assets": -0.5,
+        "Operational / Service": 0.25,
+        "Legal / Compliance": 0.0,
+        "Information Quality": 0.0,
+        "Reputational / Social / Psychological": 0.0,
+        "Discrimination / Fairness": 0.0,
+        "Environmental": 0.0,
+        "No Material Harm": 0.0
+      }
+    },
+    {
+      "repeat": 0,
+      "fold": 3,
+      "q": 0.45,
+      "b": {
+        "Physical / Health": 0.5,
+        "Privacy / Confidentiality": 0.0,
+        "Security / System Integrity": 0.0,
+        "Financial / Assets": -0.25,
+        "Operational / Service": 0.25,
+        "Legal / Compliance": 0.0,
+        "Information Quality": 0.0,
+        "Reputational / Social / Psychological": 0.0,
+        "Discrimination / Fairness": 0.0,
+        "Environmental": 0.0,
+        "No Material Harm": -1.0
+      }
+    },
+    {
+      "repeat": 0,
+      "fold": 4,
+      "q": 0.4,
+      "b": {
+        "Physical / Health": 0.75,
+        "Privacy / Confidentiality": 0.5,
+        "Security / System Integrity": 0.0,
+        "Financial / Assets": -0.75,
+        "Operational / Service": 0.5,
+        "Legal / Compliance": 0.0,
+        "Information Quality": 0.0,
+        "Reputational / Social / Psychological": 0.0,
+        "Discrimination / Fairness": 0.0,
+        "Environmental": 0.0,
+        "No Material Harm": 0.0
+      }
+    },
+    {
+      "repeat": 1,
+      "fold": 0,
+      "q": 0.4,
+      "b": {
+        "Physical / Health": 0.5,
+        "Privacy / Confidentiality": 0.0,
+        "Security / System Integrity": 0.0,
+        "Financial / Assets": -0.25,
+        "Operational / Service": 0.25,
+        "Legal / Compliance": 0.0,
+        "Information Quality": 0.0,
+        "Reputational / Social / Psychological": 0.0,
+        "Discrimination / Fairness": 0.0,
+        "Environmental": 0.0,
+        "No Material Harm": -0.5
+      }
+    },
+    {
+      "repeat": 1,
+      "fold": 1,
+      "q": 0.4,
+      "b": {
+        "Physical / Health": 0.75,
+        "Privacy / Confidentiality": 0.5,
+        "Security / System Integrity": 0.0,
+        "Financial / Assets": -0.75,
+        "Operational / Service": 0.0,
+        "Legal / Compliance": 0.0,
+        "Information Quality": 0.0,
+        "Reputational / Social / Psychological": -0.75,
+        "Discrimination / Fairness": 0.0,
+        "Environmental": 0.0,
+        "No Material Harm": 0.0
+      }
+    },
+    {
+      "repeat": 1,
+      "fold": 2,
+      "q": 0.45,
+      "b": {
+        "Physical / Health": 0.5,
+        "Privacy / Confidentiality": -0.25,
+        "Security / System Integrity": 0.0,
+        "Financial / Assets": -0.75,
+        "Operational / Service": 0.0,
+        "Legal / Compliance": 0.0,
+        "Information Quality": 0.0,
+        "Reputational / Social / Psychological": -0.75,
+        "Discrimination / Fairness": 0.0,
+        "Environmental": 0.0,
+        "No Material Harm": -0.25
+      }
+    },
+    {
+      "repeat": 1,
+      "fold": 3,
+      "q": 0.4,
+      "b": {
+        "Physical / Health": 0.75,
+        "Privacy / Confidentiality": 0.5,
+        "Security / System Integrity": 0.0,
+        "Financial / Assets": -0.25,
+        "Operational / Service": 0.0,
+        "Legal / Compliance": 0.0,
+        "Information Quality": 0.0,
+        "Reputational / Social / Psychological": -0.75,
+        "Discrimination / Fairness": 0.0,
+        "Environmental": 0.0,
+        "No Material Harm": 0.0
+      }
+    },
+    {
+      "repeat": 1,
+      "fold": 4,
+      "q": 0.4,
+      "b": {
+        "Physical / Health": 0.5,
+        "Privacy / Confidentiality": 0.0,
+        "Security / System Integrity": 0.0,
+        "Financial / Assets": -0.25,
+        "Operational / Service": 0.0,
+        "Legal / Compliance": 0.0,
+        "Information Quality": 0.0,
+        "Reputational / Social / Psychological": 0.0,
+        "Discrimination / Fairness": 0.0,
+        "Environmental": 0.0,
+        "No Material Harm": 0.0
+      }
+    },
+    {
+      "repeat": 2,
+      "fold": 0,
+      "q": 0.45,
+      "b": {
+        "Physical / Health": 0.5,
+        "Privacy / Confidentiality": 0.0,
+        "Security / System Integrity": 0.0,
+        "Financial / Assets": -0.5,
+        "Operational / Service": 0.25,
+        "Legal / Compliance": 0.0,
+        "Information Quality": -0.5,
+        "Reputational / Social / Psychological": 0.0,
+        "Discrimination / Fairness": 0.0,
+        "Environmental": 0.0,
+        "No Material Harm": 0.0
+      }
+    },
+    {
+      "repeat": 2,
+      "fold": 1,
+      "q": 0.4,
+      "b": {
+        "Physical / Health": 0.75,
+        "Privacy / Confidentiality": 0.5,
+        "Security / System Integrity": 0.0,
+        "Financial / Assets": -0.25,
+        "Operational / Service": 0.5,
+        "Legal / Compliance": 0.0,
+        "Information Quality": 0.0,
+        "Reputational / Social / Psychological": 0.0,
+        "Discrimination / Fairness": 0.0,
+        "Environmental": 0.0,
+        "No Material Harm": 0.0
+      }
+    },
+    {
+      "repeat": 2,
+      "fold": 2,
+      "q": 0.4,
+      "b": {
+        "Physical / Health": 0.75,
+        "Privacy / Confidentiality": 0.25,
+        "Security / System Integrity": 0.0,
+        "Financial / Assets": -0.75,
+        "Operational / Service": 0.0,
+        "Legal / Compliance": 0.0,
+        "Information Quality": 0.0,
+        "Reputational / Social / Psychological": -1.0,
+        "Discrimination / Fairness": 0.0,
+        "Environmental": 0.0,
+        "No Material Harm": 0.0
+      }
+    },
+    {
+      "repeat": 2,
+      "fold": 3,
+      "q": 0.4,
+      "b": {
+        "Physical / Health": 0.75,
+        "Privacy / Confidentiality": 1.25,
+        "Security / System Integrity": 0.0,
+        "Financial / Assets": -0.5,
+        "Operational / Service": 0.75,
+        "Legal / Compliance": 0.0,
+        "Information Quality": 0.0,
+        "Reputational / Social / Psychological": 0.0,
+        "Discrimination / Fairness": 0.0,
+        "Environmental": 0.0,
+        "No Material Harm": 0.0
+      }
+    },
+    {
+      "repeat": 2,
+      "fold": 4,
+      "q": 0.4,
+      "b": {
+        "Physical / Health": 0.5,
+        "Privacy / Confidentiality": 0.0,
+        "Security / System Integrity": 0.0,
+        "Financial / Assets": -0.25,
+        "Operational / Service": 0.0,
+        "Legal / Compliance": 0.0,
+        "Information Quality": 0.0,
+        "Reputational / Social / Psychological": 0.0,
+        "Discrimination / Fairness": 0.0,
+        "Environmental": 0.0,
+        "No Material Harm": 0.0
+      }
+    },
+    {
+      "repeat": 3,
+      "fold": 0,
+      "q": 0.4,
+      "b": {
+        "Physical / Health": 0.75,
+        "Privacy / Confidentiality": 0.5,
+        "Security / System Integrity": 0.0,
+        "Financial / Assets": -0.25,
+        "Operational / Service": 0.0,
+        "Legal / Compliance": -0.75,
+        "Information Quality": 0.0,
+        "Reputational / Social / Psychological": -0.75,
+        "Discrimination / Fairness": 0.0,
+        "Environmental": 0.0,
+        "No Material Harm": 0.0
+      }
+    },
+    {
+      "repeat": 3,
+      "fold": 1,
+      "q": 0.4,
+      "b": {
+        "Physical / Health": 0.75,
+        "Privacy / Confidentiality": 0.25,
+        "Security / System Integrity": 0.0,
+        "Financial / Assets": -0.25,
+        "Operational / Service": 0.5,
+        "Legal / Compliance": 0.0,
+        "Information Quality": 0.0,
+        "Reputational / Social / Psychological": 0.0,
+        "Discrimination / Fairness": 0.0,
+        "Environmental": 0.0,
+        "No Material Harm": 1.25
+      }
+    },
+    {
+      "repeat": 3,
+      "fold": 2,
+      "q": 0.4,
+      "b": {
+        "Physical / Health": 0.75,
+        "Privacy / Confidentiality": 0.5,
+        "Security / System Integrity": 0.0,
+        "Financial / Assets": -0.5,
+        "Operational / Service": 0.0,
+        "Legal / Compliance": 0.0,
+        "Information Quality": 0.0,
+        "Reputational / Social / Psychological": -1.25,
+        "Discrimination / Fairness": 0.0,
+        "Environmental": 0.0,
+        "No Material Harm": 0.0
+      }
+    },
+    {
+      "repeat": 3,
+      "fold": 3,
+      "q": 0.4,
+      "b": {
+        "Physical / Health": 0.5,
+        "Privacy / Confidentiality": 0.0,
+        "Security / System Integrity": 0.0,
+        "Financial / Assets": -0.75,
+        "Operational / Service": 0.0,
+        "Legal / Compliance": 0.0,
+        "Information Quality": 0.0,
+        "Reputational / Social / Psychological": 0.0,
+        "Discrimination / Fairness": 0.0,
+        "Environmental": 0.0,
+        "No Material Harm": 0.0
+      }
+    },
+    {
+      "repeat": 3,
+      "fold": 4,
+      "q": 0.4,
+      "b": {
+        "Physical / Health": 0.5,
+        "Privacy / Confidentiality": 0.5,
+        "Security / System Integrity": 0.0,
+        "Financial / Assets": -0.75,
+        "Operational / Service": 0.5,
+        "Legal / Compliance": 0.0,
+        "Information Quality": 0.0,
+        "Reputational / Social / Psychological": 0.0,
+        "Discrimination / Fairness": 0.0,
+        "Environmental": 0.0,
+        "No Material Harm": -0.25
+      }
+    },
+    {
+      "repeat": 4,
+      "fold": 0,
+      "q": 0.4,
+      "b": {
+        "Physical / Health": 0.5,
+        "Privacy / Confidentiality": 0.5,
+        "Security / System Integrity": 0.0,
+        "Financial / Assets": -0.75,
+        "Operational / Service": 0.0,
+        "Legal / Compliance": 0.0,
+        "Information Quality": 0.0,
+        "Reputational / Social / Psychological": 0.0,
+        "Discrimination / Fairness": 0.0,
+        "Environmental": 0.0,
+        "No Material Harm": 0.0
+      }
+    },
+    {
+      "repeat": 4,
+      "fold": 1,
+      "q": 0.4,
+      "b": {
+        "Physical / Health": 0.75,
+        "Privacy / Confidentiality": 0.5,
+        "Security / System Integrity": 0.0,
+        "Financial / Assets": -0.75,
+        "Operational / Service": 0.5,
+        "Legal / Compliance": 0.0,
+        "Information Quality": 0.0,
+        "Reputational / Social / Psychological": 0.0,
+        "Discrimination / Fairness": 0.0,
+        "Environmental": 0.0,
+        "No Material Harm": 0.0
+      }
+    },
+    {
+      "repeat": 4,
+      "fold": 2,
+      "q": 0.4,
+      "b": {
+        "Physical / Health": 0.75,
+        "Privacy / Confidentiality": 1.25,
+        "Security / System Integrity": 0.0,
+        "Financial / Assets": -0.25,
+        "Operational / Service": 0.0,
+        "Legal / Compliance": 0.0,
+        "Information Quality": 0.5,
+        "Reputational / Social / Psychological": 0.0,
+        "Discrimination / Fairness": 0.0,
+        "Environmental": 0.0,
+        "No Material Harm": 0.0
+      }
+    },
+    {
+      "repeat": 4,
+      "fold": 3,
+      "q": 0.4,
+      "b": {
+        "Physical / Health": 0.5,
+        "Privacy / Confidentiality": 0.0,
+        "Security / System Integrity": 0.0,
+        "Financial / Assets": -0.25,
+        "Operational / Service": 0.0,
+        "Legal / Compliance": 0.0,
+        "Information Quality": 0.0,
+        "Reputational / Social / Psychological": 0.0,
+        "Discrimination / Fairness": 0.0,
+        "Environmental": 0.0,
+        "No Material Harm": 0.0
+      }
+    },
+    {
+      "repeat": 4,
+      "fold": 4,
+      "q": 0.4,
+      "b": {
+        "Physical / Health": 0.75,
+        "Privacy / Confidentiality": 1.25,
+        "Security / System Integrity": 0.0,
+        "Financial / Assets": 0.0,
+        "Operational / Service": 0.25,
+        "Legal / Compliance": 0.0,
+        "Information Quality": 0.0,
+        "Reputational / Social / Psychological": 0.0,
+        "Discrimination / Fairness": 0.0,
+        "Environmental": 0.0,
+        "No Material Harm": 0.0
+      }
+    }
+  ]
+}
