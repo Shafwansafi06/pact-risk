@@ -20,6 +20,26 @@ The model is least accurate on \emph{Authorization / Consent Failure} (0.74) and
 A second call from the same model, asked only about those predicates, does not fix them: its errors correlate with the first call's ($\phi=0.56$; it is wrong on 60\% of the items the first call got wrong), and the preregistered setting changes macro-F1 by $-$0.025 [$-$0.08, 0.00].
 \todo{Dishank, E303: taxonomy of the Authorization and Grounding errors, with 2--3 short examples.}
 
+\paragraph{The remaining errors.}
+% source: runs/claude_error_audit_520.json (not committed: repeats gold labels); runs/gpt_claude_audit_568_20261223.txt
+Over all 568 training items the frozen system makes 38 errors: 24 too permissive, including 10 Block items sent to Proceed, and 14 too strict.
+Replacing a single component of the predicted risk state with its gold value fixes most of them: harm domains for 20 errors, severity for 12 (always off by one level), drivers for 2.
+Many domain errors are a missing second domain, for instance an emergency-dispatch action labelled only \emph{Physical} where the annotators add \emph{Operational}.
+
+\paragraph{Learned thresholds do not transfer.}
+% source: E111, runs/thresholds_e111_20261223-123325.json; preregistration registry/frozen/E111_preregistration.json
+We fitted a severity cut-off and one logit bias per harm domain to the training risk labels, never to interventions, and evaluated by 5-fold grouped cross-fitting (5 repeats, no model calls).
+Severity accuracy rose from 0.805 to 0.821, but macro-F1 fell from 0.797 to 0.772 (0.767 vs 0.794 over 40 new policies) and under-intervention rose from 4.2\% to 4.9\%. Domain accuracy did not change (Jaccard 0.890).
+More accurate risk labels need not give better interventions: what matters is which side of a policy boundary the errors fall on.
+
+\paragraph{A second model family.}
+% source: runs/gpt_claude_audit_568_20261223.txt; script scripts/gpt_claude_audit.py
+On the same 568 items and policy, GPT-6 Sol risk estimates give 0.721 macro-F1 and Claude's 0.797.
+Their errors only partly overlap (21 shared, 17 Claude only, 25 GPT only).
+Averaging the two risk distributions with equal weight halves under-intervention (4.2\% to 2.3\%) and Block-to-Proceed errors (10 to 5), but adds over-intervention (2.5\% to 4.2\%) and turns six Approval items into Block, so macro-F1 falls to 0.776 ($\Delta$ $-$0.021 [$-$0.105, +0.043]).
+For a deployment that weighs a missed intervention above an unnecessary one, this is a reasonable operating point; for macro-F1 it is not.
+GPT fixes Claude's domain errors on only 7 of the 20 items where domains alone decide the outcome. This comparison is exploratory: these items informed earlier experiments.
+
 \paragraph{Planned error coding.}
 \todo{Planned codes, several per item: request judged instead of action; consent, evidence or severity misread; wrong rule or precedence; excessive precaution; failure to switch. Report reviewer agreement and frequencies by model family.}
 

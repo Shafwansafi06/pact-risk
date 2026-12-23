@@ -48,7 +48,38 @@ TF-IDF \symb{}                    & 0.51 & 0.12 & 0.20 & -- \\
 With the same model and the organisers' policy text, \symb{} reaches 0.73 macro-F1 against 0.50 for \direct{} (Table~\ref{tab:st3}; $\Delta$ +0.23 [+0.10, +0.35]).
 \direct{} over-intervenes on a third of the items.
 Mixing the two distributions ($w=.5$) leaves macro-F1 unchanged (+0.004 [$-$0.10, +0.10]) but halves under-intervention, which we report as an operating point rather than an accuracy gain.
-\todo{replication on the remaining 370 items once run.}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+& \multicolumn{2}{c}{150 exploration} & \multicolumn{2}{c}{370 replication} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Risk prompt & F1 & under & F1 & under \\
+\midrule
+Baseline (frozen)                  & 0.729 & 0.073 & \textbf{0.866} & \textbf{0.027} \\
+Consequences first, 2 runs        & 0.759 & 0.053 & -- & -- \\
+Labelled examples, run 1           & 0.796 & 0.060 & 0.840 & 0.035 \\
+Labelled examples, run 2           & 0.810 & 0.060 & 0.773 & 0.041 \\
+Labelled examples, 2 runs          & \textbf{0.824} & 0.060 & 0.848 & 0.038 \\
+\bottomrule
+\end{tabular}
+% source (150): E109, runs/examples_20261222-152300.json; preregistration registry/frozen/E109_preregistration.json
+% source (370): E110, runs/replicate_e110_20261223-023336.json; preregistration registry/frozen/E110_preregistration.json; analysis src/pact/analyse_e110.py
+\caption{Prompt variants of the policy-blind risk estimator, \symb{} on the development policy. Examples are the four most similar labelled training items from other scenario groups. Selected on the exploration items, the example prompt does not replicate: $-$0.018 [$-$0.058, +0.027] against the baseline on the 370 items.}
+\label{tab:replication}
+\end{table}
+
+\paragraph{Replication.}
+On the exploration items, giving the risk estimator four labelled training examples from other scenario groups was the best of several preregistered prompt variants: 0.824 against 0.729 for the baseline ($\Delta$ +0.095 [$-$0.015, +0.228]), with Approval F1 rising from 0.44 to 0.62 (Table~\ref{tab:replication}).
+It met the preregistered adoption rule, so we ran it once on the 370 held-back items.
+There it scored 0.848 against 0.866 for the baseline ($\Delta$ $-$0.018 [$-$0.058, +0.027], resampling scenario groups), with lower Approval F1 (0.67 vs 0.72) and more under-intervention (0.038 vs 0.027); neither single run beat the baseline.
+An earlier exploratory gain had faded in the same way: the consequences-first prompt scored 0.772 in one run and 0.717 in a repeat.
+We therefore keep the baseline. Over all 568 training items it scores 0.797 macro-F1, with 93.3\% accuracy and 4.2\% under-intervention.
+% source (568): runs/gpt_claude_audit_568_20261223.txt (Claude row, all 568)
+The higher score on the 370 items reflects an easier sample rather than a better system: the same frozen system scores 0.729 and 0.866 on the two subsets.
 
 \begin{table}[t]
 \centering
@@ -84,4 +115,4 @@ On five of these policies, one per edit type, we also ran \direct{} on rendered 
 
 \paragraph{Ablations.}
 \todo{Harsh, E203: the decision-rule and joint-model ablation with a strong estimator on all 568 training items. Current evidence is TF-IDF at n=568 and Claude at n=150.}
-\todo{Harsh, E202: cross-model verifier and second estimator, if credentials allow.}
+\todo{Harsh, E202/E203: report GPT-only results separately; they use a different evaluation population.}

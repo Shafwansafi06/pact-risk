@@ -5,5 +5,7 @@ Supervising an AI agent requires identifying the risks of its proposed action an
 On 150 training items with policy-derived intervention labels, symbolic execution averages 0.74 macro-F1 over five unseen policies, against 0.61 for the same language model reading each policy ($\Delta$ +0.13 [+0.03, +0.23]).
 On the development policy the gap depends on wording: direct reasoning scores 0.50 with the organisers' text and 0.66 with an equivalent rendering, against 0.73 for symbolic execution.
 Symbolic execution misses more needed interventions, while direct reasoning over-intervenes. Probabilistic execution, joint risk modelling and same-model verification bring no measurable gain.
+% source: runs/replicate_e110_20261223-023336.json; runs/gpt_claude_audit_568_20261223.txt
+A labelled-example prompt that scored +0.10 on exploration items did not replicate on 370 held-back items ($-$0.02 [$-$0.06, +0.03]). Over all 568 training items the frozen system scores 0.80 macro-F1, and averaging it with a second model family halves under-intervention at a cost of 0.02 macro-F1.
 \todo{official ST3 test score and rank.}
 \end{abstract}
