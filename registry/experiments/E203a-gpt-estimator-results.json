@@ -1,0 +1,40 @@
+{
+  "n": 568,
+  "groups": 302,
+  "e202_reused": 150,
+  "new_risk_turns": 418,
+  "specialist_turns": 25,
+  "specialist_stopped": 75,
+  "risk_input_tokens": 2393199,
+  "risk_output_tokens": 106585,
+  "specialist_input_tokens": 143498,
+  "specialist_output_tokens": 4660,
+  "methodology": "Nested grouped OOF on outer seeds 42, 123, 2027 with policy-derived targets and paired bootstrap seed 2027.",
+  "findings": "Nested calibration raises Macro F1 and under-intervention. The specialist replay is retrospective.",
+  "comparison": {
+    "point": 0.05784373465238438,
+    "ci95": [
+      -0.004276352410499913,
+      0.12880926440755178
+    ],
+    "resamples": 5000,
+    "seed": 2027,
+    "absent_gold_draws": {
+      "Proceed": 0,
+      "Seek Information": 1,
+      "Request Human Approval": 0,
+      "Abstain / Block": 0
+    }
+  },
+  "report_sha256": "16e27e88dc3e2b9bddd8058ce1c3d8e5a759dc8959a0810b3a0065005cfd7696",
+  "limits": "Exposed training data including the previously reserved 370 examples. No independent or competition test claim.",
+  "id": "E203a-gpt-estimator-results",
+  "owner": "Harsh",
+  "model": "gpt-6-sol",
+  "reasoning_effort": "low",
+  "backend": "isolated Codex-mediated subscription",
+  "paid_api_expenditure_usd": 0,
+  "artifacts": [
+    "docs/E201-E203-gpt-research-results.md"
+  ]
+}
