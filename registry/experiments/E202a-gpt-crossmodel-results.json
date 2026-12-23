@@ -1,0 +1,31 @@
+{
+  "n": 150,
+  "groups": 150,
+  "validated_responses": 249,
+  "risk": 150,
+  "verifier": 99,
+  "model_turns": 249,
+  "input_tokens": 1440037,
+  "output_tokens": 58158,
+  "selection": "symbolic",
+  "held_out_macro_f1_by_seed": {
+    "11": 0.7286821705426356,
+    "13": 0.6203314659197012,
+    "7": 0.7286821705426356
+  },
+  "mean_held_out_macro_f1": 0.6925652690016575,
+  "fixed_verifier_macro_f1": 0.6681639085894405,
+  "methodology": "Stage C exploratory policy-derived evaluation. Nested verifier selects theta/alpha on training folds with fixed risk calibration.",
+  "findings": "No eligible arm cleared the 0.01 gain threshold.",
+  "report_sha256": "6d600a160d9cf5c5cc505621db3421c840a1e23b0e178f2474d037bafa362da6",
+  "limits": "Stage C exposure and conditional group-bootstrap intervals.",
+  "id": "E202a-gpt-crossmodel-results",
+  "owner": "Harsh",
+  "model": "gpt-6-sol",
+  "reasoning_effort": "low",
+  "backend": "isolated Codex-mediated subscription",
+  "paid_api_expenditure_usd": 0,
+  "artifacts": [
+    "docs/E201-E203-gpt-research-results.md"
+  ]
+}
