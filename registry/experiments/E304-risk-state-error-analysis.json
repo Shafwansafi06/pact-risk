@@ -10,7 +10,9 @@
   ],
   "findings_negative": [
     "The diagnostic is descriptive and based on only 31 approval cases from one grouped OOF seed.",
-    "The results do not establish causality or demonstrate that changing the estimator will improve macro-F1."
+    "The results do not establish causality or demonstrate that changing the estimator will improve macro-F1.",
+    "Uses the TF-IDF estimator, not Claude or GPT. Intervention is computed from severity, domains and drivers, so wrong interventions having worse risk labels is largely expected; the value is the breakdown of which component breaks which case.",
+    "runs/e304 contains gold risk labels for 31 training items; remove before the repository is made public (the dataset has no licence)."
   ],
   "artifacts": [
     "scripts/e304_risk_state_error_analysis.py",
