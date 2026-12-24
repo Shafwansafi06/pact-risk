@@ -17,3 +17,4 @@ runs/oracle_dev/
 
 # Paper sources (LaTeX, bib, figures) are kept outside GitHub
 paper/
+runs/e112_exchange/
