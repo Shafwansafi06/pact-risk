@@ -5,16 +5,16 @@
   "split": "Training split only; five-fold scenario-grouped OOF; seeds 42, 123, 2027. Dev excluded from model selection.",
   "n": 568,
   "findings_positive": [
-    "Planned: compare full interaction, action-only, context-only, and context-plus-action representations.",
-    "Planned: measure whether separating context and action improves macro-F1."
+    "No alternative representation beats the existing baseline. Mean macro-F1 over 3 seeds: existing baseline 0.5404, context + action 0.5359, full only 0.5007, action only 0.4961, context only 0.4369."
   ],
   "findings_negative": [
-    "Planned: identify representations that underperform the existing TF-IDF baseline.",
-    "Planned: identify class-specific weaknesses, particularly Request Human Approval."
+    "Approval F1 is at most 0.25 in every variant.",
+    "Lambda and tau are selected on the same OOF predictions that are scored (as in the existing baseline), which may bias all scores upward; differences are not tested for significance."
   ],
   "artifacts": [
     "scripts/e303_text_ablation.py",
-    "runs/e303/"
+    "runs/e303/",
+    "runs/e303/final_findings.md"
   ],
   "methodology": "Use identical grouped folds, random seeds, TF-IDF settings, logistic regression settings, and downstream joint-risk estimation across all five representation conditions. Compare training OOF macro-F1 and class-wise performance. No dev-label tuning or external API calls."
 }
