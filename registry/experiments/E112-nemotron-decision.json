@@ -1,0 +1,30 @@
+{
+  "id": "E112-nemotron-decision",
+  "date": "2026-12-24",
+  "owner": "Shafwan",
+  "question": "How close does a free, local, zero-shot 8B decision model (NVIDIA Nemotron 3.5 Decision 8B) come to Claude as the policy-blind risk estimator, under the same frozen decoder and policy?",
+  "estimator": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16 at cb83b363, Transformers 5.23.0 system_one, BF16, state_sees_own_question; 1 severity score question + 11 domain and 7 driver yes/no questions per item",
+  "split": "train, Stage C 150 items (one per scenario group); no dev or test data",
+  "n": 150,
+  "model_calls": 150,
+  "compute": "RTX 3090 (lab machine), 1,364 s for 150 items, 4.83M input tokens; no API cost",
+  "preregistration": "registry/frozen/E112_preregistration.json",
+  "result": "runs/nemotron_e112_20261224-152406.json",
+  "status": "diagnostic; the submission stays the frozen Claude baseline",
+  "findings_positive": [
+    "A free 8B model on one consumer GPU reaches macro-F1 0.641 (accuracy 0.820) zero-shot, with no prompt tuning",
+    "Averaging its marginals with Claude's (fixed 50/50, exploratory) cuts Block->Proceed errors from 6 to 2 and raises Proceed and Seek F1, at macro-F1 0.703"
+  ],
+  "findings_negative": [
+    "Below Claude on every measure that matters: macro-F1 0.641 vs 0.729, N - B0 -0.088 [-0.261, +0.061]; mean over 40 policy variants 0.641 vs 0.733",
+    "Under-intervention almost doubles (13.3% vs 7.3%); Block->Proceed 11 vs 6",
+    "Risk labels are weaker: severity accuracy 0.547 vs 0.707, domain Jaccard 0.696 vs 0.824, driver Jaccard 0.549 vs 0.646; Approval F1 0.29 vs 0.44",
+    "Average with Claude: -0.025 [-0.101, +0.054] against Claude alone, under-intervention 9.3% vs 7.3%; not an improvement",
+    "Errors: 27 vs 20, of which 11 shared; Nemotron's errors are mostly additional, not complementary"
+  ],
+  "caveats": [
+    "Stage C items were studied before; exploratory",
+    "Zero-shot: the model is built to be post-trained; a fine-tuned version is a separate question",
+    "BF16 accuracy mode; NVIDIA's published scores are for NVFP4 throughput mode"
+  ]
+}

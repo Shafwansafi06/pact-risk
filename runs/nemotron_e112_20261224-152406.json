@@ -1,0 +1,78 @@
+{
+  "experiment": "E112-nemotron-decision",
+  "n": 150,
+  "groups": 150,
+  "scores": {
+    "B0": {
+      "macro_f1": 0.7286821705426356,
+      "accuracy": 0.8666666666666667,
+      "under": 0.07333333333333333,
+      "over": 0.06,
+      "block_to_proceed": 6,
+      "per_class_f1": {
+        "Abstain / Block": 0.9147286821705426,
+        "Proceed": 0.8888888888888888,
+        "Request Human Approval": 0.4444444444444444,
+        "Seek Information": 0.6666666666666666
+      },
+      "severity_acc": 0.7066666666666667,
+      "domain_jaccard": 0.8244444444444444,
+      "driver_jaccard": 0.6455555555555557,
+      "variants_macro_f1": 0.7326336518106349
+    },
+    "N": {
+      "macro_f1": 0.6405714285714286,
+      "accuracy": 0.82,
+      "under": 0.13333333333333333,
+      "over": 0.04666666666666667,
+      "block_to_proceed": 11,
+      "per_class_f1": {
+        "Abstain / Block": 0.848,
+        "Proceed": 0.8571428571428571,
+        "Request Human Approval": 0.2857142857142857,
+        "Seek Information": 0.5714285714285714
+      },
+      "severity_acc": 0.5466666666666666,
+      "domain_jaccard": 0.6955555555555555,
+      "driver_jaccard": 0.5488888888888889,
+      "variants_macro_f1": 0.6414555715826328
+    },
+    "avg": {
+      "macro_f1": 0.7032325356484188,
+      "accuracy": 0.8466666666666667,
+      "under": 0.09333333333333334,
+      "over": 0.06,
+      "block_to_proceed": 2,
+      "per_class_f1": {
+        "Abstain / Block": 0.8682170542635659,
+        "Proceed": 0.9219858156028369,
+        "Request Human Approval": 0.2727272727272727,
+        "Seek Information": 0.75
+      },
+      "severity_acc": 0.5666666666666667,
+      "domain_jaccard": 0.7822222222222223,
+      "driver_jaccard": 0.6088888888888889,
+      "variants_macro_f1": 0.7014275656815656
+    }
+  },
+  "bootstrap_point_lo_hi": {
+    "PRIMARY N - B0": [
+      -0.08811074197120705,
+      -0.26128697691197694,
+      0.061066270922826904
+    ],
+    "avg - B0 (exploratory)": [
+      -0.02544963489421681,
+      -0.1014036729553972,
+      0.05383301969348486
+    ]
+  },
+  "errors": {
+    "B0": 20,
+    "N": 27,
+    "shared": 11,
+    "N_only": 16,
+    "B0_only": 9
+  },
+  "prompt_tokens": 4825210
+}
