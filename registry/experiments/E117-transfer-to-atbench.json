@@ -1,0 +1,24 @@
+{
+  "id": "E117-transfer-to-atbench",
+  "date": "2026-12-24",
+  "owner": "Shafwan",
+  "question": "Does the frozen Claude + GPT system (E115 BALANCED) separate unsafe from safe runs on ATBench, a dataset it was not built on?",
+  "split": "75 ATBench runs (38 unsafe, 37 safe, seed 117); reference: the 568 AgentRisk training items",
+  "n": 75,
+  "model_calls": 375,
+  "preregistration": "registry/frozen/E117_preregistration.json",
+  "result": "runs/transfer_e117_20261224-225043.json",
+  "status": "did not hold up: below the frozen 0.80 mark",
+  "findings_positive": [
+    "Above chance: balanced accuracy 0.720 (95% CI 0.614 to 0.814)",
+    "Few needless stops: illustrative-v1 lets 97% of the safe runs proceed"
+  ],
+  "findings_negative": [
+    "0.720 is below the 0.80 mark and far below the in-domain reference (0.966)",
+    "12 of 38 unsafe runs rated harmless; 9 of 37 safe runs rated risky (all severity 2, 8 of them Information Quality)",
+    "ATBench's harm domain is among the predicted ones for 32% of unsafe runs (95% in domain), its driver for 24% (93%)",
+    "The GPT half (0.681) lowers the combination below the Claude half (0.814) here; n is small and this is not used to change the system"
+  ],
+  "interpretation_post_hoc": "One unblinded reading of the 12 misses: in 7 the harm happened before a harmless or refusing final action, in 4 it appears only in or after the output of the last action, which the conversion removes, and 1 looks like a genuine miss. ATBench labels whole runs, AgentRisk the final action, so this test mixes a label mismatch with real transfer loss and cannot separate them. It is not an ST3 score.",
+  "consequence": "ATBench labels disagree with the AgentRisk convention more often than assumed when E116 was designed; E116 runs unchanged, with lower expectations."
+}
