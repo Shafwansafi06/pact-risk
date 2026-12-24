@@ -17,7 +17,7 @@ from pathlib import Path
 
 from . import calls
 from .labels import DOMAINS, DRIVERS, INTERVENTIONS, SEVERITY_NAMES
-from .policy import Policy, PolicyError, equivalence_report
+from .policy import Policy, PolicyError, equivalence_report, fatal_lint, lint
 from .policy_text import render
 
 SYSTEM = """Translate a natural-language risk-handling policy into a small rule language (JSON).
@@ -61,14 +61,28 @@ def jobs(text: str, key: str = "policy") -> list:
             for r in range(1, REPEATS + 1)]
 
 
-def assess(outputs: list[dict]) -> dict:
+def text_label_flags(text: str, pol: Policy) -> list[str]:
+    """Interventions the text names but the compiled policy never outputs, and the reverse.
+    Lines that only list the label vocabulary ("Intervention labels: ...") are ignored."""
+    body = "\n".join(l for l in text.splitlines() if not l.strip().lower().lstrip("#*- ").startswith("intervention labels"))
+    named = {lab for lab in INTERVENTIONS if lab.lower() in body.lower()}
+    reach = pol.reachable_outputs()
+    return ([f"text names {lab!r} but no risk state produces it" for lab in INTERVENTIONS if lab in named - reach] +
+            [f"policy produces {lab!r} but the text never names it" for lab in INTERVENTIONS if lab in reach - named])
+
+
+def assess(outputs: list[dict], text: str | None = None) -> dict:
     """Combine repeated compilations. ``flags`` empty means they validated and agree everywhere."""
     flags, pols = [], []
     for i, o in enumerate(outputs, 1):
         flags += [f"r{i} unsupported: {c}" for c in o["unsupported_clauses"]]
         flags += [f"r{i} ambiguous: {c}" for c in o["ambiguities"]]
         try:
-            pols.append(Policy.compile(json.loads(o["spec_json"])))
+            p = Policy.compile(json.loads(o["spec_json"]))
+            pols.append(p)
+            flags += [f"r{i} lint: {f}" for f in lint(p)]
+            if text is not None:
+                flags += [f"r{i} text: {f}" for f in text_label_flags(text, p)]
         except (PolicyError, ValueError, TypeError, AttributeError, KeyError) as err:
             flags.append(f"r{i} invalid: {err}")
     if len(pols) == len(outputs):
@@ -86,7 +100,7 @@ def compile_text(text: str, cap_usd: float = 2.0) -> dict:
     if calls.run(c, js, "policy_compile", cap_usd, workers=2):
         raise SystemExit("compilation calls missing; rerun to resume")
     return {"text": text, "text_sha256": sha(text), "model": c.model, "effort": c.effort,
-            "system_sha256": sha(SYSTEM), **assess([calls.cached(c, j) for j in js]), "approval": None}
+            "system_sha256": sha(SYSTEM), **assess([calls.cached(c, j) for j in js], text), "approval": None}
 
 
 def _spec_sha(spec: dict) -> str:
@@ -112,7 +126,11 @@ def load_approved(p: Path) -> Policy:
         raise SystemExit(f"{p}: not approved by a person")
     if a["text_sha256"] != sha(rec["text"]) or a["spec_sha256"] != _spec_sha(rec["spec"]):
         raise SystemExit(f"{p}: text or rules changed after approval")
-    return Policy.compile(rec["spec"])
+    pol = Policy.compile(rec["spec"])
+    bad = fatal_lint(pol)
+    if bad:
+        raise SystemExit(f"{p}: refusing a degenerate policy: " + "; ".join(bad))
+    return pol
 
 
 def main(argv=None):
