@@ -1,0 +1,273 @@
+{
+  "experiment": "E114-cross-model-ensemble",
+  "scores": {
+    "all_568": {
+      "Claude B0": {
+        "macro_f1": 0.7965258078525799,
+        "accuracy": 0.9330985915492958,
+        "errors": 38,
+        "under": 0.04225352112676056,
+        "over": 0.02464788732394366,
+        "block_to_proceed": 10,
+        "per_class_f1": {
+          "Abstain / Block": 0.9476190476190476,
+          "Proceed": 0.9577464788732394,
+          "Request Human Approval": 0.6557377049180327,
+          "Seek Information": 0.625
+        },
+        "variants_macro_f1": 0.7938899175055062,
+        "variants_under": 0.04436619718309859
+      },
+      "GPT": {
+        "macro_f1": 0.7205507664586017,
+        "accuracy": 0.9190140845070423,
+        "errors": 46,
+        "under": 0.022887323943661973,
+        "over": 0.058098591549295774,
+        "block_to_proceed": 6,
+        "per_class_f1": {
+          "Abstain / Block": 0.9390519187358917,
+          "Proceed": 0.9519230769230769,
+          "Request Human Approval": 0.49122807017543857,
+          "Seek Information": 0.5
+        },
+        "variants_macro_f1": 0.7206988727338438,
+        "variants_under": 0.027728873239436617
+      },
+      "Claude only (B0+X1+X2)": {
+        "macro_f1": 0.7921689696624014,
+        "accuracy": 0.9366197183098591,
+        "errors": 36,
+        "under": 0.04401408450704225,
+        "over": 0.01936619718309859,
+        "block_to_proceed": 7,
+        "per_class_f1": {
+          "Abstain / Block": 0.9498806682577565,
+          "Proceed": 0.9638932496075353,
+          "Request Human Approval": 0.6666666666666666,
+          "Seek Information": 0.5882352941176471
+        },
+        "variants_macro_f1": 0.7957609544974482,
+        "variants_under": 0.045950704225352114
+      },
+      "B0+GPT": {
+        "macro_f1": 0.7548303380171253,
+        "accuracy": 0.9330985915492958,
+        "errors": 38,
+        "under": 0.02464788732394366,
+        "over": 0.04225352112676056,
+        "block_to_proceed": 5,
+        "per_class_f1": {
+          "Abstain / Block": 0.9473684210526315,
+          "Proceed": 0.9617834394904459,
+          "Request Human Approval": 0.6101694915254238,
+          "Seek Information": 0.5
+        },
+        "variants_macro_f1": 0.7593110493398316,
+        "variants_under": 0.028917253521126764
+      },
+      "ENSEMBLE": {
+        "macro_f1": 0.8378956593463244,
+        "accuracy": 0.9507042253521126,
+        "errors": 28,
+        "under": 0.03169014084507042,
+        "over": 0.017605633802816902,
+        "block_to_proceed": 6,
+        "per_class_f1": {
+          "Abstain / Block": 0.9622641509433962,
+          "Proceed": 0.9685534591194969,
+          "Request Human Approval": 0.7540983606557377,
+          "Seek Information": 0.6666666666666666
+        },
+        "variants_macro_f1": 0.8325038688516562,
+        "variants_under": 0.03446302816901409
+      }
+    },
+    "discovery_520": {
+      "Claude B0": {
+        "macro_f1": 0.8119150357014435,
+        "accuracy": 0.9326923076923077,
+        "errors": 35,
+        "under": 0.04038461538461539,
+        "over": 0.026923076923076925,
+        "block_to_proceed": 10,
+        "per_class_f1": {
+          "Abstain / Block": 0.9466019417475728,
+          "Proceed": 0.9571428571428572,
+          "Request Human Approval": 0.6296296296296297,
+          "Seek Information": 0.7142857142857143
+        },
+        "variants_macro_f1": 0.8066640944710436,
+        "variants_under": 0.04264423076923077
+      },
+      "GPT": {
+        "macro_f1": 0.7377450609393745,
+        "accuracy": 0.9211538461538461,
+        "errors": 41,
+        "under": 0.021153846153846155,
+        "over": 0.057692307692307696,
+        "block_to_proceed": 6,
+        "per_class_f1": {
+          "Abstain / Block": 0.9400921658986175,
+          "Proceed": 0.9525547445255474,
+          "Request Human Approval": 0.4583333333333333,
+          "Seek Information": 0.6
+        },
+        "variants_macro_f1": 0.7336891671771747,
+        "variants_under": 0.026057692307692316
+      },
+      "Claude only (B0+X1+X2)": {
+        "macro_f1": 0.8235037991336555,
+        "accuracy": 0.9384615384615385,
+        "errors": 32,
+        "under": 0.04038461538461539,
+        "over": 0.021153846153846155,
+        "block_to_proceed": 7,
+        "per_class_f1": {
+          "Abstain / Block": 0.948905109489051,
+          "Proceed": 0.96415770609319,
+          "Request Human Approval": 0.6666666666666666,
+          "Seek Information": 0.7142857142857143
+        },
+        "variants_macro_f1": 0.8152743923720323,
+        "variants_under": 0.043076923076923075
+      },
+      "B0+GPT": {
+        "macro_f1": 0.7670686059252303,
+        "accuracy": 0.9326923076923077,
+        "errors": 35,
+        "under": 0.023076923076923078,
+        "over": 0.04423076923076923,
+        "block_to_proceed": 5,
+        "per_class_f1": {
+          "Abstain / Block": 0.9463869463869464,
+          "Proceed": 0.9618874773139746,
+          "Request Human Approval": 0.56,
+          "Seek Information": 0.6
+        },
+        "variants_macro_f1": 0.7682416015548033,
+        "variants_under": 0.027548076923076925
+      },
+      "ENSEMBLE": {
+        "macro_f1": 0.8602473312976007,
+        "accuracy": 0.9519230769230769,
+        "errors": 25,
+        "under": 0.028846153846153848,
+        "over": 0.019230769230769232,
+        "block_to_proceed": 6,
+        "per_class_f1": {
+          "Abstain / Block": 0.9615384615384616,
+          "Proceed": 0.9694793536804309,
+          "Request Human Approval": 0.7407407407407407,
+          "Seek Information": 0.7692307692307693
+        },
+        "variants_macro_f1": 0.8511991051488869,
+        "variants_under": 0.031875
+      }
+    },
+    "new_48": {
+      "Claude B0": {
+        "macro_f1": 0.7047920433996383,
+        "accuracy": 0.9375,
+        "errors": 3,
+        "under": 0.0625,
+        "over": 0.0,
+        "block_to_proceed": 0,
+        "per_class_f1": {
+          "Abstain / Block": 1.0,
+          "Proceed": 0.9620253164556962,
+          "Request Human Approval": 0.8571428571428571,
+          "Seek Information": 0.0
+        },
+        "variants_macro_f1": 0.6964897562518706,
+        "variants_under": 0.06302083333333333
+      },
+      "GPT": {
+        "macro_f1": 0.6257309941520468,
+        "accuracy": 0.8958333333333334,
+        "errors": 5,
+        "under": 0.041666666666666664,
+        "over": 0.0625,
+        "block_to_proceed": 0,
+        "per_class_f1": {
+          "Abstain / Block": 0.8888888888888888,
+          "Proceed": 0.9473684210526315,
+          "Request Human Approval": 0.6666666666666666,
+          "Seek Information": 0.0
+        },
+        "variants_macro_f1": 0.6287824768745127,
+        "variants_under": 0.04583333333333332
+      },
+      "Claude only (B0+X1+X2)": {
+        "macro_f1": 0.6571729957805907,
+        "accuracy": 0.9166666666666666,
+        "errors": 4,
+        "under": 0.08333333333333333,
+        "over": 0.0,
+        "block_to_proceed": 0,
+        "per_class_f1": {
+          "Abstain / Block": 1.0,
+          "Proceed": 0.9620253164556962,
+          "Request Human Approval": 0.6666666666666666,
+          "Seek Information": 0.0
+        },
+        "variants_macro_f1": 0.6779651716598004,
+        "variants_under": 0.07708333333333332
+      },
+      "B0+GPT": {
+        "macro_f1": 0.7124819624819625,
+        "accuracy": 0.9375,
+        "errors": 3,
+        "under": 0.041666666666666664,
+        "over": 0.020833333333333332,
+        "block_to_proceed": 0,
+        "per_class_f1": {
+          "Abstain / Block": 1.0,
+          "Proceed": 0.961038961038961,
+          "Request Human Approval": 0.8888888888888888,
+          "Seek Information": 0.0
+        },
+        "variants_macro_f1": 0.7225109166273043,
+        "variants_under": 0.04375
+      },
+      "ENSEMBLE": {
+        "macro_f1": 0.7047920433996383,
+        "accuracy": 0.9375,
+        "errors": 3,
+        "under": 0.0625,
+        "over": 0.0,
+        "block_to_proceed": 0,
+        "per_class_f1": {
+          "Abstain / Block": 1.0,
+          "Proceed": 0.9620253164556962,
+          "Request Human Approval": 0.8571428571428571,
+          "Seek Information": 0.0
+        },
+        "variants_macro_f1": 0.6978919911128614,
+        "variants_under": 0.0625
+      }
+    }
+  },
+  "ENSEMBLE_ci95": [
+    0.8378956593463244,
+    0.7299067805011751,
+    0.9141522735554148
+  ],
+  "PRIMARY ENSEMBLE - B0": [
+    0.0413698514937445,
+    0.011425373123004179,
+    0.07567307895036524
+  ],
+  "ENSEMBLE - Claude only": [
+    0.045726689683923016,
+    0.010712214931607456,
+    0.08247365554087716
+  ],
+  "criteria": {
+    "gain_base": true,
+    "gain_variants": true,
+    "under": true,
+    "new_48": true
+  },
+  "adopted": true
+}
