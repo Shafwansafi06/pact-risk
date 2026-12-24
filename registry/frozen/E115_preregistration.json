@@ -1,0 +1,23 @@
+{
+  "experiment": "E115-cross-family-examples",
+  "owner": "Shafwan",
+  "frozen_at": "2026-12-24 16:34:28",
+  "model": "gpt-6-sol",
+  "effort": "low",
+  "module_sha256": "72901604324f075d09e79e23e9ebe3ad25acb5bec827f2b5f6b791d6e919bfeb",
+  "runner_sha256": "0eb74469f0731387177d242fd8df2878b2b97677d61a2a8e8ba995d8cd13bab7",
+  "combine_module_sha256": "d03b81194af34fbd65a1737d7b7e70409cbb71bc3a9276ffb820fd0a05abb3d9",
+  "jobs_sha256": "0459013e12e18882f4dd878e3202498dbcc56b8bee36e9696758bb5833ed6c91",
+  "design": "E115: the labelled-examples prompt on a second model family, and a symmetric two-family ensemble.\n\nGX = GPT-6 Sol (low effort, Codex CLI on the ChatGPT subscription, tools off) answering exactly the labelled-examples requests\nClaude answered in E109/E110/E114, one run, all 568 training items. Examples never come from the item's own scenario group.\nEstimates: B0, X1, X2 (Claude); G (Harsh's GPT baseline-prompt estimates), GX (new). Combination: ensemble_e114.combine.\nPRIMARY SYSTEM \"BALANCED\" = combine(combine(B0, combine(X1, X2)), combine(G, GX)): both families and both prompts weigh the same.\nSecondary: GX alone against G (does the prompt transfer to another family?), the Claude and GPT halves alone, the E114 ensemble,\nand E114 plus GX (five equal weights). No weight is fitted.\n  python -m pact.crossfamily_e115 freeze | call --max-calls N [--workers 5] | analyse GPT_568_JSON\n",
+  "primary": "BALANCED minus Claude B0, macro-F1 on the base policy, 568 items, scenario-group bootstrap, 5000 resamples",
+  "target": "macro-F1 >= 0.85 for BALANCED on all 568 items; reported as met or not met, with its interval",
+  "adoption_rule": "BALANCED replaces the E114 ensemble as submission candidate only if its macro-F1 is higher than E114's on the base policy and on the mean of the variants, and under-intervention is not higher than Claude B0's on either. Development run needs approval.",
+  "caveats": [
+    "exploratory: all 568 items informed the design, and E114's scores were seen",
+    "one GX run",
+    "silver interventions; 9 Seek items",
+    "3 GX answers were seen in a format test, unscored",
+    "the CLI does not report the serving model; the requested id is recorded",
+    "development and test data are not used"
+  ]
+}
