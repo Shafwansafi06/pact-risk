@@ -1,4 +1,4 @@
-"""Zero-cost, provenance-bound llama.cpp inference for E205.
+"""Zero-cost, provenance-bound llama.cpp inference for E206.
 
 This backend only accepts literal loopback addresses. It never discovers credentials,
 follows redirects, uses a proxy, or falls back to a hosted provider. The deployment
@@ -200,7 +200,7 @@ class LocalBackend(Backend):
             return strict_json(response.read().decode("utf-8"))
 
     def identity(self, system, user, schema, tag):
-        return {"cache_version": "e205-local-v2", "deployment": self.deployment,
+        return {"cache_version": "e206-local-v1", "deployment": self.deployment,
                 "system": system, "user": user, "schema": schema, "tag": tag,
                 "ordered_schema_sha256": hashlib.sha256(wire_bytes(schema)).hexdigest()}
 

@@ -1,6 +1,6 @@
-"""Prospective, bounded E205 research continuation on one public hosted runner.
+"""Prospective, bounded E206 research continuation on one public hosted runner.
 
-Execution is opt-in through the dedicated ci/e205-research branch. Qualification
+Execution is opt-in through the dedicated ci/e206-research branch. Qualification
 is freshly repeated on this VM before a write-once preregistration; incomplete
 collection is never scored. Child logs and original response caches stay private.
 The separate export step emits only an explicit public bundle and public-key
@@ -29,16 +29,16 @@ import time
 from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import e205_qualify as Q
+import e206_qualify as Q
 
 MODELS = ("qwen", "ministral")
 SOFT_SECONDS = 320 * 60
 MAX_PUBLIC_BYTES = 10 * 1024 * 1024
 MAX_PUBLIC_COMPRESSED = 1024 * 1024
 MAX_PRIVATE_TOTAL = 2 * 1024 * 1024
-PREFIX = "E205_RESEARCH_LOG_BUNDLE_V1"
-CONTRACT = ".github/e205-private-custody.json"
-CERTIFICATE = ".github/e205-research-recipient.pem"
+PREFIX = "E206_RESEARCH_LOG_BUNDLE_V1"
+CONTRACT = ".github/e206-private-custody.json"
+CERTIFICATE = ".github/e206-research-recipient.pem"
 HASH = re.compile(r"[0-9a-f]{64}")
 RUN = re.compile(r"[0-9]+-[0-9]+")
 ERROR_KINDS = {"ValueError", "RuntimeError", "TimeoutError", "OSError", "FileNotFoundError",
@@ -76,12 +76,13 @@ def run_pipeline(phases):
 
 
 def repository_sources(repo):
-    # E205's actual preregistration also binds these orchestration files. This
+    # E206's actual preregistration also binds these orchestration files. This
     # separate pre-qualification record catches changes before prepare exists.
     files = [*(repo / "src/pact").rglob("*.py"), *(repo / "scripts").glob("*.py"),
-             *(repo / ".github/scripts").glob("e205_*.py"),
-             *(repo / ".github/workflows").glob("e205-*.yml")]
-    files += [repo / p for p in (".github/e205-ci-assets.json", ".github/e205-ci-requirements.txt",
+             *(repo / "configs/e206/deployments").glob("*.json"),
+             *(repo / ".github/scripts").glob("e206_*.py"),
+             *(repo / ".github/workflows").glob("e206-*.yml")]
+    files += [repo / p for p in (".github/e206-ci-assets.json", ".github/e206-ci-requirements.txt",
                                CONTRACT, CERTIFICATE, "registry/frozen/stageC_baselines.json")]
     return {p.relative_to(repo).as_posix(): Q.sha(p) for p in sorted(files)}
 
@@ -110,7 +111,7 @@ def child(command, *, repo, private_log, deadline):
 
 def sanitized_smoke(report):
     """Keep gate data, sanitizing only record extras before preregistration."""
-    from pact.e205 import public_inference_record
+    from pact.e206 import public_inference_record
     result = dict(report)
     result["records"] = []
     for record in report["records"]:
@@ -128,13 +129,13 @@ def sanitized_smoke(report):
 class Phases:
     def __init__(self, repo, work, run_id):
         self.repo, self.work, self.run_id = repo, work, run_id
-        self.session = repo / "runs/e205/ci-research" / run_id
+        self.session = repo / "runs/e206/ci-research" / run_id
         self.qualification = self.session / "qualification"
         self.run = self.session / "exploration"
-        self.prereg = self.session / "E205_local_preregistration.json"
-        self.selection = self.session / "E205_local_selection.json"
+        self.prereg = self.session / "E206_local_preregistration.json"
+        self.selection = self.session / "E206_local_selection.json"
         self.deadline = time.monotonic() + SOFT_SECONDS
-        self.status = {"schema_version": "e205-ci-research-status-v1", "phase": "validate",
+        self.status = {"schema_version": "e206-ci-research-status-v1", "phase": "validate",
                        "completed": False, "research_started": False, "failure_kind": None,
                        "qualification_passed": False, "preregistered": False,
                        "models_complete": {name: False for name in MODELS}, "api_expenditure_usd": 0,
@@ -142,7 +143,7 @@ class Phases:
 
     def validate(self):
         if (os.environ.get("GITHUB_ACTIONS") != "true" or os.environ.get("RUNNER_OS") != "Linux"
-                or os.environ.get("GITHUB_REF") != "refs/heads/ci/e205-research"
+                or os.environ.get("GITHUB_REF") != "refs/heads/ci/e206-research"
                 or platform.machine() != "x86_64" or sys.version_info[:2] != (3, 12)):
             raise ResearchStopped("unapproved-execution-environment")
         release = dict(line.split("=", 1) for line in Path("/etc/os-release").read_text().splitlines() if "=" in line)
@@ -158,20 +159,20 @@ class Phases:
             raise ResearchStopped("research-workspace-must-be-ignored")
         # Missing custody pins or an invalid certificate stop before qualification
         # and, more importantly, before prepare or any AgentRisk model request.
-        self.custody = importlib.import_module("e205_private_custody")
+        self.custody = importlib.import_module("e206_private_custody")
         self.contract = Q.read(self.repo / CONTRACT)
         pin = self.contract.get("recipient_certificate_sha256")
         if type(pin) is not str or not HASH.fullmatch(pin):
             raise ResearchStopped("missing-recipient-pin")
         self.custody.certificate_info(self.repo / CERTIFICATE, expected_cert_sha256=pin)
-        self.spec = Q.read(self.repo / ".github/e205-ci-assets.json")
+        self.spec = Q.read(self.repo / ".github/e206-ci-assets.json")
         if self.spec.get("threads") != 4 or self.spec.get("poll_zero") is not False or set(self.spec.get("models", {})) != set(MODELS):
             raise ResearchStopped("unapproved-model-specification")
         self.work.mkdir(parents=True)
         self.session.mkdir(parents=True)
         self.sources = repository_sources(self.repo)
         Q.write_new(self.session / "execution-source-binding.json", {
-            "schema_version": "e205-ci-execution-source-v1", "run_id": self.run_id,
+            "schema_version": "e206-ci-execution-source-v1", "run_id": self.run_id,
             "git_commit": Q.output(["git", "rev-parse", "HEAD"], self.repo), "files": self.sources,
             "soft_seconds": SOFT_SECONDS, "export_seconds_reserved": 1200,
             "recipient_certificate_sha256": pin, "worker_threads": 4})
@@ -193,7 +194,7 @@ class Phases:
         self.check_sources()
 
     def qualify(self):
-        self.command([str(self.repo / ".github/scripts/e205_qualify.py"), "--repo", str(self.repo),
+        self.command([str(self.repo / ".github/scripts/e206_qualify.py"), "--repo", str(self.repo),
                       "--work", str(self.work / "qualification"), "--execute"], "qualification")
         evidence = self.work / "qualification/evidence"
         report = Q.read(evidence / "qualification.json")
@@ -217,13 +218,13 @@ class Phases:
             copied.write_text(json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False) + "\n")
             projections[name] = {"original_report_sha256": Q.sha(original), "bound_report_sha256": Q.sha(copied)}
         Q.write_new(self.qualification / "public-metadata-projection.json", {
-            "schema_version": "e205-synthetic-metadata-projection-v1", "gate_fields_unchanged": True,
-            "method": "e205-public-inference-metadata-v1", "models": projections})
+            "schema_version": "e206-synthetic-metadata-projection-v1", "gate_fields_unchanged": True,
+            "method": "e206-public-inference-metadata-v1", "models": projections})
         self.status["qualification_passed"] = True
         return True
 
     def prepare(self):
-        self.command(["-m", "pact.e205", "prepare", "--deployments", str(self.qualification / "deployments"),
+        self.command(["-m", "pact.e206", "prepare", "--deployments", str(self.qualification / "deployments"),
                       "--synthetic", str(self.qualification / "synthetic"), "--prereg", str(self.prereg),
                       "--run-dir", str(self.run)], "prepare")
         value = Q.read(self.prereg)
@@ -244,8 +245,8 @@ class Phases:
         # descriptors, as well as Python exceptions, go to the private log.
         download_command = [sys.executable, "-c",
             "import json,sys; from pathlib import Path; sys.path.insert(0,sys.argv[1]); "
-            "import e205_qualify as q; s=q.read(Path(sys.argv[2])); q.download(s['models'][sys.argv[3]],Path(sys.argv[4]))",
-            str(self.repo / ".github/scripts"), str(self.repo / ".github/e205-ci-assets.json"), name, str(model_file)]
+            "import e206_qualify as q; s=q.read(Path(sys.argv[2])); q.download(s['models'][sys.argv[3]],Path(sys.argv[4]))",
+            str(self.repo / ".github/scripts"), str(self.repo / ".github/e206-ci-assets.json"), name, str(model_file)]
         child(download_command, repo=self.repo, private_log=self.work / "private-logs" / (name + "-download.log"),
               deadline=self.deadline)
         servers = list((self.work / "qualification/runtime").rglob("llama-server"))
@@ -253,7 +254,7 @@ class Phases:
             raise ResearchStopped("runtime-pin-changed")
         self.status["research_started"] = True
         try:
-            self.command([str(self.repo / "scripts/e205_local_run.py"), "--phase", "collect", "--name", name,
+            self.command([str(self.repo / "scripts/e206_local_run.py"), "--phase", "collect", "--name", name,
                           "--model-file", str(model_file), "--server", str(servers[0]),
                           "--deployment", str(self.qualification / "deployments" / (name + ".json")),
                           "--prereg", str(self.prereg), "--run-dir", str(self.run),
@@ -272,23 +273,23 @@ class Phases:
     def evaluate(self):
         if not all(self.status["models_complete"].values()):
             raise ResearchStopped("both-models-required-before-scoring")
-        self.command(["-m", "pact.e205", "evaluate", "--prereg", str(self.prereg),
+        self.command(["-m", "pact.e206", "evaluate", "--prereg", str(self.prereg),
                       "--run-dir", str(self.run), "--out", str(self.run / "report.json")], "evaluate")
 
     def select(self):
-        self.command(["-m", "pact.e205", "select", "--prereg", str(self.prereg), "--run-dir", str(self.run),
+        self.command(["-m", "pact.e206", "select", "--prereg", str(self.prereg), "--run-dir", str(self.run),
                       "--report", str(self.run / "report.json"), "--out", str(self.selection)], "select")
 
     def replay(self):
-        self.command([str(self.repo / "scripts/replay_e205_numeric.py"), "--prereg", str(self.prereg),
+        self.command([str(self.repo / "scripts/replay_e206_numeric.py"), "--prereg", str(self.prereg),
                       "--report", str(self.run / "report.json"), "--out", str(self.session / "numeric-replay.json")], "replay")
         self.status["completed"] = True
 
 
 def public_paths(session):
     paths = [session / name for name in ("execution-source-binding.json", "research-status.json",
-        "custody-receipts.json", "cache-inventory.json", "runtime-summary.json", "E205_local_preregistration.json",
-        "E205_local_selection.json", "numeric-replay.json")]
+        "custody-receipts.json", "cache-inventory.json", "runtime-summary.json", "E206_local_preregistration.json",
+        "E206_local_selection.json", "numeric-replay.json")]
     paths += [session / "exploration" / name for name in
               ("report.json", "numeric-responses.json", "evaluation-complete.json")]
     paths += [session / "qualification" / name for name in
@@ -314,10 +315,10 @@ def public_bundle(repo, session, pending=None):
         value = (pending[path] if path in pending else path.read_bytes()).decode("utf-8")
         reject_private_fields(json.loads(value))
         files[path.relative_to(repo).as_posix()] = value
-    manifest = {"schema_version": "e205-public-numeric-artifact-v1", "raw_response_files_included": False,
+    manifest = {"schema_version": "e206-public-numeric-artifact-v1", "raw_response_files_included": False,
                 "private_keys_included": False, "files": {k: hashlib.sha256(v.encode()).hexdigest() for k, v in files.items()}}
     files[(session / "public-artifact-manifest.json").relative_to(repo).as_posix()] = json.dumps(manifest, sort_keys=True)
-    raw = json.dumps({"schema_version": "e205-public-numeric-log-v1", "files": files},
+    raw = json.dumps({"schema_version": "e206-public-numeric-log-v1", "files": files},
                      sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
     if len(raw) > MAX_PUBLIC_BYTES:
         raise ResearchStopped("public-plain-size-limit")
@@ -326,7 +327,7 @@ def public_bundle(repo, session, pending=None):
         raise ResearchStopped("public-compressed-size-limit")
     encoded = base64.b64encode(compressed).decode("ascii")
     chunks = [encoded[i:i + Q.LOG_CHUNK_CHARS] for i in range(0, len(encoded), Q.LOG_CHUNK_CHARS)]
-    meta = {"schema_version": "e205-public-numeric-log-v1", "encoding": "gzip+base64",
+    meta = {"schema_version": "e206-public-numeric-log-v1", "encoding": "gzip+base64",
             "sha256": hashlib.sha256(compressed).hexdigest(), "uncompressed_sha256": hashlib.sha256(raw).hexdigest(),
             "compressed_bytes": len(compressed), "uncompressed_bytes": len(raw), "chunks": len(chunks),
             "chunk_chars": Q.LOG_CHUNK_CHARS, "files": len(files)}
@@ -365,7 +366,7 @@ def decode_public_bundle(log_text):
     if len(starts) != 1 or len(ends) != 1:
         raise ResearchStopped("incomplete-public-bundle")
     meta = starts[0]
-    if (meta.get("schema_version") != "e205-public-numeric-log-v1" or meta.get("encoding") != "gzip+base64"
+    if (meta.get("schema_version") != "e206-public-numeric-log-v1" or meta.get("encoding") != "gzip+base64"
             or meta.get("chunk_chars") != Q.LOG_CHUNK_CHARS):
         raise ResearchStopped("invalid-public-bundle")
     caps = {"compressed_bytes": MAX_PUBLIC_COMPRESSED, "uncompressed_bytes": MAX_PUBLIC_BYTES,
@@ -386,26 +387,26 @@ def decode_public_bundle(log_text):
         raise ResearchStopped("public-plain-hash-mismatch")
     payload = json.loads(raw)
     files = payload.get("files")
-    if payload.get("schema_version") != "e205-public-numeric-log-v1" or not isinstance(files, dict) or len(files) != meta["files"]:
+    if payload.get("schema_version") != "e206-public-numeric-log-v1" or not isinstance(files, dict) or len(files) != meta["files"]:
         raise ResearchStopped("invalid-public-file-manifest")
     run_ids = set()
     for name, value in files.items():
         path = PurePosixPath(name)
         if (not isinstance(value, str) or path.is_absolute() or ".." in path.parts or "\\" in name
-                or len(path.parts) < 5 or path.parts[:3] != ("runs", "e205", "ci-research")
+                or len(path.parts) < 5 or path.parts[:3] != ("runs", "e206", "ci-research")
                 or not RUN.fullmatch(path.parts[3]) or path.as_posix() != name):
             raise ResearchStopped("invalid-public-path")
         run_ids.add(path.parts[3])
     if len(run_ids) != 1:
         raise ResearchStopped("mixed-public-runs")
-    session = Path("runs/e205/ci-research") / next(iter(run_ids))
+    session = Path("runs/e206/ci-research") / next(iter(run_ids))
     manifest_path = (session / "public-artifact-manifest.json").as_posix()
     allowed = {p.as_posix() for p in public_paths(session)} | {manifest_path}
     if not set(files).issubset(allowed) or manifest_path not in files:
         raise ResearchStopped("public-path-outside-allowlist")
     manifest = json.loads(files[manifest_path])
     expected = manifest.get("files", {})
-    if (manifest.get("schema_version") != "e205-public-numeric-artifact-v1"
+    if (manifest.get("schema_version") != "e206-public-numeric-artifact-v1"
             or set(files) != {*expected, manifest_path}
             or any(hashlib.sha256(files[name].encode()).hexdigest() != digest for name, digest in expected.items())):
         raise ResearchStopped("public-file-hash-mismatch")
@@ -416,8 +417,8 @@ def decode_public_bundle(log_text):
 
 def runtime_summary(work):
     """Keep numeric server resource evidence; never copy error/build-info text."""
-    from pact.e205 import _public_number
-    result = {"schema_version": "e205-ci-public-runtime-v1", "models": {name: [] for name in MODELS}}
+    from pact.e206 import _public_number
+    result = {"schema_version": "e206-ci-public-runtime-v1", "models": {name: [] for name in MODELS}}
     counts = {"server_peak_rss_bytes", "logical_cpus_reported", "python_openblas_threads", "python_omp_threads",
               "client_timeout_seconds"}
     numbers = {"server_cpu_seconds", "wall_seconds", "load_seconds", *counts}
@@ -446,10 +447,10 @@ def runtime_summary(work):
 
 def research_archives(repo, session, custody, pin):
     """Validate and encrypt original research caches, without publishing files."""
-    prereg_path = session / "E205_local_preregistration.json"
+    prereg_path = session / "E206_local_preregistration.json"
     archives, inventories = [], {}
     if prereg_path.exists():
-        from pact import e205 as E, rare_verifier as RV
+        from pact import e206 as E, rare_verifier as RV
         from pact.estimators import llm as L
         from pact.local_backend import LocalBackend, digest
         prereg, ctx = E.bound_context(prereg_path)
@@ -461,7 +462,7 @@ def research_archives(repo, session, custody, pin):
             keys = [backend.cache_path(L.RISK_SYSTEM, L._traj(item), L._risk_schema(), "risk").stem for item in ctx["items"]]
             keys += [backend.cache_path(RV.SYSTEM, RV.user_prompt(ctx["items"][i], ctx["targets"]), RV.schema(ctx["targets"]),
                                         f"verify-pred/{RV.PROMPT_VERSION}").stem for i in ctx["candidates"]]
-            provenance = {"experiment": "E205", "preregistration_sha256": Q.sha(prereg_path),
+            provenance = {"experiment": "E206", "preregistration_sha256": Q.sha(prereg_path),
                           "execution_source_binding_sha256": Q.sha(session / "execution-source-binding.json"),
                           "deployment_sha256": digest(prereg["deployments"][name]),
                           "run_id": session.name}
@@ -489,7 +490,7 @@ def qualification_log_bundle(work):
         raise ResearchStopped("qualification-evidence-symlink")
     if len(paths) > 500 or sum(p.stat().st_size for p in paths) > Q.MAX_ARTIFACT_BYTES - 100_000:
         raise ResearchStopped("qualification-evidence-size-limit")
-    with tempfile.TemporaryDirectory(prefix="e205-public-staging-", dir=work) as directory:
+    with tempfile.TemporaryDirectory(prefix="e206-public-staging-", dir=work) as directory:
         staging = Path(directory)
         for source in paths:
             target = staging / "evidence" / source.relative_to(evidence)
@@ -521,7 +522,7 @@ def validate_combined_public_sizes(numeric_bundle, qualification_bundle):
 
 def export(repo, work, session):
     """Validate every payload before retaining export state or printing chunks."""
-    custody = importlib.import_module("e205_private_custody")
+    custody = importlib.import_module("e206_private_custody")
     contract = Q.read(repo / CONTRACT)
     pin = contract["recipient_certificate_sha256"]
     custody.certificate_info(repo / CERTIFICATE, expected_cert_sha256=pin)

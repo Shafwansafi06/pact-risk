@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-19",
+  "owner": "Harsh",
+  "n": 0,
+  "scientific_rows_evaluated": 0,
+  "genuine_model_turns": 0,
+  "paid_api_expenditure_usd": 0,
+  "validation": {
+    "suite": "runs/gpt-track/offline-validation/result.json",
+    "passed": 385,
+    "failed": 0,
+    "skipped": 0,
+    "live_inference_blocked": true
+  },
+  "id": "E202-gpt-crossmodel",
+  "question": "Do verified GPT estimators or predicate verifiers provide complementary errors and improve decisions over the frozen Claude anchor?",
+  "split": "Planned frozen Stage C training sample; current validation uses synthetic bundles only",
+  "planned_n": 150,
+  "planned_groups": 150,
+  "planned_logical_responses_per_model": 249,
+  "status": "Planning, collection and evaluation engineering implemented; genuine preregistration, inference and scientific selection pending",
+  "findings_positive": [
+    "Prepared the frozen 150-risk/99-verifier schedule with policy-derived targets and fixed independent risk calibration",
+    "Implemented prospectively bound catalog/deployment identities, complete coverage before scoring, raw-cache linkage and resumable immutable bundle export",
+    "Shared corrected evaluator supplies standalone, targeted verification and averaging comparisons, fold-local parameter selection and paired group bootstrap statistics"
+  ],
+  "findings_negative": [
+    "No genuine GPT research responses, exact model bindings, scientific result or selected arm exist",
+    "Imported internally consistent hashes alone do not authenticate provider generation; raw archives and the externally committed plan remain necessary",
+    "The historically exposed 370-example complement cannot support independent confirmation; a fresh lockbox is unavailable"
+  ],
+  "artifacts": [
+    "src/pact/gpt_crossmodel.py",
+    "tests/test_gpt_crossmodel.py",
+    "src/pact/e206_evaluation.py",
+    "runs/gpt-track/e202-draft.json",
+    "docs/E202-gpt-crossmodel.md",
+    "runs/gpt-track/offline-validation/result.json",
+    "paper/harsh_research_sections.tex"
+  ]
+}

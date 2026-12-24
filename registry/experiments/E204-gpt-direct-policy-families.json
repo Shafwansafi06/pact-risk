@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-19",
+  "owner": "Harsh",
+  "n": 0,
+  "scientific_rows_evaluated": 0,
+  "genuine_model_turns": 0,
+  "paid_api_expenditure_usd": 0,
+  "validation": {
+    "suite": "runs/gpt-track/offline-validation/result.json",
+    "passed": 385,
+    "failed": 0,
+    "skipped": 0,
+    "live_inference_blocked": true
+  },
+  "id": "E204-gpt-direct-policy-families",
+  "question": "Does separating GPT risk estimation from policy execution improve transfer across the exact archived E101a policy families?",
+  "split": "Planned frozen Stage C training sample crossed with the 40 archived mutations and rendered base",
+  "planned_n": 150,
+  "planned_new_policies": 40,
+  "planned_total_policies": 41,
+  "planned_direct_responses_per_model": 6150,
+  "planned_risk_responses_per_model": 150,
+  "status": "Complete-scope preparation, collection and evaluation engineering implemented; genuine GPT comparison blocked",
+  "findings_positive": [
+    "Bound the archived policy specifications and Stage C order without regenerating or choosing mutations from GPT outputs",
+    "Implemented full request/identity coverage checks, fixed Symbolic decoding, Direct comparisons, per-class metrics and correct/incorrect/false-switch definitions",
+    "Research evaluation enforces all 41 policies and the fixed 5000-resample paired group bootstrap; synthetic fixtures use an explicit separate origin"
+  ],
+  "findings_negative": [
+    "No genuine GPT Direct or risk result was collected, and no policy-transfer efficacy claim is supported",
+    "E101b has only six rendered policies and cannot substitute for the full E204 comparison",
+    "The archived policy family was filtered using Stage C silver labels; these generated mutations do not constitute independently authored held-out policies"
+  ],
+  "artifacts": [
+    "src/pact/gpt_policy_families.py",
+    "tests/test_gpt_policy_families.py",
+    "runs/gpt-track/e204-scope.json",
+    "docs/E204-gpt-direct.md",
+    "runs/gpt-track/offline-validation/result.json",
+    "paper/harsh_research_sections.tex"
+  ]
+}

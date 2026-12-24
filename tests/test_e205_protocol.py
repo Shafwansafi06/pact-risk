@@ -36,7 +36,7 @@ def test_nested_picks_fewer_verifications_on_ties():
 
 def test_outer_fold_excludes_its_labels_from_features_and_picks(monkeypatch, lab):
     def no_legacy_calibration(*args, **kwargs):
-        pytest.fail("Layered historical OOF calibration entered E205")
+        pytest.fail("Layered historical OOF calibration entered E206")
     monkeypatch.setattr(PA, "_nested_states", no_legacy_calibration)
     base = X._explore_ctx()
     heldout = np.random.default_rng(7).permutation(np.arange(len(base["items"])) % 5) == 0

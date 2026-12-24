@@ -1,4 +1,4 @@
-"""Prospective lockbox confirmation for the frozen E205 local selection.
+"""Prospective lockbox confirmation for the frozen E206 local selection.
 
 Register full unlabeled inputs before any lockbox inference. Claude responses are
 read-only imports; optional inference uses the selected pinned local deployment.
@@ -15,7 +15,7 @@ from uuid import uuid4
 
 import numpy as np
 
-from . import decision as D, e205 as E, e205_protocol as P, rare_verifier as RV
+from . import decision as D, e206 as E, e206_protocol as P, rare_verifier as RV
 from .backends import risk_request, verifier_request
 from .data import Example, read_jsonl
 from .estimators import llm as L
@@ -27,7 +27,7 @@ from .protocol_integrity import confirmation_lock
 from .verifier_eval import ALPHAS, THETAS, _hard, scores
 
 
-DEFAULT_RUN = E.ROOT / "runs/e205/confirmation"
+DEFAULT_RUN = E.ROOT / "runs/e206/confirmation"
 CONFIRMATION_RULE = {
     "registration_timing": "after exploration selection; before all fresh-lockbox inference",
     "arms": "symbolic and the frozen selected arm only",
@@ -53,8 +53,8 @@ def _json(path):
 def _selection(prereg_path, selection_path):
     prereg, ctx = E.bound_context(prereg_path)
     sel = _json(selection_path)
-    if sel.get("schema_version") != "e205-local-selection-v1":
-        raise P.ProtocolError("confirmation requires E205_local_selection.json")
+    if sel.get("schema_version") != "e206-local-selection-v1":
+        raise P.ProtocolError("confirmation requires E206_local_selection.json")
     if sel.get("preregistration_sha256") != P.sha256_file(prereg_path):
         raise P.ProtocolError("selection belongs to a different preregistration")
     P.verify_provenance(prereg["provenance"], sel["provenance"])
@@ -114,7 +114,7 @@ def _binding(prereg_path, selection_path, manifest, raw):
     selected = sel["selected"]
     frozen = ctx["frozen"]
     record = {
-        "schema_version": "e205-local-confirmation-v1", "run_id": run_id,
+        "schema_version": "e206-local-confirmation-v1", "run_id": run_id,
         "preregistration_path": str(Path(prereg_path).resolve()),
         "selection_path": str(Path(selection_path).resolve()),
         "preregistration_sha256": P.sha256_file(prereg_path), "selection_sha256": selection_sha,
@@ -130,7 +130,7 @@ def _binding(prereg_path, selection_path, manifest, raw):
 
 def _lockbox_binding(record):
     return {
-        "schema_version": "e205-selection-lockbox-binding-v1",
+        "schema_version": "e206-selection-lockbox-binding-v1",
         "selection_sha256": record["selection_sha256"],
         "manifest_sha256": P.canonical_sha256(record["manifest"]),
         "lockbox_id": record["manifest"]["lockbox_id"], "run_id": record["run_id"],
@@ -174,7 +174,7 @@ def register(args):
 
 def _registered(path):
     record = _json(path)
-    if record.get("schema_version") != "e205-local-confirmation-v1":
+    if record.get("schema_version") != "e206-local-confirmation-v1":
         raise P.ProtocolError("unsupported confirmation registration")
     expected, items, ctx = _binding(Path(record["preregistration_path"]), Path(record["selection_path"]),
                                      record["manifest"], record["input_bytes_utf8"].encode("utf-8"))
@@ -386,7 +386,7 @@ def finalize(args):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(prog="python -m pact.e205_confirmation")
+    parser = argparse.ArgumentParser(prog="python -m pact.e206_confirmation")
     commands = parser.add_subparsers(dest="command", required=True)
     register_parser = commands.add_parser("register", help="bind a documented fresh lockbox before inference")
     register_parser.add_argument("--prereg", type=Path, default=E.DEFAULT_PREREG)
@@ -407,7 +407,7 @@ def main(argv=None):
     try:
         return {"register": register, "collect": collect, "finalize": finalize}[args.command](args)
     except (P.ProtocolError, OSError, ValueError, KeyError) as error:
-        parser.exit(2, f"E205 confirmation refused: {error}\n")
+        parser.exit(2, f"E206 confirmation refused: {error}\n")
 
 
 if __name__ == "__main__":

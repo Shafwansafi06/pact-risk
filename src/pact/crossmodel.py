@@ -1,4 +1,4 @@
-"""E205 cross-model verification, a versioned successor to the historical E007 design.
+"""E206 cross-model verification, a versioned successor to the historical E007 design.
 
 Exploration uses frozen Stage C membership and fixed independent decoding.
 Selection requires a custodian-sealed, group-disjoint confirmation manifest.
@@ -38,7 +38,7 @@ from . import protocol_integrity as PI
 from .verifier_eval import ALPHAS, FOLD_SEEDS, THETAS, _hard, scores
 
 CLAUDE = "claude-opus-5-5"
-SEL_NAME = "E205_selection"
+SEL_NAME = "E206_selection"
 OUT = ROOT / "runs"
 SELECTION_RULE = {
     "candidates": ["symbolic", "xverify:<M> (nested theta, alpha)", "standalone:<M>", "avg:<M>"],
@@ -50,7 +50,7 @@ SELECTION_RULE = {
     "final_params": "theta/alpha refit on all 150 exploration items with the same grid and min gain",
     "confirm_items": "custodian-sealed lockbox disjoint from historically exposed official data",
     "primary_contrast": "selected - symbolic, macro-F1, paired group bootstrap (5,000)",
-    "provenance": "adapted from E007a, before any E205 model output",
+    "provenance": "adapted from E007a, before any E206 model output",
 }
 
 

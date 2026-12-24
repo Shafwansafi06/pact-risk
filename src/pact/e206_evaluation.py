@@ -1,4 +1,4 @@
-"""Pure E205 exploration evaluation after complete, validated model collection.
+"""Pure E206 exploration evaluation after complete, validated model collection.
 
 This module makes no model calls and reads no files.  It never chooses a sample,
 fits risk calibration, or opens development/test data.  Historical predictions
@@ -11,7 +11,7 @@ from collections.abc import Mapping
 import numpy as np
 
 from . import decision as D
-from . import e205_protocol as P
+from . import e206_protocol as P
 from . import joint as J
 from . import rare_verifier as RV
 from .crossmodel import predicate_report
@@ -196,7 +196,7 @@ def _frozen_predictions(frozen, key, n):
 
 def evaluate(items, base_risk: list[dict], local: dict, self_verify: dict[int, dict],
              frozen: dict, policy, targets, triggers: np.ndarray, bootstrap_n: int = 5000) -> dict:
-    """Evaluate complete exploration responses under the corrected E205 protocol.
+    """Evaluate complete exploration responses under the corrected E206 protocol.
 
     ``local[name]`` contains a frozen-order ``risk`` list and a ``verify`` mapping
     from Stage C integer positions to answers.  The orchestrator must verify raw
@@ -269,7 +269,7 @@ def evaluate(items, base_risk: list[dict], local: dict, self_verify: dict[int, d
             risk[name] = {**frozen["risk"]["claude-joint"],
                           "source": "archived Stage C joint-model aggregate risk metrics",
                           "granular_metrics": "not reconstructed from the frozen intervention artifact",
-                          "calibration": "historical E005 calibration; not the fixed E205 procedure"}
+                          "calibration": "historical E005 calibration; not the fixed E206 procedure"}
             arm_info[name]["risk_metrics"] = "archived aggregate ST1/ST2 metrics; no reconstructed per-label predictions"
 
     def add_verifier(name, answers, self_model=False):

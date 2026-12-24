@@ -11,7 +11,7 @@ import pytest
 def test_smoke_pause_prevents_next_inference_and_final_report(tmp_path, monkeypatch, pause_before_first):
     root = Path(__file__).resolve().parents[1]
     monkeypatch.syspath_prepend(str(root / "scripts"))
-    spec = importlib.util.spec_from_file_location("e205_smoke_pause_subject", root / "scripts/e205_smoke.py")
+    spec = importlib.util.spec_from_file_location("e206_smoke_pause_subject", root / "scripts/e206_smoke.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     output = tmp_path / "synthetic"
@@ -43,7 +43,7 @@ def test_smoke_pause_prevents_next_inference_and_final_report(tmp_path, monkeypa
     monkeypatch.setattr(module, "LocalBackend", FakeBackend)
     monkeypatch.setattr(module, "task_risk", risk)
     monkeypatch.setattr(module, "task_verify", forbidden_verifier)
-    monkeypatch.setattr("sys.argv", ["e205_smoke.py", "--deployment", str(deployment),
+    monkeypatch.setattr("sys.argv", ["e206_smoke.py", "--deployment", str(deployment),
                                      "--name", "qwen", "--base-url", "http://127.0.0.1:18081/v1",
                                      "--out", str(output), "--pause-file", str(marker)])
     assert module.main() == 75

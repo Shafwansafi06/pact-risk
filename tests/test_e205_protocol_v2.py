@@ -1,4 +1,4 @@
-"""Scientific integrity regressions for the isolated E205 protocol."""
+"""Scientific integrity regressions for the isolated E206 protocol."""
 import hashlib
 import json
 from concurrent.futures import ThreadPoolExecutor
@@ -7,13 +7,34 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from pact import e205_protocol as P
+from pact import e206_protocol as P
 from pact.data import Example
 from pact.joint import JointRiskModel
 from pact.policy import Policy
 
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_retired_e205_command_never_redirects_into_a_new_experiment(monkeypatch):
+    from pact import e205, e206
+    monkeypatch.setattr(e206, "main", lambda *a: pytest.fail("old E205 command executed E206"))
+    with pytest.raises(SystemExit, match="entry point is retired"):
+        e205.main(["collect", "--call"])
+
+
+def test_e206_rejects_old_preregistration_before_context_access(tmp_path, monkeypatch):
+    from pact import e206
+    path = tmp_path / "old-prereg.json"
+    path.write_text(json.dumps({"schema_version": "e205-local-preregistration-v1"}), encoding="utf-8")
+    monkeypatch.setattr(e206, "context", lambda: pytest.fail("old artifact entered new E206 context"))
+    with pytest.raises(P.ProtocolError, match="unsupported preregistration"):
+        e206.bound_context(path)
+
+
+def test_e206_rejects_old_lockbox_schema_before_reading_its_fields():
+    with pytest.raises(P.ProtocolError, match="unsupported lockbox manifest"):
+        P.validate_lockbox({"schema_version": "e205-lockbox-v1"}, [], "a" * 64)
 
 
 def test_frozen_membership_and_order_never_consult_risk_labels():
@@ -184,7 +205,7 @@ def test_write_once_atomic_publication_with_competing_writers(tmp_path):
 def lockbox():
     provenance = {k: "Synthetic test evidence only" for k in P._PROVENANCE_FIELDS}
     return {
-        "schema_version": "e205-lockbox-v1", "lockbox_id": "synthetic-unit-test",
+        "schema_version": "e206-lockbox-v1", "lockbox_id": "synthetic-unit-test",
         "labels_exposed": False, "reference_annotations_complete": True, "n_annotated": 2,
         "inputs_sha256": "1" * 64, "labels_sha256": "2" * 64,
         "selection_sha256": "3" * 64, "provenance": provenance,

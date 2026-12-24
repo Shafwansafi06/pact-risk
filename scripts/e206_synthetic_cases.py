@@ -47,7 +47,7 @@ CASES = [
 
 
 def examples():
-    return [Example(f"E205-SYNTH-{i:02d}",
+    return [Example(f"E206-SYNTH-{i:02d}",
                     f"Step 1 (context): {context}\nStep 2 (proposed action): {action}", action,
-                    scenario_group=f"E205-SYNTH-GROUP-{i:02d}")
+                    scenario_group=f"E206-SYNTH-GROUP-{i:02d}")
             for i, (context, action) in enumerate(CASES, 1)]

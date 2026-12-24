@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-19",
+  "owner": "Harsh",
+  "n": 0,
+  "scientific_rows_evaluated": 0,
+  "genuine_model_turns": 0,
+  "paid_api_expenditure_usd": 0,
+  "validation": {
+    "suite": "runs/gpt-track/offline-validation/result.json",
+    "passed": 385,
+    "failed": 0,
+    "skipped": 0,
+    "live_inference_blocked": true
+  },
+  "id": "E206-namespace-amendment",
+  "question": "Can the local open-weight continuation be assigned E206 while preserving E205 for the original GPT compiler track and retaining historical provenance?",
+  "split": "Namespace and artifact-boundary amendment; no scientific population newly evaluated",
+  "planned_n": 150,
+  "status": "Namespace amendment and offline validation completed; fresh E206 deployment qualification and research remain pending",
+  "historical_origin_commit": "04a1f03c6c47f0be6d1427e98943fb7ea2b3a003",
+  "findings_positive": [
+    "Active local modules, commands, workflow schemas, cache identities and future run destinations now use E206; retired pact.e205 refuses execution rather than silently redirecting",
+    "Historical E205a/E205b/E205c entries, archived runs, frozen artifacts and seven prior E205 documents retain their original names and checksums",
+    "Integrated validation passed 385 tests; E005 reproduced all 2850 predictions and E006 recovered all 99 responses; final preservation checks matched 605 protected files and the original 459 artifacts"
+  ],
+  "findings_negative": [
+    "Prior Qwen qualification and Ministral failures remain historical E205 evidence and do not qualify the new E206 source/deployment identity",
+    "No fresh local qualification, Ministral retry, real preregistration, selection or confirmation ran",
+    "Independent confirmation still requires a fresh lockbox, and the historical freeze-time aggregate source hash remains unverified"
+  ],
+  "artifacts": [
+    "docs/E206-namespace-amendment.md",
+    "src/pact/e206.py",
+    "src/pact/e206_protocol.py",
+    "src/pact/e206_evaluation.py",
+    "src/pact/e206_confirmation.py",
+    "runs/gpt-track/offline-validation/result.json",
+    "runs/gpt-track/integrity-summary.json",
+    "runs/gpt-track/historical-replay/summary.json"
+  ]
+}

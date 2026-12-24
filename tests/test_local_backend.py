@@ -6,7 +6,7 @@ import pytest
 
 from pact.estimators import llm as L
 from pact.local_backend import (CacheMiss, LocalBackend, loopback_url, strict_json,
-                                validate_output, wire_bytes)
+                                validate_output, wire_bytes, digest)
 
 
 def deployment():
@@ -35,6 +35,21 @@ def test_cache_only_miss_never_calls_transport(tmp_path):
     backend = LocalBackend("test", deployment(), "http://127.0.0.1:8080", tmp_path, transport=forbidden)
     with pytest.raises(CacheMiss):
         backend.complete_json("s", "u", L._risk_schema(), "risk")
+
+
+def test_e206_cache_never_reinterprets_old_e205_response(tmp_path):
+    backend = LocalBackend("test", deployment(), "http://127.0.0.1:8080", tmp_path,
+                           transport=lambda *a: pytest.fail("namespace migration called a model"))
+    identity = backend.identity("s", "u", L._risk_schema(), "risk")
+    assert identity["cache_version"] == "e206-local-v1"
+    old_identity = {**identity, "cache_version": "e205-local-v2"}
+    old_path = tmp_path / (digest(old_identity) + ".json")
+    original = b'{"historical": "leave these original bytes untouched"}\n'
+    old_path.write_bytes(original)
+    assert backend.cache_path("s", "u", L._risk_schema(), "risk") != old_path
+    with pytest.raises(CacheMiss):
+        backend.complete_json("s", "u", L._risk_schema(), "risk")
+    assert old_path.read_bytes() == original
 
 
 @pytest.mark.parametrize("url", ["https://api.openai.com/v1", "http://example.com:8000/v1",

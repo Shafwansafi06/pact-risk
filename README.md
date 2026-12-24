@@ -7,17 +7,35 @@
 > * All results below are on **training data** (grouped cross-validation or scenario-stratified pilot samples),
 >   apart from a few clearly labelled early TF-IDF dev diagnostics.
 > * Nothing has been submitted to Codabench.
-> * E005/E006 have been independently reproduced. E205 continues the historical E007 question with corrected protocol boundaries. Qwen passed its 20-case deployment check twice; Ministral failed its output-validity gate. Cross-model research and selection remain pending, and confirmation requires a fresh lockbox.
-> * The historical research plan is in [`PROPOSAL_v0.3.md`](PROPOSAL_v0.3.md); current E205 execution evidence is in [`docs/E205-ci-qualification-results.md`](docs/E205-ci-qualification-results.md). How to rebuild the archived results is in
+> * E005/E006 have been independently reproduced. E206 continues the historical E007 question (archived as E205 in PR #4) with corrected protocol boundaries. Qwen passed its 20-case deployment check twice; Ministral failed its output-validity gate. Cross-model research and selection remain pending, and confirmation requires a fresh lockbox.
+> * The historical research plan is in [`PROPOSAL_v0.3.md`](PROPOSAL_v0.3.md); archived open-weight execution evidence is in [`docs/E205-ci-qualification-results.md`](docs/E205-ci-qualification-results.md). How to rebuild the archived results is in
 >   [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md), and the experiment log is in [`registry/experiments/`](registry/experiments/) (one file per experiment).
 
 ---
+
+
+## Harsh’s GPT track — 19 December 2026
+
+E201–E205 retain the original team assignments. The earlier open-weight protocol
+now uses **E206**, with fresh artifact identities; its historical E205 evidence is
+unchanged. The GPT backend, Stage C comparison, grouped ablation, full policy-family
+comparison and text-only compiler interfaces are implemented and tested offline.
+**No genuine GPT research predictions or completed GPT scientific experiments
+are available.** The installed CLI reports ChatGPT authentication, but its account
+model/usage lookup timed out and tool-free research execution remains unqualified.
+
+See [the implementation and research status](docs/Harsh-research-track-status.md),
+[E201 access boundaries](docs/E201-codex-backend.md), [E202](docs/E202-gpt-crossmodel.md),
+[E203](docs/E203-strong-estimator.md), [E204](docs/E204-gpt-direct.md),
+[E205 compiler](docs/E205-gpt-compiler.md), and the
+[E206 namespace amendment](docs/E206-namespace-amendment.md). The old 370-example
+complement remains historically exposed; independent confirmation needs a fresh lockbox.
 
 ## Contents
 1. [The task](#1-the-task)
 2. [The idea: separate "how risky?" from "what does the policy say?"](#2-the-idea)
 3. [System architecture](#3-system-architecture)
-4. [Experiments E001–E007 and the E205 successor](#4-experiments)
+4. [Experiments E001–E007 and the E206 successor](#4-experiments)
 5. [What we have learned so far](#5-what-we-have-learned-so-far)
 6. [How far we are from the goal](#6-how-far-we-are-from-the-goal)
 7. [Setting up the environment](#7-setting-up-the-environment)
@@ -145,7 +163,7 @@ flowchart LR
     E3 --> E4["E004<br/>Stage B<br/>50 items"]
     E4 --> E5["E005<br/>Stage C<br/>150 items<br/>FROZEN baselines"]
     E5 --> E6["E006<br/>rare-class<br/>predicate verifier"]
-    E6 --> E7["E205 successor to E007<br/>cross-model verification<br/>deployment gate incomplete"]
+    E6 --> E7["E206 successor to E007<br/>cross-model verification<br/>deployment gate incomplete"]
     style E5 fill:#d7ecd9,stroke:#2e7d32
     style E6 fill:#f6dada,stroke:#c62828
     style E7 fill:#fff3cd,stroke:#b8860b
@@ -289,15 +307,15 @@ Per-predicate diagnosis (verifier vs first pass):
 * ❌ A second opinion from the **same model repeats the same mistakes**. The errors are correlated: φ = 0.56, and when the first pass is wrong the verifier is also wrong 60 % of the time. No setting fixed in advance or tuned by CV beats Symbolic.
 * ✅ The trigger finds the right items: perfect predicates there would add +0.18. The remaining headroom is in how accurately the model reads two specific risk drivers.
 
-### E007 question, continued as E205: cross-model predicate verification
+### E007 question: GPT E202 and the separate local E206 continuation
 
 **Question.**
 * Does a verifier from a **different model family** make less-correlated errors?
 * Is cross-model verification worth more than simply using that model as the estimator, or averaging the two estimators?
 
-The [protocol audit](docs/E205-protocol-integrity.md) found that the proposed 370-example confirmation complement had historical label exposure. E205 uses frozen Stage C membership, policy-derived target predicates, fixed independent decoding, fold-local parameter selection, and provenance-bound completion. A fresh, separately held lockbox is required for confirmation. The old complement is ineligible.
+The [archived protocol audit](docs/E205-protocol-integrity.md) found that the proposed 370-example confirmation complement had historical label exposure. The corrected protocol uses frozen Stage C membership, policy-derived target predicates, fixed independent decoding, fold-local parameter selection, and provenance-bound completion. A fresh, separately held lockbox is required for confirmation. The old complement is ineligible. The [namespace amendment](docs/E206-namespace-amendment.md) preserves E201–E205 for Harsh's original GPT assignments and moves the active local continuation to E206.
 
-The current zero-API-cost CPU deployment study uses **Qwen3-1.7B Q4_K_M** and **Ministral-3-3B-Instruct-2512 Q4_K_M**. The model and execution amendments were recorded before new AgentRisk predictions. The earlier hosted-model proposal remains in the historical proposal and Git history.
+The archived zero-API-cost CPU deployment study used **Qwen3-1.7B Q4_K_M** and **Ministral-3-3B-Instruct-2512 Q4_K_M**. Its measurements below belong to the recorded E205 source revisions. They do not qualify the renamed E206 source and deployment identities. No further local-model inference was run for the GPT-track implementation.
 
 | Stage | Observed status |
 |---|---|
@@ -307,7 +325,7 @@ The current zero-API-cost CPU deployment study uses **Qwen3-1.7B Q4_K_M** and **
 | Architecture selection | Pending: complete response coverage and completed evaluation are required |
 | Independent confirmation | Pending: no fresh lockbox is available |
 
-The synthetic cases test deployment reliability only; they are not scientific accuracy results. Original trial failures, response bytes, source identities, and independent qualification checks are retained in the [CI qualification report](docs/E205-ci-qualification-results.md). The [execution amendment](docs/E205-execution-amendment.md) describes both E205 interfaces and their distinct artifact formats.
+The synthetic cases test deployment reliability only; they are not scientific accuracy results. Original trial failures, source identities, retained response bytes and independent qualification checks remain in the [archived CI qualification report](docs/E205-ci-qualification-results.md). The [archived execution amendment](docs/E205-execution-amendment.md) documents the old interfaces; use the [E206 amendment](docs/E206-namespace-amendment.md) for current commands. The [GPT-track status](docs/Harsh-research-track-status.md) separates implementation from pending GPT inference and scientific results.
 
 ---
 
@@ -321,7 +339,7 @@ The synthetic cases test deployment reliability only; they are not scientific ac
 | Joint risk coupling helps (H3) | better likelihood, no ST1/ST3 gain with Claude | ❌ not supported for Claude |
 | Ensembling with Direct improves macro-F1 | +0.004 at n = 150 (Stage B's +0.10 did not replicate) | ❌ no; ✅ halves under-intervention |
 | Same-model targeted verification fixes rare classes | −0.025 / −0.009 | ❌ negative |
-| Cross-model verification helps | E205 protocol implemented; deployment qualification incomplete | ⏳ research pending |
+| Cross-model verification helps | GPT E202 evaluation implemented; GPT access unverified; separate E206 deployment pending | ⏳ research pending |
 | Following new policies with no retraining (H4, counterfactual consistency) | correct-switch 0.18 with TF-IDF | ⏳ not yet tested with Claude |
 
 **Current competition configuration (not frozen):** Claude risk estimate → Bayes-optimal decoders for ST1/ST2 →
@@ -346,7 +364,7 @@ gantt
     Claude pilot A-C, frozen baselines (E003-E005)    :done, 2026-12-17, 1d
     Rare-class verifier (E006), A13 fix, E007 harness :done, 2026-12-18, 1d
     section Next
-    E205 deployment qualification and exploration    :active, 2026-12-19, 8d
+    GPT access qualification and exploration         :active, 2026-12-19, 8d
     Compiler on held-out policy texts (H4)            :2026-12-21, 10d
     Novelty audit, organiser question on ST3          :2026-12-19, 18d
     section Freeze and submit
@@ -369,8 +387,8 @@ gantt
 | 8 | Rare-class verifier (E006) | ✅ (negative result) |
 | 9 | Inference interfaces and local deployment gates | ✅ implementation; genuine Qwen qualification passed, Ministral incomplete |
 | 10 | Hung-process fix (A13) | ✅ |
-| 11 | E205 cross-model exploration | ⏳ both deployments must qualify |
-| 12 | E205 selection + independent confirmation | ⏳ no fresh lockbox; the historical 152-group complement is ineligible |
+| 11 | E202 GPT cross-model exploration | ⏳ exact GPT access and isolation remain unverified |
+| 12 | Cross-model selection + independent confirmation | ⏳ no fresh lockbox; the historical 152-group complement is ineligible |
 | 13 | NL→DSL compiler evaluated on held-out policy texts (H4) | ⏳ |
 | 14 | Claude on unseen policy families (counterfactual consistency) | ⏳ |
 | 15 | Novelty / literature audit; organiser answer on how the ST3 reference is built | ⏳ |
@@ -403,7 +421,8 @@ oracle-predicate headroom is the clearest remaining lever.
 * **Python 3.10+** (developed on 3.12) and Git.
 * For Claude runs on a subscription: the **Claude Code CLI** (`claude`) installed and logged in. Every call runs as
   `claude -p` and counts against your plan's usage limits, never API billing.
-* The E205 local extension requires pinned llama.cpp and GGUF files. Its loopback inference uses no provider API keys. The generic provider profiles below remain available for separately authorized work.
+* The separate E206 local extension requires pinned llama.cpp and GGUF files. Its loopback inference uses no provider API keys. The generic provider profiles below remain available for separately authorized work.
+* The E201 Codex adapter is implemented and tested offline. Production calls remain blocked until a verified inference isolation boundary is available; installed CLI authentication alone does not establish available models or quota.
 
 ### Install
 ```bash
@@ -430,7 +449,8 @@ python -m pytest -q                   # offline unit and protocol tests
 | Claude Opus 5.5 (subscription) | `claude` CLI, logged in | nothing else; `ANTHROPIC_API_KEY` is deliberately removed from the child process |
 | Claude Opus 5.5 (API) | `ant auth login`, or `ANTHROPIC_API_KEY` | `claude-opus-5-5-api` in `configs/models.json` |
 | NVIDIA Nemotron 3.5 Decision 8B | `NVIDIA_API_KEY`, or a local NIM/vLLM server via `PACT_NEMOTRON_BASE_URL` | id already set |
-| GPT-6 Astra / Sol | `OPENAI_API_KEY` | set `model_id` (or `PACT_MODEL_ID_GPT_6_ASTRA` / `_SOL`) from the provider's model list |
+| GPT track via Codex | ChatGPT-authenticated CLI, subject to account quota and verified isolation | inactive `codex-astra` / `codex-sol` profiles; exact model IDs remain unverified |
+| Generic GPT API profiles | `OPENAI_API_KEY`, only with separate paid-call authorization | existing generic profiles are not a fallback for the zero-cost GPT track |
 | Qwen3.8-27B | local OpenAI-compatible server (vLLM/SGLang); `PACT_QWEN_BASE_URL` | `PACT_MODEL_ID_QWEN3_8_27B` = the served model name |
 
 Rules for model access:
@@ -443,7 +463,7 @@ Rules for model access:
 * **The cache is committed:** 418 Claude Opus 5.5 outputs (Stage A–C risk + Direct, E006 verifier). `runs/cache/` holds the TF-IDF out-of-fold marginals.
 * After `python scripts/fetch_data.py`, every Claude analysis reproduces from the cache with **no model calls and no usage**:
   `python -m pact.pilot_analysis --stage C`, `python -m pact.verifier_eval --stage C`. The independent replay script additionally blocks live transports.
-* **Never edit or delete the historical cache files**: frozen baselines depend on them. New E205 research responses use a separate ignored cache; public exports contain numerical probabilities and provenance. The prospective CI continuation encrypts original research caches to a separately held recipient key.
+* **Never edit or delete the historical cache files**: frozen baselines depend on them. New GPT and E206 research responses use separate ignored caches; public exports contain numerical probabilities and provenance. The prospective local CI continuation encrypts original research caches to a separately held recipient key.
 * The historical Claude archive already contains rationales that may paraphrase AgentRisk trajectories. This change preserves that archive and does not add new AgentRisk text or model rationales to public artifacts. Original fictional synthetic qualification responses can be reviewed separately.
 
 ---
@@ -461,10 +481,15 @@ Rules for model access:
 | `python -m pact.registry list` | list experiments; `freeze --name N --analysis F` writes a frozen baseline |
 | `python -m pact.verifier_eval --stage C [--dry-run \| --call --cap-usd 6]` | E006: rare-class predicate verifier |
 | `python -m pact.bench --model <name> --stage A --max-calls N` | any registered model as a standalone estimator: quality, latency, cost |
-| `python scripts/replay_historical.py --out runs/e205/my-replay` | E005/E006 reproduction with live inference blocked and independently regenerated TF-IDF arrays |
-| `python -m pact.crossmodel --help` | supplied E205 interface; selection requires a fresh lockbox manifest |
-| `python -m pact.e205 --help` | local E205 qualification, preregistration, collection, evaluation, and selection interfaces |
-| `python -m pact.e205_confirmation --help` | future local confirmation: separate registration, collection, and once-only finalization |
+| `python scripts/replay_historical.py --out runs/gpt-track/my-replay` | E005/E006 reproduction with live inference blocked and independently regenerated TF-IDF arrays |
+| `python -m pact.crossmodel --help` | corrected E206 interface; selection requires a fresh lockbox manifest |
+| `python -m pact.e206 --help` | separate local qualification, preregistration, collection, evaluation, and selection interfaces |
+| `python -m pact.e206_confirmation --help` | future local confirmation: separate registration, collection, and once-only finalization |
+| `python -m pact.gpt_crossmodel --help` | E202 scope, model-bound preregistration, collection and exploratory analysis |
+| `python -m pact.gpt_risk_collection --help` | E203 full-training risk collection and numerical exports |
+| `python -m pact.gpt_ablation --help` | E203 grouped component ablations from complete compatible predictions |
+| `python -m pact.gpt_policy_families --help` | E204 fixed policy-family Direct and Symbolic comparison |
+| `python -m pact.gpt_compiler --help` | E205 independent policy compiler comparison |
 | `python -m pact.pipeline compile --policy-text policy.md --reference policies/illustrative-v1.json` | NL policy → DSL with exhaustive equivalence audit |
 
 Full ordering, seeds and guarantees: [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
@@ -483,7 +508,7 @@ runs/                     result JSONs and logs of every experiment; llm_cache/ 
 scripts/fetch_data.py     pinned, hash-verified dataset download
 src/pact/                 the package (see section 3)
 tests/                    offline metrics, policy semantics, reference checks, decision rules,
-                          backends, registry, timeouts, and E205 provenance/confirmation/custody guards
+                          backends, registry, timeouts, GPT experiments, and E206 provenance/confirmation/custody guards
 ```
 
 ---

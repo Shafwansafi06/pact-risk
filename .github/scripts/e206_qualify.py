@@ -26,7 +26,7 @@ import time
 MAX_ARTIFACT_BYTES = 10 * 1024 * 1024
 MAX_LOG_BUNDLE_BYTES = 1024 * 1024
 LOG_CHUNK_CHARS = 3072
-LOG_PREFIX = "E205_LOG_BUNDLE_V1"
+LOG_PREFIX = "E206_LOG_BUNDLE_V1"
 MODELS = ("qwen", "ministral")
 
 
@@ -89,7 +89,7 @@ def stop(process):
 
 
 def declaration(repo, name, spec, environment_sha):
-    template = repo / "runs/e205/deployments" / f"{name}.json"
+    template = repo / "configs/e206/deployments" / f"{name}.json"
     value = read(template)
     asset = spec["models"][name]
     expected = {"file_sha256": asset["sha256"], "revision": asset["revision"],
@@ -153,7 +153,7 @@ def pack(work):
     size = sum(p.stat().st_size for p in files)
     if size > MAX_ARTIFACT_BYTES - 100_000 or len(files) > 500:
         raise ValueError("evidence exceeds the bounded 10 MiB artifact budget")
-    manifest = {"schema_version": "e205-ci-artifact-v1", "raw_data_included": False,
+    manifest = {"schema_version": "e206-ci-artifact-v1", "raw_data_included": False,
                 "weights_included": False, "scope": "synthetic qualification and metadata only",
                 "payload_bytes": size, "max_artifact_bytes": MAX_ARTIFACT_BYTES,
                 "qualification_present": (evidence / "qualification.json").is_file(),
@@ -172,7 +172,7 @@ def encode_log_bundle(artifact):
     """Serialize byte-exact UTF-8 evidence with fixed gzip metadata and bounded size."""
     files = {p.relative_to(artifact).as_posix(): p.read_bytes().decode("utf-8")
              for p in sorted(artifact.rglob("*")) if p.is_file()}
-    raw = json.dumps({"schema_version": "e205-ci-log-bundle-v1", "files": files},
+    raw = json.dumps({"schema_version": "e206-ci-log-bundle-v1", "files": files},
                      sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
     if len(raw) > MAX_ARTIFACT_BYTES:
         raise ValueError("uncompressed log bundle exceeds 10 MiB")
@@ -184,7 +184,7 @@ def encode_log_bundle(artifact):
         raise ValueError("compressed log bundle exceeds 1 MiB")
     encoded = base64.b64encode(compressed).decode("ascii")
     chunks = [encoded[i:i + LOG_CHUNK_CHARS] for i in range(0, len(encoded), LOG_CHUNK_CHARS)]
-    metadata = {"schema_version": "e205-ci-log-bundle-v1", "encoding": "gzip+base64",
+    metadata = {"schema_version": "e206-ci-log-bundle-v1", "encoding": "gzip+base64",
                 "sha256": hashlib.sha256(compressed).hexdigest(),
                 "uncompressed_sha256": hashlib.sha256(raw).hexdigest(),
                 "compressed_bytes": len(compressed), "uncompressed_bytes": len(raw),
@@ -216,7 +216,7 @@ def decode_log_bundle(log_text):
     if len(starts) != 1 or len(ends) != 1:
         raise ValueError("expected exactly one complete evidence log bundle")
     meta = starts[0]
-    if (meta.get("schema_version") != "e205-ci-log-bundle-v1" or meta.get("encoding") != "gzip+base64"
+    if (meta.get("schema_version") != "e206-ci-log-bundle-v1" or meta.get("encoding") != "gzip+base64"
             or meta.get("chunk_chars") != LOG_CHUNK_CHARS):
         raise ValueError("unsupported evidence log encoding")
     bounds = {"compressed_bytes": MAX_LOG_BUNDLE_BYTES, "uncompressed_bytes": MAX_ARTIFACT_BYTES,
@@ -238,7 +238,7 @@ def decode_log_bundle(log_text):
         raise ValueError("uncompressed evidence checksum or size differs")
     payload = json.loads(raw.decode("utf-8"))
     contents = payload.get("files")
-    if payload.get("schema_version") != "e205-ci-log-bundle-v1" or not isinstance(contents, dict) or len(contents) != meta["files"]:
+    if payload.get("schema_version") != "e206-ci-log-bundle-v1" or not isinstance(contents, dict) or len(contents) != meta["files"]:
         raise ValueError("invalid evidence file manifest")
     files = {}
     for name, value in contents.items():
@@ -250,7 +250,7 @@ def decode_log_bundle(log_text):
         files[name] = value.encode("utf-8")
     manifest = json.loads(files["artifact-manifest.json"].decode("utf-8"))
     expected = manifest.get("files", {})
-    if (manifest.get("schema_version") != "e205-ci-artifact-v1" or
+    if (manifest.get("schema_version") != "e206-ci-artifact-v1" or
             set(files) != {*expected, "artifact-manifest.json"} or
             any(hashlib.sha256(files[name]).hexdigest() != digest for name, digest in expected.items()) or
             sum(len(files[name]) for name in expected) != manifest.get("payload_bytes")):
@@ -267,12 +267,12 @@ def execute(repo, work):
         raise ValueError("qualification requires a fresh work directory for this run attempt")
     evidence = work / "evidence"
     evidence.mkdir(parents=True)
-    spec_path = repo / ".github/e205-ci-assets.json"
+    spec_path = repo / ".github/e206-ci-assets.json"
     spec = read(spec_path)
     if spec["threads"] != 4 or set(spec["models"]) != set(MODELS):
         raise ValueError("unreviewed qualification resources or model set")
     environment = {
-        "schema_version": "e205-ci-environment-v1", "scope": "synthetic + token audit only",
+        "schema_version": "e206-ci-environment-v1", "scope": "synthetic + token audit only",
         "platform": platform.platform(), "python": sys.version, "logical_cpus": os.cpu_count(),
         "cpu_information": output(["lscpu", "--json"], repo),
         "memory_information": Path("/proc/meminfo").read_text(),
@@ -290,11 +290,12 @@ def execute(repo, work):
     write_new(evidence / "environment.json", environment)
     write_new(evidence / "assets.json", spec)
     sources = [*sorted((repo / "src/pact").rglob("*.py")), *sorted((repo / "scripts").glob("*.py")),
+               *sorted((repo / "configs/e206/deployments").glob("*.json")),
                *sorted((repo / "policies").glob("*.json")),
                *sorted((repo / "runs/llm_cache").glob("*.json")),
                repo / "registry/frozen/stageC_baselines.json",
-               repo / ".github/scripts/e205_qualify.py", repo / ".github/workflows/e205-qualification.yml",
-               spec_path, repo / ".github/e205-ci-requirements.txt"]
+               repo / ".github/scripts/e206_qualify.py", repo / ".github/workflows/e206-qualification.yml",
+               spec_path, repo / ".github/e206-ci-requirements.txt"]
     source_hashes = {p.relative_to(repo).as_posix(): sha(p) for p in sources}
     write_new(evidence / "sources.json", source_hashes)
     frozen_ids = read(repo / "registry/frozen/stageC_baselines.json")["item_ids"]
@@ -321,7 +322,7 @@ def execute(repo, work):
             receipts[name] = download(asset, model_file)
             deployment = evidence / "deployments" / f"{name}.json"
             write_new(deployment, declaration(repo, name, spec, sha(evidence / "environment.json")))
-            command = [sys.executable, "-u", str(repo / "scripts/e205_local_run.py"),
+            command = [sys.executable, "-u", str(repo / "scripts/e206_local_run.py"),
                        "--phase", "smoke", "--name", name, "--model-file", str(model_file),
                        "--server", str(servers[0]), "--deployment", str(deployment),
                        "--synthetic-dir", str(evidence / "synthetic"),
