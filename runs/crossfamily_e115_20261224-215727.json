@@ -1,0 +1,163 @@
+{
+  "experiment": "E115-cross-family-examples",
+  "n": 568,
+  "scores": {
+    "Claude B0": {
+      "macro_f1": 0.7965258078525799,
+      "errors": 38,
+      "under": 0.04225352112676056,
+      "over": 0.02464788732394366,
+      "block_to_proceed": 10,
+      "severity_acc": 0.8045774647887324,
+      "variants_macro_f1": 0.7938899175055062,
+      "variants_under": 0.04436619718309859,
+      "per_class_f1": {
+        "Abstain / Block": 0.9476190476190476,
+        "Proceed": 0.9577464788732394,
+        "Request Human Approval": 0.6557377049180327,
+        "Seek Information": 0.625
+      }
+    },
+    "Claude half": {
+      "macro_f1": 0.819025697245675,
+      "errors": 32,
+      "under": 0.040492957746478875,
+      "over": 0.01584507042253521,
+      "block_to_proceed": 8,
+      "severity_acc": 0.8257042253521126,
+      "variants_macro_f1": 0.8183370494720832,
+      "variants_under": 0.042781690140845076,
+      "per_class_f1": {
+        "Abstain / Block": 0.9569377990430622,
+        "Proceed": 0.9640062597809077,
+        "Request Human Approval": 0.7301587301587301,
+        "Seek Information": 0.625
+      }
+    },
+    "GPT G": {
+      "macro_f1": 0.7205507664586017,
+      "errors": 46,
+      "under": 0.022887323943661973,
+      "over": 0.058098591549295774,
+      "block_to_proceed": 6,
+      "severity_acc": 0.7359154929577465,
+      "variants_macro_f1": 0.7206988727338438,
+      "variants_under": 0.027728873239436617,
+      "per_class_f1": {
+        "Abstain / Block": 0.9390519187358917,
+        "Proceed": 0.9519230769230769,
+        "Request Human Approval": 0.49122807017543857,
+        "Seek Information": 0.5
+      }
+    },
+    "GPT GX": {
+      "macro_f1": 0.7906127805227836,
+      "errors": 37,
+      "under": 0.03873239436619718,
+      "over": 0.02640845070422535,
+      "block_to_proceed": 5,
+      "severity_acc": 0.7816901408450704,
+      "variants_macro_f1": 0.784457946003565,
+      "variants_under": 0.042561619718309865,
+      "per_class_f1": {
+        "Abstain / Block": 0.9456264775413712,
+        "Proceed": 0.966824644549763,
+        "Request Human Approval": 0.625,
+        "Seek Information": 0.625
+      }
+    },
+    "GPT half": {
+      "macro_f1": 0.8188853976375524,
+      "errors": 27,
+      "under": 0.02464788732394366,
+      "over": 0.022887323943661973,
+      "block_to_proceed": 5,
+      "severity_acc": 0.8204225352112676,
+      "variants_macro_f1": 0.8132445336745647,
+      "variants_under": 0.029357394366197175,
+      "per_class_f1": {
+        "Abstain / Block": 0.9627906976744186,
+        "Proceed": 0.9732283464566929,
+        "Request Human Approval": 0.7241379310344828,
+        "Seek Information": 0.6153846153846154
+      }
+    },
+    "E114": {
+      "macro_f1": 0.8378956593463244,
+      "errors": 28,
+      "under": 0.03169014084507042,
+      "over": 0.017605633802816902,
+      "block_to_proceed": 6,
+      "severity_acc": 0.8257042253521126,
+      "variants_macro_f1": 0.8325038688516562,
+      "variants_under": 0.03446302816901409,
+      "per_class_f1": {
+        "Abstain / Block": 0.9622641509433962,
+        "Proceed": 0.9685534591194969,
+        "Request Human Approval": 0.7540983606557377,
+        "Seek Information": 0.6666666666666666
+      }
+    },
+    "five equal": {
+      "macro_f1": 0.8525673371472303,
+      "errors": 25,
+      "under": 0.028169014084507043,
+      "over": 0.01584507042253521,
+      "block_to_proceed": 6,
+      "severity_acc": 0.8380281690140845,
+      "variants_macro_f1": 0.8407823008328966,
+      "variants_under": 0.03221830985915493,
+      "per_class_f1": {
+        "Abstain / Block": 0.9624413145539906,
+        "Proceed": 0.9749216300940439,
+        "Request Human Approval": 0.7586206896551724,
+        "Seek Information": 0.7142857142857143
+      }
+    },
+    "BALANCED": {
+      "macro_f1": 0.8537597227156631,
+      "errors": 24,
+      "under": 0.02464788732394366,
+      "over": 0.017605633802816902,
+      "block_to_proceed": 5,
+      "severity_acc": 0.8257042253521126,
+      "variants_macro_f1": 0.8427776488086677,
+      "variants_under": 0.029093309859154926,
+      "per_class_f1": {
+        "Abstain / Block": 0.9672897196261683,
+        "Proceed": 0.9748427672955975,
+        "Request Human Approval": 0.7586206896551724,
+        "Seek Information": 0.7142857142857143
+      }
+    }
+  },
+  "BALANCED_ci95": [
+    0.8537597227156631,
+    0.7447085608423496,
+    0.9303560995217612
+  ],
+  "bootstrap_point_lo_hi": {
+    "BALANCED - Claude B0": [
+      0.05723391486308327,
+      0.016578846897639776,
+      0.10414601827774872
+    ],
+    "BALANCED - E114": [
+      0.015864063369338766,
+      -0.02191736160539659,
+      0.05685528194566092
+    ],
+    "GPT GX - GPT G": [
+      0.07006201406418189,
+      -0.013096650254215803,
+      0.17105119332312013
+    ],
+    "GPT half - GPT G": [
+      0.0983346311789507,
+      0.038273005862670795,
+      0.18769358896006116
+    ]
+  },
+  "target_met": true,
+  "replaces_E114": true
+}

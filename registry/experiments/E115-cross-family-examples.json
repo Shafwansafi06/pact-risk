@@ -1,0 +1,24 @@
+{
+  "id": "E115-cross-family-examples",
+  "date": "2026-12-24",
+  "owner": "Shafwan (GPT baseline-prompt estimates: Harsh, E202/E203)",
+  "question": "Does the labelled-examples prompt transfer to GPT-6 Sol, and does an equal-weight two-family ensemble reach macro-F1 0.85?",
+  "split": "train, all 568 items, 302 scenario groups; labelled examples never come from the item's own group; no dev or test data",
+  "n": 568,
+  "model_calls": 568,
+  "preregistration": "registry/frozen/E115_preregistration.json",
+  "result": "runs/crossfamily_e115_20261224-215727.json",
+  "status": "target met on training data; replaces E114 as submission candidate under the frozen rule, pending user approval and a development run",
+  "findings_positive": [
+    "BALANCED macro-F1 0.854 (95% CI 0.745 to 0.930); vs Claude B0 0.797: +0.057 [+0.017, +0.104]",
+    "Errors 24 vs 38; under-intervention 2.5% vs 4.2%, over-intervention 1.8% vs 2.5%, Block->Proceed 5 vs 10; Approval F1 0.76 vs 0.66",
+    "Each family alone, averaging its two prompts, reaches 0.819: Claude half 0.819, GPT half 0.819 (GPT half vs GPT baseline prompt: +0.098 [+0.038, +0.188])"
+  ],
+  "findings_negative": [
+    "Neither family alone reaches 0.85",
+    "The gain over E114 (0.838) is not established: +0.016 [-0.022, +0.057]",
+    "The labelled-examples prompt alone on GPT is not reliably better than the baseline prompt: 0.791 vs 0.721, +0.070 [-0.013, +0.171]",
+    "Mean over the policy variants is 0.843, below 0.85",
+    "All 568 items informed the design, so 0.854 is not an estimate on unseen data; Seek has only 9 items"
+  ]
+}
