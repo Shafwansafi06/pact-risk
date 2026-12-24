@@ -85,7 +85,8 @@ def cmd_freeze(_):
         "caveats": ["all 568 items informed earlier design; not independent confirmation", "9 Seek and 31 Approval items: wide intervals",
                     "silver interventions from executing illustrative-v1 on gold risk labels", "one seed, one fold assignment",
                     "seen before freezing: raw Claude 0.797 and GPT 0.721, logistic calibrators (at best 0.763), the error list on these "
-                    "items, and a 25-item training smoke test whose predictions were not scored",
+                    "items, two small training smoke tests whose predictions were not scored, and the E114 search "
+                    "(Claude, GPT and labelled-example estimates averaged: 0.860 on 520 items)",
                     "development and test data are not used"]}, indent=2, ensure_ascii=False), encoding="utf-8")
     print("wrote", PREREG)
 
