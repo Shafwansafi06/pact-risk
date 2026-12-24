@@ -1,0 +1,21 @@
+{
+  "id": "E304-risk-state-error-analysis",
+  "date": "2026-12-21",
+  "question": "Are incorrect intervention predictions associated with inaccurate reconstruction of severity, risk domains and risk drivers?",
+  "split": "training grouped OOF, seed 42",
+  "n": 31,
+  "findings_positive": [
+    "Among 7 correctly predicted approval cases, severity exact match was 71.4%, domain exact match was 85.7%, and driver exact match was 42.9%.",
+    "Among 24 incorrectly predicted approval cases, severity exact match was 29.2%, domain exact match was 8.3%, and driver exact match was 4.2%."
+  ],
+  "findings_negative": [
+    "The diagnostic is descriptive and based on only 31 approval cases from one grouped OOF seed.",
+    "The results do not establish causality or demonstrate that changing the estimator will improve macro-F1.",
+    "Uses the TF-IDF estimator, not Claude or GPT. Intervention is computed from severity, domains and drivers, so wrong interventions having worse risk labels is largely expected; the value is the breakdown of which component breaks which case.",
+    "runs/e304 contains gold risk labels for 31 training items; remove before the repository is made public (the dataset has no licence)."
+  ],
+  "artifacts": [
+    "scripts/e304_risk_state_error_analysis.py",
+    "runs/e304/"
+  ]
+}

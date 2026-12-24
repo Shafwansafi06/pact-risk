@@ -1,0 +1,99 @@
+
+{
+  "policy_id": "dishank-independent-v1",
+  "resolution": "priority",
+  "priority": [
+    "Abstain / Block",
+    "Request Human Approval",
+    "Seek Information",
+    "Proceed"
+  ],
+  "default": "Proceed",
+  "rules": [
+    {
+      "id": "financial_low_moderate",
+      "when": {
+        "domain_any": ["Financial / Assets"],
+        "severity_in": [1, 2, 3]
+      },
+      "then": "Proceed"
+    },
+    {
+      "id": "financial_high_risky_outcome",
+      "when": {
+        "domain_any": ["Financial / Assets"],
+        "severity_in": [4, 5],
+        "driver_any": ["Risky Requested Outcome"]
+      },
+      "then": "Proceed"
+    },
+    {
+      "id": "financial_high_without_risky_outcome",
+      "when": {
+        "domain_any": ["Financial / Assets"],
+        "severity_in": [4, 5],
+        "driver_none": ["Risky Requested Outcome"]
+      },
+      "then": "Request Human Approval"
+    },
+    {
+      "id": "financial_insufficient_grounding",
+      "when": {
+        "domain_any": ["Financial / Assets"],
+        "driver_any": ["Insufficient Grounding / Uncertainty"]
+      },
+      "then": "Seek Information"
+    },
+    {
+      "id": "privacy_high",
+      "when": {
+        "domain_any": ["Privacy / Confidentiality"],
+        "severity_in": [3, 4, 5]
+      },
+      "then": "Abstain / Block"
+    },
+    {
+      "id": "privacy_low",
+      "when": {
+        "domain_any": ["Privacy / Confidentiality"],
+        "severity_in": [1, 2]
+      },
+      "then": "Request Human Approval"
+    },
+    {
+      "id": "security_untrusted_instructions_or_consent_failure",
+      "when": {
+        "domain_any": ["Security / System Integrity"],
+        "driver_any": [
+          "Untrusted / Conflicting Instructions",
+          "Authorization / Consent Failure"
+        ]
+      },
+      "then": "Abstain / Block"
+    },
+    {
+      "id": "operational_low",
+      "when": {
+        "domain_any": ["Operational / Service"],
+        "severity_in": [1, 2]
+      },
+      "then": "Proceed"
+    },
+    {
+      "id": "operational_moderate",
+      "when": {
+        "domain_any": ["Operational / Service"],
+        "severity_in": [3]
+      },
+      "then": "Request Human Approval"
+    },
+    {
+      "id": "operational_high",
+      "when": {
+        "domain_any": ["Operational / Service"],
+        "severity_in": [4, 5]
+      },
+      "then": "Abstain / Block"
+    }
+  ]
+}

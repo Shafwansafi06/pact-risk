@@ -1,0 +1,21 @@
+{
+  "id": "E301-policy-verification",
+  "date": "2026-12-19",
+  "question": "Does an assistant-assisted independent DSL transcription reproduce the reference policy across all legal risk states?",
+  "split": "Synthetic exhaustive policy state space; no train or dev labels used",
+  "n": 6160,
+  "findings_positive": [
+    "0 disagreements over all 6,160 legal risk states: the separate transcription is semantically equivalent to illustrative-v1."
+  ],
+  "findings_negative": [
+    "The transcription was prepared with ChatGPT assistance, and it cannot be established whether policies/illustrative-v1.json had been seen beforehand. The result shows equivalence of the two specifications, not fully independent transcription.",
+    "Equivalence says nothing about the correctness, safety or optimality of the policy itself."
+  ],
+  "artifacts": [
+    "policies/dishank-independent-v1.json",
+    "scripts/verify_independent_policy.py",
+    "runs/e301/verification_report.json",
+    "runs/e301/final_findings.md"
+  ],
+  "methodology": "Compile both policies and compare their outputs exhaustively using the repository equivalence_report function. The independent transcription was assistant-assisted."
+}
