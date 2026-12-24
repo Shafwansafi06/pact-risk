@@ -14,3 +14,6 @@ data/processed/
 runs/oracle_dev/
 *.zip
 .pytest_cache/
+
+# Paper sources (LaTeX, bib, figures) are kept outside GitHub
+paper/
