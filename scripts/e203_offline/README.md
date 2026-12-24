@@ -1,5 +1,7 @@
 # E203 offline reproduction
 
+> **Dependencies on `main`.** `scripts/e203_review_statistics.py` runs on `main`. The scripts in this folder import `pact.e206_protocol` and `pact.local_backend`, which live on Harsh's research-tooling branches (PRs #4 and #5) and are not yet on `main`. Run them from that branch until those modules land.
+
 Run from the repository root with Python 3.11 and NumPy, SciPy, and scikit-learn. The original follow-up receipts used versions 2.3.5, 1.17.0, and 1.8.0. Use authorized local copies of the archives and reports listed in the results document. The source scripts for calibration, the historical verifier, numeric gates, and text gates are preserved from the supplied archives. The specialist replay and review statistics were added for PR #9.
 
 The review statistics command reads the saved E202 and E203 OOF arrays directly. Place the evaluation, calibration, and gate ZIPs and the E202 and E203 reports in the private input directory. Add the saved `E203-text-results` folder there to audit the text folds. Choose a new private output directory.
