@@ -1,0 +1,21 @@
+{
+  "id": "E302-policy-text-robustness",
+  "date": "2026-12-20",
+  "question": "How robust is the deterministic policy-text parser to controlled formatting, structural, and wording changes in rendered policy text?",
+  "split": "Synthetic rendered illustrative-v1 policy; no train or dev labels used",
+  "n": 8,
+  "findings_positive": [
+    "4 of 8 variants (V0 unchanged baseline, V1, V3, V4) compile and stay equivalent over all 6,160 states: extra blank lines and reordered rules or conditions are handled."
+  ],
+  "findings_negative": [
+    "V2, V6 and V7 fail with an error.",
+    "V5 (`1. If` -> `Rule 1: If`) fails silently: the parser recovers 0 of 10 rules, compilation succeeds with the default Proceed, and the result disagrees on 2,560 of 6,160 states (41.56%). This is a fail-open bug in the existing policy_text.parse, addressed separately in PR #12.",
+    "Fixed-format parser robustness only; says nothing about understanding arbitrary natural-language policies (that is E305, the LLM compiler test)."
+  ],
+  "artifacts": [
+    "scripts/e302_policy_text_robustness.py",
+    "runs/e302/robustness_report.json",
+    "runs/e302/final_findings.md"
+  ],
+  "methodology": "Apply eight fixed text variants (fixed before running, but not separately preregistered) to the deterministic rendering of illustrative-v1. Record parser acceptance, compilation success, and exhaustive semantic equivalence over the 6160 legal risk states where compilation succeeds. Treat wording changes as negative robustness tests, not as a general NLP capability benchmark."
+}
