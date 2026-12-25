@@ -1,0 +1,33 @@
+{
+  "id": "E205b-cpu-deployment-preflight",
+  "date": "2026-12-19",
+  "owner": "Harsh",
+  "question": "Can the pinned Qwen and Ministral local deployments complete the required synthetic schema qualification on the available cloud CPU workspace?",
+  "split": "20 original synthetic fixture cases, no AgentRisk generation; incomplete qualification trials and separate resource probes",
+  "n": 20,
+  "n_definition": "Size of the fixed synthetic fixture, not the number of completed qualification cases",
+  "status": "qualification incomplete; local inference stopped; no research predictions or selection",
+  "findings_positive": [
+    "Both Q4_K_M weight files and the pinned llama.cpp runtime were downloaded, checksum-verified, and loaded without a GPU or paid API.",
+    "Six persisted qualification-trial responses across three deployment versions passed the current schema validator; these include repeated cases and do not constitute a 20-case gate.",
+    "The original task schema order is preserved on the native HTTP wire and bound into v2 request-cache identity.",
+    "The integrated offline suite passed 186 tests; both historical cache replays succeeded and all 459 historical artifact checksums remained unchanged."
+  ],
+  "findings_negative": [
+    "Neither model completed its 20-case synthetic qualification or full 150-risk/99-verifier context audit.",
+    "The same original Qwen risk prompt and parsed output took about 54 and 165 seconds in separate default-poll runs; a verifier request exceeded the 180-second timeout.",
+    "Polling disabled completed the same risk response in about 128 seconds; passive OpenMP timed out at 180 seconds. Neither scheduling variant was adopted.",
+    "Twelve trial attempt allocations yielded six persisted responses, two logged timeouts and four interrupted allocations without a persisted result/failure record. Original evidence and consumed allocations were retained.",
+    "The historical 370-example complement remains exposed; independent confirmation still requires a fresh annotated lockbox.",
+    "No AgentRisk model predictions, model-selection outcome, official competition score, or independent confirmation is reported."
+  ],
+  "api_expenditure_usd": 0,
+  "artifacts": [
+    "runs/e205/local-preflight-summary.json",
+    "runs/e205/validation-before-ci.json",
+    "runs/e205/offline-tests-20261219-final.txt",
+    "runs/e205/historical-replay/summary.json",
+    "runs/e205/post-integration-replay/summary.json",
+    "docs/E205-execution-amendment.md"
+  ]
+}

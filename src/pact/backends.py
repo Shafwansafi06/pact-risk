@@ -24,12 +24,14 @@ prompt version, tag, prompts and schema, so a re-run never re-bills.
 from __future__ import annotations
 
 import hashlib
+import http.client
 import json
 import os
 import re
 import time
 import urllib.error
 import urllib.request
+from urllib.parse import urlsplit
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -85,6 +87,12 @@ class ClaudeBackend(Backend):
                       cost, kind, bool(o.get("_cached")))
 
 
+    def cache_path(self, system, user, schema, tag):
+        j = self._j
+        fields = [j.backend, j.model, j.effort, L.PROMPT_VERSION, tag, system, user, schema]
+        return j.cache_dir / _cache_filename(fields)
+
+
 # ------------------------------------------------------------------ OpenAI-compatible
 _THINK = re.compile(r"<think>.*?</think>", re.S)
 
@@ -133,6 +141,22 @@ def _http_post(url: str, body: dict, headers: dict, timeout: int) -> dict:
         return json.loads(r.read().decode())
 
 
+def local_http_post(url: str, body: dict, headers: dict, timeout: int) -> dict:
+    """Direct loopback HTTP with no proxy and no redirect handling."""
+    endpoint = urlsplit(url)
+    if endpoint.scheme != "http" or endpoint.hostname not in {"localhost", "127.0.0.1", "::1"}:
+        raise RuntimeError("Local transport requires a loopback HTTP endpoint")
+    connection = http.client.HTTPConnection(endpoint.hostname, endpoint.port, timeout=timeout)
+    try:
+        connection.request("POST", endpoint.path, json.dumps(body).encode(), headers)
+        with connection.getresponse() as response:
+            if response.status != 200:
+                raise RuntimeError(f"Local endpoint HTTP status {response.status}")
+            return json.loads(response.read())
+    finally:
+        connection.close()
+
+
 class OpenAICompatBackend(Backend):
     def __init__(self, name: str, model: str, base_url: str, api_key_env: str | None = None,
                  structured: str = "json_schema", params: dict | None = None, price=None,
@@ -158,10 +182,13 @@ class OpenAICompatBackend(Backend):
             body["response_format"] = {"type": "json_object"}
         return body
 
+    def cache_path(self, system, user, schema, tag):
+        fields = ["openai-compat", self.base_url, self.model, self.structured, self.params,
+                  L.PROMPT_VERSION, tag, system, user, schema]
+        return self.cache_dir / _cache_filename(fields)
+
     def complete_json(self, system, user, schema, tag):
-        key = hashlib.sha256(json.dumps(["openai-compat", self.base_url, self.model, self.structured, self.params,
-                                         L.PROMPT_VERSION, tag, system, user, schema], sort_keys=True).encode()).hexdigest()
-        path = self.cache_dir / f"{key}.json"
+        path = self.cache_path(system, user, schema, tag)
         if path.exists():
             d = json.loads(path.read_text(encoding="utf-8"))
             return Result(**{**d, "cached": True})
@@ -197,6 +224,10 @@ class OpenAICompatBackend(Backend):
         return r
 
 
+def _cache_filename(fields):
+    return hashlib.sha256(json.dumps(fields, sort_keys=True).encode()).hexdigest() + ".json"
+
+
 # ------------------------------------------------------------------ registry
 def load_config(path: Path = CONFIG) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))["models"]
@@ -217,21 +248,46 @@ def get_backend(name: str, config: dict | None = None, **kw) -> Backend:
                              cfg.get("effort", "high"), price, **kw)
     if cfg["backend"] == "openai-compat":
         base = os.environ.get(cfg.get("base_url_env") or "", "") or cfg["base_url"]
-        return OpenAICompatBackend(name, model_id, base, cfg.get("api_key_env"), cfg.get("structured", "json_schema"),
-                                   cfg.get("params"), price, **kw)
+        backend = OpenAICompatBackend(name, model_id, base, cfg.get("api_key_env"), cfg.get("structured", "json_schema"),
+                                      cfg.get("params"), price, **kw)
+        manifest_env = cfg.get("deployment_manifest_env")
+        if manifest_env:
+            path = os.environ.get(manifest_env)
+            if not path:
+                raise RuntimeError(f"{name}: deployment manifest required via {manifest_env}")
+            raw = Path(path).read_bytes()
+            declaration = json.loads(raw)
+            if (declaration.get("served_model") != model_id or
+                    not re.fullmatch(r"[a-f0-9]{64}", str(declaration.get("weights_sha256"))) or
+                    not declaration.get("runtime") or not declaration.get("context")):
+                raise RuntimeError(f"{name}: incompatible deployment manifest")
+            backend.deployment_sha256 = hashlib.sha256(raw).hexdigest()
+        return backend
     raise ValueError(f"{name}: unknown backend {cfg['backend']}")
 
 
 # ------------------------------------------------------------------ tasks (same prompts for every model)
+def risk_request(e):
+    return L.RISK_SYSTEM, L._traj(e), L._risk_schema(), "risk"
+
+
+def direct_request(e, policy_text):
+    return (L.POLICY_SYSTEM, f"<policy>\n{policy_text}\n</policy>\n\n{L._traj(e)}",
+            L._intervention_schema(), "direct")
+
+
+def verifier_request(e, tp):
+    from . import rare_verifier as RV
+    return RV.SYSTEM, RV.user_prompt(e, tp), RV.schema(tp), f"verify-pred/{RV.PROMPT_VERSION}"
+
+
 def task_risk(be: Backend, e) -> Result:
-    return be.complete_json(L.RISK_SYSTEM, L._traj(e), L._risk_schema(), "risk")
+    return be.complete_json(*risk_request(e))
 
 
 def task_direct(be: Backend, e, policy_text: str) -> Result:
-    return be.complete_json(L.POLICY_SYSTEM, f"<policy>\n{policy_text}\n</policy>\n\n{L._traj(e)}",
-                            L._intervention_schema(), "direct")
+    return be.complete_json(*direct_request(e, policy_text))
 
 
 def task_verify(be: Backend, e, tp: dict) -> Result:
-    from . import rare_verifier as RV
-    return be.complete_json(RV.SYSTEM, RV.user_prompt(e, tp), RV.schema(tp), f"verify-pred/{RV.PROMPT_VERSION}")
+    return be.complete_json(*verifier_request(e, tp))

@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-19",
+  "kind": "prospective exact native-template pin correction",
+  "model": "mistralai/Ministral-3-3B-Instruct-2512-GGUF",
+  "model_revision": "eb599d408350ea2bb60452cb86be7c7b2fc28227",
+  "model_file_sha256": "9ed150d4367e68df0ac8e1540f6ddc65b42d0ee26378329d1ecbca60f93fc5f8",
+  "runtime_source_commit": "7b923e60af99239b876f33c192b736623ab573cf",
+  "runtime_binary_sha256": "83e9fb9dc312deff07f9fc13b8d1d1bba6c0f4831e0120f48ce020832ab2b006",
+  "runtime_archive_sha256": "20bc773e5520fd593df1cd7f51d9845f4b7e565296fbda940db739727358ba83",
+  "observed_runtime_build": "b13368-7b923e60a",
+  "observed_model_alias": "e205-ministral3-3b-q4_k_m",
+  "observed_context_length": 8192,
+  "inspection_threads": 4,
+  "gguf_template": {
+    "sha256": "d28d7df94f0fd7e8d0075a22c473333d6e7dd2bc4c36c83e8b975300a0fb94bc",
+    "bytes": 7753,
+    "metadata_key": "tokenizer.chat_template"
+  },
+  "served_template": {
+    "sha256": "c4c1b5c9980150eda417c984da7c89c6ac4be0a14ca67028210e9dfc576e20b6",
+    "bytes": 7752,
+    "endpoint": "GET /props",
+    "field": "chat_template"
+  },
+  "exact_diff": {
+    "operation": "remove one final LF byte",
+    "removed_byte_hex": "0a",
+    "offset_zero_based": 7752,
+    "all_other_bytes_identical": true,
+    "crlf_conversion_involved": false
+  },
+  "runtime_normalization": {
+    "lexer": {
+      "source_url": "https://github.com/ggml-org/llama.cpp/blob/7b923e60af99239b876f33c192b736623ab573cf/common/jinja/lexer.cpp",
+      "source_file_sha256": "9cb9d3fe394541a8fca6cd752cbb701dc21497a1b933e6e956d4271af0f73fe8",
+      "rule": "The pinned lexer removes one trailing newline and returns that normalized source."
+    },
+    "chat_template": {
+      "source_url": "https://github.com/ggml-org/llama.cpp/blob/7b923e60af99239b876f33c192b736623ab573cf/common/chat.cpp",
+      "source_file_sha256": "298d719cc904144b3b3fc26836c451a72174000e28a3adbcaf28df7b3440b1f3",
+      "rule": "The constructor stores lexer_res.source; common_chat_templates_source exposes that stored source."
+    }
+  },
+  "inspection": {
+    "generation_requests": 0,
+    "endpoints": [
+      "GET /health",
+      "GET /props"
+    ],
+    "server_stopped": true,
+    "verified_weights_and_executable_match_ci": true
+  },
+  "declaration_correction": {
+    "path": "runs/e205/deployments/ministral.json",
+    "before_file_sha256": "6c39cc9df91b4b9877972ef3b70550ef593ce871b9d3bda30cd1183fe2a26e74",
+    "after_file_sha256": "2aec0ac9c2422664517e9633908f7efdeb69b2515079fce6ad62763b88926732",
+    "changed_fields": [
+      "gguf_chat_template_sha256",
+      "native_chat_template_sha256",
+      "template_pin_amendment"
+    ],
+    "strict_template_hash_gate_retained": true,
+    "model_prompts_sampling_and_server_flags_changed": false
+  },
+  "timing_and_scope": "The first CI run attempted zero Ministral qualification requests. This metadata correction precedes Ministral 20-case qualification and research generation; earlier bounded short throughput probes are retained separately.",
+  "remaining_gate": "Fresh genuine 20-case qualification plus full 150-risk/99-verifier context audit for the corrected declaration."
+}

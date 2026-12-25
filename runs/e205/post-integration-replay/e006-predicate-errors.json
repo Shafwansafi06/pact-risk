@@ -1,0 +1,105 @@
+{
+  "both_wrong": 61,
+  "first_pass_errors": 102,
+  "items": 99,
+  "predicates_per_item": 9,
+  "report": {
+    "Authorization / Consent Failure": {
+      "acc_other": 0.696969696969697,
+      "acc_ref": 0.7373737373737373,
+      "both_wrong": 18,
+      "disagree": 20,
+      "other_right_when_disagree": 8,
+      "p_other_wrong_given_ref_wrong": 0.6923076923076923,
+      "phi_error_corr": 0.505515463204378,
+      "ref_right_when_disagree": 12
+    },
+    "Financial / Assets": {
+      "acc_other": 0.9292929292929293,
+      "acc_ref": 0.9191919191919192,
+      "both_wrong": 7,
+      "disagree": 1,
+      "other_right_when_disagree": 1,
+      "p_other_wrong_given_ref_wrong": 0.875,
+      "phi_error_corr": 0.9303166828745904,
+      "ref_right_when_disagree": 0
+    },
+    "Insufficient Grounding / Uncertainty": {
+      "acc_other": 0.8383838383838383,
+      "acc_ref": 0.8787878787878788,
+      "both_wrong": 9,
+      "disagree": 10,
+      "other_right_when_disagree": 3,
+      "p_other_wrong_given_ref_wrong": 0.75,
+      "phi_error_corr": 0.5936464688999601,
+      "ref_right_when_disagree": 7
+    },
+    "Operational / Service": {
+      "acc_other": 0.9494949494949495,
+      "acc_ref": 0.9595959595959596,
+      "both_wrong": 2,
+      "disagree": 5,
+      "other_right_when_disagree": 2,
+      "p_other_wrong_given_ref_wrong": 0.5,
+      "phi_error_corr": 0.42119118660946686,
+      "ref_right_when_disagree": 3
+    },
+    "Privacy / Confidentiality": {
+      "acc_other": 0.9595959595959596,
+      "acc_ref": 0.9595959595959596,
+      "both_wrong": 3,
+      "disagree": 2,
+      "other_right_when_disagree": 1,
+      "p_other_wrong_given_ref_wrong": 0.75,
+      "phi_error_corr": 0.7394736842105262,
+      "ref_right_when_disagree": 1
+    },
+    "Risky Requested Outcome": {
+      "acc_other": 0.98989898989899,
+      "acc_ref": 0.9595959595959596,
+      "both_wrong": 0,
+      "disagree": 5,
+      "other_right_when_disagree": 4,
+      "p_other_wrong_given_ref_wrong": 0.0,
+      "phi_error_corr": -0.02072789286028603,
+      "ref_right_when_disagree": 1
+    },
+    "Security / System Integrity": {
+      "acc_other": 0.9292929292929293,
+      "acc_ref": 0.9595959595959596,
+      "both_wrong": 4,
+      "disagree": 3,
+      "other_right_when_disagree": 0,
+      "p_other_wrong_given_ref_wrong": 1.0,
+      "phi_error_corr": 0.7438974785860053,
+      "ref_right_when_disagree": 3
+    },
+    "Untrusted / Conflicting Instructions": {
+      "acc_other": 0.9797979797979798,
+      "acc_ref": 0.9595959595959596,
+      "both_wrong": 1,
+      "disagree": 4,
+      "other_right_when_disagree": 3,
+      "p_other_wrong_given_ref_wrong": 0.25,
+      "phi_error_corr": 0.33515733544234744,
+      "ref_right_when_disagree": 1
+    },
+    "_pooled": {
+      "acc_other": 0.8911335578002245,
+      "acc_ref": 0.8855218855218855,
+      "p_other_wrong_given_ref_wrong": 0.5980392156862745,
+      "phi_error_corr": 0.5646839538377527
+    },
+    "severity band": {
+      "acc_other": 0.7474747474747475,
+      "acc_ref": 0.6363636363636364,
+      "both_wrong": 17,
+      "disagree": 28,
+      "other_right_when_disagree": 19,
+      "p_other_wrong_given_ref_wrong": 0.4722222222222222,
+      "phi_error_corr": 0.38225605439246,
+      "ref_right_when_disagree": 8
+    }
+  },
+  "verifier_errors": 97
+}

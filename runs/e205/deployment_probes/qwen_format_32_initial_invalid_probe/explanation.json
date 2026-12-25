@@ -1,0 +1,4 @@
+{
+  "kind": "synthetic format throughput probe; no research labels or accuracy",
+  "initial_probe_issue": "ignore_eos=True conflicts with llama.cpp grammar; corrected probe omits ignore_eos in all arms. Deployment never sets ignore_eos."
+}

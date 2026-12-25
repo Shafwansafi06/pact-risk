@@ -1,0 +1,14 @@
+{
+  "scope": "offline protocol validation only; no inference, downloads, or GitHub writes",
+  "yaml_and_three_bash_blocks": "passed",
+  "python_compilation": "passed",
+  "public_standard_runner_and_read_only_permissions": "passed",
+  "actions_artifact_and_cache_uploads": "absent",
+  "four_thread_declarations_and_pinned_assets": "passed against current templates",
+  "deterministic_gzip": "passed",
+  "timestamped_log_roundtrip": "byte-exact, including UTF-8 and CRLF",
+  "allowlist": "passed; data, weights, logs, research output and credential fixtures excluded",
+  "incomplete_duplicate_reordered_and_corrupt_chunks": "rejected",
+  "compressed_1_MiB_and_uncompressed_10_MiB_caps": "enforced",
+  "failed_job_cannot_publish_eligible_true": "completed guard and exception status reviewed"
+}

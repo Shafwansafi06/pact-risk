@@ -54,6 +54,30 @@
       "price_per_mtok": null,
       "notes": "Open weights served locally (e.g. vLLM/SGLang OpenAI-compatible server); model_id = the served model name. Local runs: cost unknown unless you enter a GPU-hour equivalent."
     },
+    "e205-qwen": {
+      "family": "Qwen",
+      "backend": "openai-compat",
+      "base_url": "http://127.0.0.1:8000/v1",
+      "api_key_env": null,
+      "model_id": null,
+      "deployment_manifest_env": "PACT_E205_QWEN_DEPLOYMENT",
+      "structured": "json_schema",
+      "params": {"temperature": 0, "seed": 42, "max_tokens": 1024},
+      "price_per_mtok": null,
+      "notes": "Draft profile for Qwen3-4B-Instruct-2507. Set the pinned served ID after feasibility review."
+    },
+    "e205-ministral": {
+      "family": "Mistral",
+      "backend": "openai-compat",
+      "base_url": "http://127.0.0.1:8000/v1",
+      "api_key_env": null,
+      "model_id": null,
+      "deployment_manifest_env": "PACT_E205_MINISTRAL_DEPLOYMENT",
+      "structured": "json_schema",
+      "params": {"temperature": 0, "seed": 42, "max_tokens": 1024},
+      "price_per_mtok": null,
+      "notes": "Draft profile for Ministral-3-3B-Instruct-2512. Serve one deployment at a time."
+    },
     "nemotron": {
       "family": "NVIDIA Nemotron",
       "backend": "openai-compat",

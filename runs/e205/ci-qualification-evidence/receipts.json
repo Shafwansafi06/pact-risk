@@ -1,0 +1,78 @@
+{
+  "schema_version": "e205-ci-published-bundle-receipts-v1",
+  "scope": "Two original synthetic qualification runs and label-free token audits; no research predictions or dataset text. Exact UTF-8 bundle lines copied from connector job logs; every decoded original file byte preserved.",
+  "decoder_file": ".github/scripts/e205_qualify.py",
+  "decoder_sha256": "43ec82b46c0f9d9201b0ccf4d295dbf8e38a065b7012a1aace5d7a888e30ee94",
+  "decoder_function": "decode_log_bundle",
+  "runs": [
+    {
+      "name": "first-run",
+      "run_id": 50474550198,
+      "job_id": 155742909724,
+      "head_sha": "1734453975ef42a1d9c4027ff0e4a15f9747dc19",
+      "run_url": "https://github.com/Shafwansafi06/pact-risk/actions/runs/50474550198",
+      "full_connector_log_sha256": "11af7be045639a3548001a932690091257de3859b3cf54ee08d7da91c53ad337",
+      "full_connector_log_bytes": 141806,
+      "bundle_file": "first-run-bundle.txt",
+      "bundle_excerpt_sha256": "aebba5a186a367bbf0026983c7fd525f550954d6b5c0f419809c76cd816e8483",
+      "bundle_excerpt_bytes": 101816,
+      "bundle_encoding_metadata": {
+        "chunk_chars": 3072,
+        "chunks": 33,
+        "compressed_bytes": 74377,
+        "encoding": "gzip+base64",
+        "files": 53,
+        "schema_version": "e205-ci-log-bundle-v1",
+        "sha256": "fa5c9f62d0aff777629c07bbdc4aea7ed86580dbefd9ae4c60f44ee5b600250a",
+        "uncompressed_bytes": 304073,
+        "uncompressed_sha256": "797244f71e76ebd58a81867882a5eb8e49936d66c376e9a9cb1aae4925001aee"
+      },
+      "decoded_file_count": 53,
+      "decoded_original_file_bytes": 281609,
+      "byte_identical_to_original_decoded_evidence": true,
+      "allowlist_and_all_file_hashes_verified": true,
+      "independent_validation_file": "first-run-validation.json",
+      "independent_validation_sha256": "81fd9af86d604c73dc98c0f60b48c49584d2496fc0dfc358b86831c4bc193d0d"
+    },
+    {
+      "name": "second-run",
+      "run_id": 50475612997,
+      "job_id": 155746221654,
+      "head_sha": "249b488c7e939295bad3cb52920024c9d0b1a870",
+      "run_url": "https://github.com/Shafwansafi06/pact-risk/actions/runs/50475612997",
+      "full_connector_log_sha256": "c40e95b17027ab10ce728ed44ec1e5e5cafcc179f9d86f40ba382ca551a9e1cc",
+      "full_connector_log_bytes": 144761,
+      "bundle_file": "second-run-bundle.txt",
+      "bundle_excerpt_sha256": "e8e9ad8707d3f673e1dd271e3c2161a7de57174ac887376833cd0c47ccd6698f",
+      "bundle_excerpt_bytes": 103460,
+      "bundle_encoding_metadata": {
+        "chunk_chars": 3072,
+        "chunks": 33,
+        "compressed_bytes": 75611,
+        "encoding": "gzip+base64",
+        "files": 57,
+        "schema_version": "e205-ci-log-bundle-v1",
+        "sha256": "1b5cd30afe822f8be023cc507af29213483267495cba7ebbcc7df7a524e01af6",
+        "uncompressed_bytes": 310727,
+        "uncompressed_sha256": "be158d86990ac941cb864ed01d367a494ac1004c5af04832a71bc39b0eea437c"
+      },
+      "decoded_file_count": 57,
+      "decoded_original_file_bytes": 287559,
+      "byte_identical_to_original_decoded_evidence": true,
+      "allowlist_and_all_file_hashes_verified": true,
+      "independent_validation_file": "second-run-validation.json",
+      "independent_validation_sha256": "ad7a9f5f294ff24fd763cd09ca19cc76bbd21dbec44f9baad28486c0ff67292a"
+    }
+  ],
+  "second_validation_source_mismatch_followup": {
+    "initial_flag_preserved": true,
+    "file": "src/pact/e205.py",
+    "ci_head": "249b488c7e939295bad3cb52920024c9d0b1a870",
+    "fetched_source_url": "https://raw.githubusercontent.com/Shafwansafi06/pact-risk/249b488c7e939295bad3cb52920024c9d0b1a870/src/pact/e205.py",
+    "fetched_source_sha256": "d9c49c0688921e7b17bcb9e71ea3ce8a13fad85126497b9e46d250196f65a3d0",
+    "matches_ci_receipt": true,
+    "later_workspace_sha256_at_review": "b13fe3cb8666399c77ce7aa0ad71e8af6086ffc9df3ff4e9de987b765def4dfb",
+    "difference": "Later public-inference-metadata sanitization in workspace. Qualification belongs to the recorded CI source/deployment and is not automatically transferred to later source."
+  },
+  "privacy_review": "Allowlisted bundle contains synthetic fixtures/results, model/runtime declarations, dependency and runner platform metadata, source/file hashes and token audit IDs/hashes. No credentials, model weights, raw AgentRisk trajectories or research labels are included."
+}

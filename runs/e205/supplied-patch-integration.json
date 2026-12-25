@@ -1,0 +1,115 @@
+{
+  "source": "Full original E205 review patch supplied inline by user on 2026-12-19",
+  "base_commit": "b1b27d8b93ac2cef9176f659a6bd1afea40153d7",
+  "files": [
+    {
+      "path": ".gitignore",
+      "supplied_patch_git_blob_prefix": "4e6999a",
+      "integrated_git_blob": "4e6999a13d6ddf435073699328c97883b4032f18",
+      "matches": true,
+      "sha256": "6adfad941efbe4bf77a7d580975a149c878c54926383613bb236ce530279a89f"
+    },
+    {
+      "path": "REPRODUCIBILITY.md",
+      "supplied_patch_git_blob_prefix": "e0c312d",
+      "integrated_git_blob": "e0c312de853f2f6cb768bbb3ffff34d5accbd669",
+      "matches": true,
+      "sha256": "7a9d599ee681cbe186b36673ee03628d1b738f1ac96d2cee9fda132c96833071"
+    },
+    {
+      "path": "configs/models.json",
+      "supplied_patch_git_blob_prefix": "c9f70e6",
+      "integrated_git_blob": "c9f70e65261c2c2469edcff78ab23bf37c253441",
+      "matches": true,
+      "sha256": "25760fa76afbb47dd943ccd8813754031bbb2cd2db446e6a85d33aa58822f6c5"
+    },
+    {
+      "path": "src/pact/backends.py",
+      "supplied_patch_git_blob_prefix": "573e64f",
+      "integrated_git_blob": "573e64f61a90593967b7650db553623df97b2203",
+      "matches": true,
+      "sha256": "a12f13ebf0993af28559e7f06674c2d1ee4cf5205274db8cd27218db54738e46"
+    },
+    {
+      "path": "src/pact/crossmodel.py",
+      "supplied_patch_git_blob_prefix": "7927c04",
+      "integrated_git_blob": "7927c0451b7a7c1660aa40a958f7fce5f29ed4c1",
+      "matches": true,
+      "sha256": "8dfa2d070a9c02aecaaeb2c21d36f27610d8051e23bdd869f6997ef8234c1d58"
+    },
+    {
+      "path": "src/pact/data.py",
+      "supplied_patch_git_blob_prefix": "e628772",
+      "integrated_git_blob": "e6287724ad3af147306e2d067f713897ff5b246c",
+      "matches": true,
+      "sha256": "54601963570c2da4bc5513c0590f4918c421282858d94de6f9b58c0572bff7b2"
+    },
+    {
+      "path": "src/pact/pilot_analysis.py",
+      "supplied_patch_git_blob_prefix": "dce4310",
+      "integrated_git_blob": "dce43109be85aa908bf5f0d62cf41f4f790822b4",
+      "matches": true,
+      "sha256": "76d50747bb3ad07ca731ce1b96cf0a307056e8ab6b4952e90a80a114f12402c7"
+    },
+    {
+      "path": "tests/test_crossmodel.py",
+      "supplied_patch_git_blob_prefix": "2b83979",
+      "integrated_git_blob": "2b83979e7fdf958aef34c7a38730ba553aadebda",
+      "matches": true,
+      "sha256": "0b080e7dbfbf1694a76760fc431a5bdddde358e036ef99f04362489b200f97ad"
+    },
+    {
+      "path": "tests/test_verifier_backends.py",
+      "supplied_patch_git_blob_prefix": "91c5270",
+      "integrated_git_blob": "351e23421ae520ba1a7d0ffdab43ab59a4a8113f",
+      "matches": false,
+      "sha256": "2a85161672f2bb87fb31cb1d84379f2ff993ffa496be9f1e95d00075fcdcef78"
+    },
+    {
+      "path": "docs/E205-local-feasibility.md",
+      "supplied_patch_git_blob_prefix": "97eb749",
+      "integrated_git_blob": "97eb74998d171bbf0f046778da15b6f65411b8cf",
+      "matches": true,
+      "sha256": "2630c1cc0d504fc737a4f6bd5d81f18c0f7b691ed075c6824773e9cb5a8a378a"
+    },
+    {
+      "path": "docs/E205-preregistration-draft.md",
+      "supplied_patch_git_blob_prefix": "f2851ad",
+      "integrated_git_blob": "f2851ad232d583b4875f67b33d19d497392a182f",
+      "matches": true,
+      "sha256": "3d76e04d3c8678b7eedd985402333e0442b4f78325adf570e6319f2a391603a7"
+    },
+    {
+      "path": "docs/E205-protocol-integrity.md",
+      "supplied_patch_git_blob_prefix": "ad4dddf",
+      "integrated_git_blob": "ad4dddfb4b0ff4bf3dc6d69681d4a500b97388df",
+      "matches": true,
+      "sha256": "e9103618172c16f1a59c9809104f655989f6d2a8bc11aa90f04d5e1dd2e4009c"
+    },
+    {
+      "path": "registry/experiments/E205a-protocol-validation.json",
+      "supplied_patch_git_blob_prefix": "061ea15",
+      "integrated_git_blob": "061ea15e6187e13387fd78476fa7020ff9c35861",
+      "matches": true,
+      "sha256": "267aaabdf5780224e9342cd6624b2f1fb1d9c02ab45e8befbd054b31699fd402"
+    },
+    {
+      "path": "src/pact/protocol_integrity.py",
+      "supplied_patch_git_blob_prefix": "99f4aa0",
+      "integrated_git_blob": "99f4aa022df959b3c7a954000f7c363ce7830f2e",
+      "matches": true,
+      "sha256": "6dd507fbf9b2a76d65f4fc3f6c1461dab68c280e81587d447cbc3e78ebedfcb6"
+    },
+    {
+      "path": "tests/test_e205_protocol.py",
+      "supplied_patch_git_blob_prefix": "0bd1d54",
+      "integrated_git_blob": "0bd1d544a2eab8225d34bf3df4101bf00af86ffb",
+      "matches": true,
+      "sha256": "334ac5f9dae8e366d4f8269890e939d33f1fb9809a66abf655e9e204314be6ef"
+    }
+  ],
+  "exact_blob_matches": 14,
+  "total_files": 15,
+  "intentional_difference": "Preserved existing stricter test-only shutil.which monkeypatch and explanatory comments in tests/test_verifier_backends.py; production check unchanged.",
+  "preserved_new_work": "Renamed newly created tests/test_e205_protocol.py to tests/test_e205_protocol_v2.py before adding the original patch test file. New e205.py/local_backend.py/e205_protocol.py/e205_evaluation.py and runtime/replay scripts remain separate."
+}

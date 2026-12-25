@@ -3,11 +3,12 @@
 **Uncertainty-aware neuro-symbolic policy reasoning for AI-agent risk**: our system for
 [AgentRisk, SemEval-2027 Task 10](https://agentrisk-semeval.lovable.app/).
 
-> **Status (18 Dec 2026):** research prototype, before any submission.
+> **Status (19 Dec 2026):** research prototype, before any submission.
 > * All results below are on **training data** (grouped cross-validation or scenario-stratified pilot samples),
 >   apart from a few clearly labelled early TF-IDF dev diagnostics.
 > * Nothing has been submitted to Codabench.
-> * The full research plan and every result are in [`PROPOSAL_v0.3.md`](PROPOSAL_v0.3.md). How to rebuild every number is in
+> * E005/E006 have been independently reproduced. E205 continues the historical E007 question with corrected protocol boundaries. Qwen passed its 20-case deployment check twice; Ministral failed its output-validity gate. Cross-model research and selection remain pending, and confirmation requires a fresh lockbox.
+> * The historical research plan is in [`PROPOSAL_v0.3.md`](PROPOSAL_v0.3.md); current E205 execution evidence is in [`docs/E205-ci-qualification-results.md`](docs/E205-ci-qualification-results.md). How to rebuild the archived results is in
 >   [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md), and the experiment log is in [`registry/experiments/`](registry/experiments/) (one file per experiment).
 
 ---
@@ -16,7 +17,7 @@
 1. [The task](#1-the-task)
 2. [The idea: separate "how risky?" from "what does the policy say?"](#2-the-idea)
 3. [System architecture](#3-system-architecture)
-4. [Experiments E001–E007, in detail](#4-experiments)
+4. [Experiments E001–E007 and the E205 successor](#4-experiments)
 5. [What we have learned so far](#5-what-we-have-learned-so-far)
 6. [How far we are from the goal](#6-how-far-we-are-from-the-goal)
 7. [Setting up the environment](#7-setting-up-the-environment)
@@ -144,7 +145,7 @@ flowchart LR
     E3 --> E4["E004<br/>Stage B<br/>50 items"]
     E4 --> E5["E005<br/>Stage C<br/>150 items<br/>FROZEN baselines"]
     E5 --> E6["E006<br/>rare-class<br/>predicate verifier"]
-    E6 --> E7["E007<br/>cross-model<br/>verification<br/>(waiting for credentials)"]
+    E6 --> E7["E205 successor to E007<br/>cross-model verification<br/>deployment gate incomplete"]
     style E5 fill:#d7ecd9,stroke:#2e7d32
     style E6 fill:#f6dada,stroke:#c62828
     style E7 fill:#fff3cd,stroke:#b8860b
@@ -288,31 +289,25 @@ Per-predicate diagnosis (verifier vs first pass):
 * ❌ A second opinion from the **same model repeats the same mistakes**. The errors are correlated: φ = 0.56, and when the first pass is wrong the verifier is also wrong 60 % of the time. No setting fixed in advance or tuned by CV beats Symbolic.
 * ✅ The trigger finds the right items: perfect predicates there would add +0.18. The remaining headroom is in how accurately the model reads two specific risk drivers.
 
-### E007: Cross-model predicate verification (protocol frozen, runs pending)
+### E007 question, continued as E205: cross-model predicate verification
 
 **Question.**
 * Does a verifier from a **different model family** make less-correlated errors?
 * Is cross-model verification worth more than simply using that model as the estimator, or averaging the two estimators?
 
-**Models.**
-* NVIDIA Nemotron 3.5 Decision 8B (`nvidia/nemotron-3.5-decision-8b`, verified on NVIDIA's public model list).
-* GPT-6 Astra, Qwen3.8-27B and GPT-6 Sol, as credentials become available.
+The [protocol audit](docs/E205-protocol-integrity.md) found that the proposed 370-example confirmation complement had historical label exposure. E205 uses frozen Stage C membership, policy-derived target predicates, fixed independent decoding, fold-local parameter selection, and provenance-bound completion. A fresh, separately held lockbox is required for confirmation. The old complement is ineligible.
 
-```mermaid
-flowchart LR
-    subgraph Explore["Exploration: model selection ONLY<br/>150 Stage C items"]
-        M1["per model M:<br/>standalone estimator<br/>xverify (theta, alpha nested)<br/>avg of Claude + M"] --> M2["predicate accuracy, error correlation,<br/>macro-F1, per-class F1,<br/>under-intervention, latency, cost"]
-    end
-    Explore --> SEL["select: preregistered rule<br/>(must beat Symbolic by >= 0.01)"]
-    SEL --> FR[("registry/frozen/<br/>E007_selection.json<br/>write-once: arm, model id,<br/>theta/alpha, prompt hashes")]
-    FR --> CONF["Confirmation, run once<br/>370 items in the 152 untouched scenario groups<br/>paired group bootstrap vs frozen Symbolic"]
-```
+The current zero-API-cost CPU deployment study uses **Qwen3-1.7B Q4_K_M** and **Ministral-3-3B-Instruct-2512 Q4_K_M**. The model and execution amendments were recorded before new AgentRisk predictions. The earlier hosted-model proposal remains in the historical proposal and Git history.
 
-**Status.**
-* The harness reproduces E006 exactly.
-* A simulated perfect verifier is correctly selected and frozen, and a second freeze is refused.
-* Claude's self-verification baseline (error φ = 0.56) is the bar a cross-model verifier must beat.
-* **No non-Claude model has been called yet: no API keys are configured.**
+| Stage | Observed status |
+|---|---|
+| E005/E006 reproduction | All 2,850 frozen E005 predictions and 99 E006 verifier responses recovered; historical artifacts unchanged |
+| Genuine synthetic deployment checks | Qwen passed 20/20 in each of two CI runs, including all 150 risk and 99 verifier input-context checks. Ministral failed its first case after both permitted attempts because severity probability mass was zero. |
+| AgentRisk cross-model exploration | Pending: both deployments must qualify before preregistration and the two 249-response collections |
+| Architecture selection | Pending: complete response coverage and completed evaluation are required |
+| Independent confirmation | Pending: no fresh lockbox is available |
+
+The synthetic cases test deployment reliability only; they are not scientific accuracy results. Original trial failures, response bytes, source identities, and independent qualification checks are retained in the [CI qualification report](docs/E205-ci-qualification-results.md). The [execution amendment](docs/E205-execution-amendment.md) describes both E205 interfaces and their distinct artifact formats.
 
 ---
 
@@ -326,7 +321,7 @@ flowchart LR
 | Joint risk coupling helps (H3) | better likelihood, no ST1/ST3 gain with Claude | ❌ not supported for Claude |
 | Ensembling with Direct improves macro-F1 | +0.004 at n = 150 (Stage B's +0.10 did not replicate) | ❌ no; ✅ halves under-intervention |
 | Same-model targeted verification fixes rare classes | −0.025 / −0.009 | ❌ negative |
-| Cross-model verification helps | protocol frozen | ⏳ pending (E007) |
+| Cross-model verification helps | E205 protocol implemented; deployment qualification incomplete | ⏳ research pending |
 | Following new policies with no retraining (H4, counterfactual consistency) | correct-switch 0.18 with TF-IDF | ⏳ not yet tested with Claude |
 
 **Current competition configuration (not frozen):** Claude risk estimate → Bayes-optimal decoders for ST1/ST2 →
@@ -351,8 +346,7 @@ gantt
     Claude pilot A-C, frozen baselines (E003-E005)    :done, 2026-12-17, 1d
     Rare-class verifier (E006), A13 fix, E007 harness :done, 2026-12-18, 1d
     section Next
-    E007 cross-model exploration (needs API keys)     :active, 2026-12-19, 8d
-    E007 freeze + confirmation on 152 groups          :2026-12-27, 4d
+    E205 deployment qualification and exploration    :active, 2026-12-19, 8d
     Compiler on held-out policy texts (H4)            :2026-12-21, 10d
     Novelty audit, organiser question on ST3          :2026-12-19, 18d
     section Freeze and submit
@@ -373,10 +367,10 @@ gantt
 | 6 | Claude pilot Stages A–C (E003–E005) | ✅ |
 | 7 | Frozen baselines + experiment registry + reproducibility docs | ✅ |
 | 8 | Rare-class verifier (E006) | ✅ (negative result) |
-| 9 | One inference interface for five model families | ✅ (Claude tested live; others tested with simulated responses only) |
+| 9 | Inference interfaces and local deployment gates | ✅ implementation; genuine Qwen qualification passed, Ministral incomplete |
 | 10 | Hung-process fix (A13) | ✅ |
-| 11 | E007 cross-model exploration | ⏳ needs API keys / model ids |
-| 12 | E007 freeze + one confirmation on the 152 untouched groups | ⏳ |
+| 11 | E205 cross-model exploration | ⏳ both deployments must qualify |
+| 12 | E205 selection + independent confirmation | ⏳ no fresh lockbox; the historical 152-group complement is ineligible |
 | 13 | NL→DSL compiler evaluated on held-out policy texts (H4) | ⏳ |
 | 14 | Claude on unseen policy families (counterfactual consistency) | ⏳ |
 | 15 | Novelty / literature audit; organiser answer on how the ST3 reference is built | ⏳ |
@@ -409,7 +403,7 @@ oracle-predicate headroom is the clearest remaining lever.
 * **Python 3.10+** (developed on 3.12) and Git.
 * For Claude runs on a subscription: the **Claude Code CLI** (`claude`) installed and logged in. Every call runs as
   `claude -p` and counts against your plan's usage limits, never API billing.
-* Optional, only for E007: keys for the other providers (see below).
+* The E205 local extension requires pinned llama.cpp and GGUF files. Its loopback inference uses no provider API keys. The generic provider profiles below remain available for separately authorized work.
 
 ### Install
 ```bash
@@ -427,7 +421,7 @@ SHA-256 verification:
 python scripts/fetch_data.py          # -> data/raw/{train,dev,split_manifest}.jsonl
 python -m pact.pipeline audit         # integrity checks -> runs/audit.json
 python -m pact.pipeline oracle        # silver ST3 labels -> data/processed/ (needed by some analyses)
-python -m pytest -q                   # 54 tests
+python -m pytest -q                   # offline unit and protocol tests
 ```
 
 ### Model access
@@ -445,12 +439,12 @@ Rules for model access:
 * Runs of unpriced models require `--max-calls`.
 
 ### Caching (included)
-* Every model response is cached in `runs/llm_cache/`, keyed by backend, model, parameters, prompt version, prompts and schema.
+* Historical Claude responses are cached in `runs/llm_cache/`, keyed by backend, model, parameters, prompt version, prompts and schema.
 * **The cache is committed:** 418 Claude Opus 5.5 outputs (Stage A–C risk + Direct, E006 verifier). `runs/cache/` holds the TF-IDF out-of-fold marginals.
 * After `python scripts/fetch_data.py`, every Claude analysis reproduces from the cache with **no model calls and no usage**:
-  `python -m pact.pilot_analysis --stage C`, `python -m pact.verifier_eval --stage C`, `python -m pact.crossmodel explore`.
-* New calls add new cache files. Commit them so collaborators share them, and **never edit or delete existing ones**: the frozen baselines depend on them.
-* The cached rationales paraphrase AgentRisk trajectories, so keep the repository private while the dataset has no stated license.
+  `python -m pact.pilot_analysis --stage C`, `python -m pact.verifier_eval --stage C`. The independent replay script additionally blocks live transports.
+* **Never edit or delete the historical cache files**: frozen baselines depend on them. New E205 research responses use a separate ignored cache; public exports contain numerical probabilities and provenance. The prospective CI continuation encrypts original research caches to a separately held recipient key.
+* The historical Claude archive already contains rationales that may paraphrase AgentRisk trajectories. This change preserves that archive and does not add new AgentRisk text or model rationales to public artifacts. Original fictional synthetic qualification responses can be reviewed separately.
 
 ---
 
@@ -467,9 +461,10 @@ Rules for model access:
 | `python -m pact.registry list` | list experiments; `freeze --name N --analysis F` writes a frozen baseline |
 | `python -m pact.verifier_eval --stage C [--dry-run \| --call --cap-usd 6]` | E006: rare-class predicate verifier |
 | `python -m pact.bench --model <name> --stage A --max-calls N` | any registered model as a standalone estimator: quality, latency, cost |
-| `python -m pact.crossmodel explore --models nemotron --call --max-calls 260` | E007 exploration for one model |
-| `python -m pact.crossmodel select --models nemotron,gpt-6-astra,...` | freeze the E007 selection (write-once) |
-| `python -m pact.crossmodel confirm --call --max-calls 1500 --cap-usd 40` | the single E007 confirmation run |
+| `python scripts/replay_historical.py --out runs/e205/my-replay` | E005/E006 reproduction with live inference blocked and independently regenerated TF-IDF arrays |
+| `python -m pact.crossmodel --help` | supplied E205 interface; selection requires a fresh lockbox manifest |
+| `python -m pact.e205 --help` | local E205 qualification, preregistration, collection, evaluation, and selection interfaces |
+| `python -m pact.e205_confirmation --help` | future local confirmation: separate registration, collection, and once-only finalization |
 | `python -m pact.pipeline compile --policy-text policy.md --reference policies/illustrative-v1.json` | NL policy → DSL with exhaustive equivalence audit |
 
 Full ordering, seeds and guarantees: [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
@@ -487,8 +482,8 @@ runs/                     result JSONs and logs of every experiment; llm_cache/ 
                           cache/ (TF-IDF OOF marginals) for call-free reproduction; no dev oracle
 scripts/fetch_data.py     pinned, hash-verified dataset download
 src/pact/                 the package (see section 3)
-tests/                    54 tests: metrics, policy semantics, exhaustive reference check,
-                          decision rules, backends (fake transports), registry, A13 timeouts, E007 guards
+tests/                    offline metrics, policy semantics, reference checks, decision rules,
+                          backends, registry, timeouts, and E205 provenance/confirmation/custody guards
 ```
 
 ---
