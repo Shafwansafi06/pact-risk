@@ -1,0 +1,24 @@
+{
+  "id": "E118-second-look",
+  "date": "2026-12-25",
+  "owner": "Shafwan",
+  "question": "Does a second look with 16 labelled examples, only where the five E115 answers disagree, improve the Claude + GPT system?",
+  "split": "train, 568 items; 75 triggered without using labels; examples from other scenario groups; no dev or test data",
+  "n": 568,
+  "model_calls": 150,
+  "preregistration": "registry/frozen/E118_preregistration.json",
+  "result": "runs/secondlook_e118_20261225-141941.json",
+  "status": "not adopted; BALANCED (E115) remains the submission candidate",
+  "findings_positive": ["The disagreement trigger is informative: 75 items (13%) hold 15 of the 24 errors"],
+  "findings_negative": [
+    "FINAL 0.851 vs 0.854: -0.002 [-0.024, +0.024]; 3 errors fixed, 5 introduced; variants 0.835 vs 0.843",
+    "Neither family's new answer alone helps: Claude 0.834, GPT 0.857 (4 fixed, 9 introduced)"
+  ],
+  "exploratory_no_calls": [
+    "Not preregistered, same 568 items, scripts not committed",
+    "Adding Claude Opus 5.6 baseline-prompt answers (E307) in several positions: 0.854 to 0.858",
+    "Fine-tuned Nemotron (E116) with weight 0.1 / 0.2 / 0.33 / 0.5: 0.863 / 0.799 / 0.797 / 0.758; the jump between neighbouring weights shows the 0.863 is unstable, so it is not used",
+    "Logistic combiner over all seven sets of answers, blended 0.3 to 1.0 with BALANCED: 0.659 to 0.854",
+    "Substituting reference labels into BALANCED: severity 0.894, domains 0.883, drivers 0.877"
+  ]
+}
