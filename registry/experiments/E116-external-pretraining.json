@@ -1,0 +1,20 @@
+{
+  "id": "E116-external-pretraining",
+  "date": "2026-12-25",
+  "owner": "Shafwan",
+  "question": "Does pretraining on ATBench improve the fine-tuned Nemotron of E113, and does a third family improve the Claude + GPT system?",
+  "split": "pretraining: 1,412 ATBench runs; evaluation: train, 568 items, the E113 folds, out of fold; no dev labels or test data",
+  "n": 568,
+  "model_calls": 0,
+  "preregistration": "registry/frozen/E116_preregistration.json",
+  "result": "runs/pretrain_e116_20261225-135424.json",
+  "status": "no reliable gain; BALANCED (E115) remains the submission candidate",
+  "findings_positive": [
+    "FT116 0.726 is the best open-weight result, close to GPT-6 Sol with the baseline prompt (0.721); adapters are saved on the GPU machine"
+  ],
+  "findings_negative": [
+    "ATBench pretraining is not reliably better: +0.022 [-0.019, +0.070]",
+    "Adding Nemotron to BALANCED (0.854) lowers the point estimate: 0.797 with FT116, -0.056 [-0.157, +0.011]; 0.817 with FT113, -0.037 [-0.113, +0.006]",
+    "Both three-family arms fail the frozen adoption rule"
+  ]
+}
