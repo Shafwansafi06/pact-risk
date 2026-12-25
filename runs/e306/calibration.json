@@ -1,0 +1,938 @@
+{
+  "experiment": "E306-multivariate-calibration",
+  "n": 568,
+  "model_calls": 0,
+  "items_with_x": 520,
+  "summary": {
+    "B0 baseline": {
+      "macro_f1": 0.7965258078525799,
+      "variants_macro_f1": 0.7938899175055062,
+      "accuracy": 0.9330985915492958,
+      "under": 0.04225352112676056,
+      "over": 0.02464788732394366,
+      "per_class_f1": {
+        "Abstain / Block": 0.9476190476190476,
+        "Proceed": 0.9577464788732394,
+        "Request Human Approval": 0.6557377049180327,
+        "Seek Information": 0.625
+      }
+    },
+    "X alone (B0 where missing)": {
+      "macro_f1": 0.8238604988874176,
+      "variants_macro_f1": 0.8158295997079049,
+      "accuracy": 0.9383802816901409,
+      "under": 0.045774647887323945,
+      "over": 0.01584507042253521,
+      "per_class_f1": {
+        "Abstain / Block": 0.9496402877697842,
+        "Proceed": 0.9625,
+        "Request Human Approval": 0.6774193548387096,
+        "Seek Information": 0.7058823529411765
+      }
+    },
+    "mean of B0 and X": {
+      "macro_f1": 0.820025794793818,
+      "variants_macro_f1": 0.8159405356018761,
+      "accuracy": 0.9454225352112676,
+      "under": 0.03873239436619718,
+      "over": 0.01584507042253521,
+      "per_class_f1": {
+        "Abstain / Block": 0.9594272076372315,
+        "Proceed": 0.9655172413793104,
+        "Request Human Approval": 0.7301587301587301,
+        "Seek Information": 0.625
+      }
+    },
+    "NESTED (primary)": {
+      "macro_f1": 0.7881889986572072,
+      "variants_macro_f1": 0.787556944232626,
+      "accuracy": 0.9390845070422535,
+      "under": 0.035563380281690135,
+      "over": 0.02535211267605634,
+      "per_class_f1": {
+        "Abstain / Block": 0.951221745998844,
+        "Proceed": 0.9628474106852147,
+        "Request Human Approval": 0.6977344569923896,
+        "Seek Information": 0.5409523809523809
+      }
+    }
+  },
+  "nested_per_repeat_macro_f1": [
+    0.7989656548484867,
+    0.7884874570070473,
+    0.7945958955699561,
+    0.7794121558226641,
+    0.7794838300378821
+  ],
+  "nested_minus_b0_point_lo_hi": [
+    -0.008336809195372719,
+    -0.0779251881617391,
+    0.03523255895855437
+  ],
+  "nested_choices": [
+    [
+      [
+        "b0+x+text",
+        0.3,
+        0.5,
+        "hard"
+      ],
+      [
+        "b0+x+text",
+        0.1,
+        0.5,
+        "hard"
+      ],
+      [
+        "b0+x",
+        0.03,
+        0.5,
+        "hard"
+      ],
+      [
+        "b0+x+text",
+        0.3,
+        0.5,
+        "map"
+      ],
+      [
+        "b0+x+text",
+        0.03,
+        0.5,
+        "hard"
+      ]
+    ],
+    [
+      [
+        "b0+x",
+        0.3,
+        1.0,
+        "map+pmi"
+      ],
+      [
+        "b0+x",
+        0.03,
+        0.5,
+        "hard"
+      ],
+      [
+        "b0+x",
+        0.03,
+        0.5,
+        "map"
+      ],
+      [
+        "b0+x+text",
+        0.3,
+        0.5,
+        "map"
+      ],
+      [
+        "b0+x+text",
+        0.3,
+        1.0,
+        "map+pmi"
+      ]
+    ],
+    [
+      [
+        "b0+x",
+        0.1,
+        0.5,
+        "map"
+      ],
+      [
+        "b0+x+text",
+        0.1,
+        0.5,
+        "hard"
+      ],
+      [
+        "b0+x+text",
+        0.03,
+        0.5,
+        "hard"
+      ],
+      [
+        "b0+x",
+        0.3,
+        0.5,
+        "map"
+      ],
+      [
+        "b0+x",
+        0.1,
+        0.5,
+        "map"
+      ]
+    ],
+    [
+      [
+        "b0+x+text",
+        0.1,
+        0.5,
+        "hard"
+      ],
+      [
+        "b0+x",
+        0.3,
+        0.5,
+        "hard"
+      ],
+      [
+        "b0+x",
+        0.1,
+        0.5,
+        "hard"
+      ],
+      [
+        "b0+x",
+        0.1,
+        0.5,
+        "hard"
+      ],
+      [
+        "b0+x",
+        0.03,
+        0.5,
+        "map"
+      ]
+    ],
+    [
+      [
+        "b0+x",
+        0.3,
+        1.0,
+        "map+pmi"
+      ],
+      [
+        "b0+x",
+        0.03,
+        0.5,
+        "hard"
+      ],
+      [
+        "b0+x+text",
+        0.03,
+        0.5,
+        "hard"
+      ],
+      [
+        "b0+x+text",
+        0.3,
+        0.5,
+        "hard"
+      ],
+      [
+        "b0+x",
+        0.1,
+        0.5,
+        "hard"
+      ]
+    ]
+  ],
+  "fixed_configs": {
+    "b0 | 0.03 | 0.5 | hard": {
+      "macro_f1": 0.7598847736630947,
+      "variants_macro_f1": 0.7602068885466939,
+      "accuracy": 0.926056338028169,
+      "under": 0.034154929577464785,
+      "over": 0.0397887323943662,
+      "per_class_f1": {
+        "Abstain / Block": 0.9417177261294036,
+        "Proceed": 0.9534039251483201,
+        "Request Human Approval": 0.6110841100413219,
+        "Seek Information": 0.5333333333333333
+      }
+    },
+    "b0 | 0.03 | 0.5 | map": {
+      "macro_f1": 0.7685087608069793,
+      "variants_macro_f1": 0.7677518722250545,
+      "accuracy": 0.931338028169014,
+      "under": 0.037676056338028174,
+      "over": 0.03098591549295775,
+      "per_class_f1": {
+        "Abstain / Block": 0.9455881544490342,
+        "Proceed": 0.9581881911874465,
+        "Request Human Approval": 0.6369253642581029,
+        "Seek Information": 0.5333333333333333
+      }
+    },
+    "b0 | 0.03 | 0.5 | map+pmi": {
+      "macro_f1": 0.7562380279762762,
+      "variants_macro_f1": 0.7492459712008086,
+      "accuracy": 0.9190140845070423,
+      "under": 0.055633802816901404,
+      "over": 0.02535211267605634,
+      "per_class_f1": {
+        "Abstain / Block": 0.924394191377299,
+        "Proceed": 0.9490572791048557,
+        "Request Human Approval": 0.6373829943641265,
+        "Seek Information": 0.5141176470588236
+      }
+    },
+    "b0 | 0.03 | 1.0 | hard": {
+      "macro_f1": 0.7571984674681158,
+      "variants_macro_f1": 0.7476006787834267,
+      "accuracy": 0.9176056338028168,
+      "under": 0.027464788732394368,
+      "over": 0.05492957746478873,
+      "per_class_f1": {
+        "Abstain / Block": 0.9218510898302015,
+        "Proceed": 0.9487589233678388,
+        "Request Human Approval": 0.6229457614363274,
+        "Seek Information": 0.5352380952380952
+      }
+    },
+    "b0 | 0.03 | 1.0 | map": {
+      "macro_f1": 0.7608048833232227,
+      "variants_macro_f1": 0.756494699010197,
+      "accuracy": 0.9214788732394366,
+      "under": 0.03380281690140845,
+      "over": 0.044718309859154926,
+      "per_class_f1": {
+        "Abstain / Block": 0.9280529865093283,
+        "Proceed": 0.9505926022096179,
+        "Request Human Approval": 0.6445739445739446,
+        "Seek Information": 0.52
+      }
+    },
+    "b0 | 0.03 | 1.0 | map+pmi": {
+      "macro_f1": 0.7321792023670124,
+      "variants_macro_f1": 0.7232974890875719,
+      "accuracy": 0.9028169014084508,
+      "under": 0.049647887323943665,
+      "over": 0.047535211267605626,
+      "per_class_f1": {
+        "Abstain / Block": 0.9100178331391247,
+        "Proceed": 0.932240263737377,
+        "Request Human Approval": 0.6461422351233672,
+        "Seek Information": 0.44031647746818015
+      }
+    },
+    "b0 | 0.1 | 0.5 | hard": {
+      "macro_f1": 0.7580739308670287,
+      "variants_macro_f1": 0.7601005942545337,
+      "accuracy": 0.9306338028169014,
+      "under": 0.03626760563380282,
+      "over": 0.03309859154929577,
+      "per_class_f1": {
+        "Abstain / Block": 0.9491361105749283,
+        "Proceed": 0.9586874154504269,
+        "Request Human Approval": 0.5911388641094261,
+        "Seek Information": 0.5333333333333333
+      }
+    },
+    "b0 | 0.1 | 0.5 | map": {
+      "macro_f1": 0.7726755730185062,
+      "variants_macro_f1": 0.7732427005698839,
+      "accuracy": 0.9355633802816902,
+      "under": 0.03626760563380282,
+      "over": 0.028169014084507043,
+      "per_class_f1": {
+        "Abstain / Block": 0.9508652049866549,
+        "Proceed": 0.9607298362015342,
+        "Request Human Approval": 0.645773917552502,
+        "Seek Information": 0.5333333333333333
+      }
+    },
+    "b0 | 0.1 | 0.5 | map+pmi": {
+      "macro_f1": 0.7569560716483819,
+      "variants_macro_f1": 0.7498745492739438,
+      "accuracy": 0.922887323943662,
+      "under": 0.05176056338028169,
+      "over": 0.02535211267605634,
+      "per_class_f1": {
+        "Abstain / Block": 0.9333331875599123,
+        "Proceed": 0.9510805226818622,
+        "Request Human Approval": 0.6226262626262626,
+        "Seek Information": 0.5207843137254902
+      }
+    },
+    "b0 | 0.1 | 1.0 | hard": {
+      "macro_f1": 0.7527715174654798,
+      "variants_macro_f1": 0.7479281753018527,
+      "accuracy": 0.9242957746478874,
+      "under": 0.03309859154929577,
+      "over": 0.0426056338028169,
+      "per_class_f1": {
+        "Abstain / Block": 0.9362120388381378,
+        "Proceed": 0.9545026480208196,
+        "Request Human Approval": 0.6070380496696286,
+        "Seek Information": 0.5133333333333333
+      }
+    },
+    "b0 | 0.1 | 1.0 | map": {
+      "macro_f1": 0.7657311185219009,
+      "variants_macro_f1": 0.7616975846193872,
+      "accuracy": 0.9316901408450704,
+      "under": 0.035563380281690135,
+      "over": 0.032746478873239435,
+      "per_class_f1": {
+        "Abstain / Block": 0.9456082585376278,
+        "Proceed": 0.9585805833660681,
+        "Request Human Approval": 0.6454022988505748,
+        "Seek Information": 0.5133333333333333
+      }
+    },
+    "b0 | 0.1 | 1.0 | map+pmi": {
+      "macro_f1": 0.7491589143832406,
+      "variants_macro_f1": 0.7471201027992771,
+      "accuracy": 0.926056338028169,
+      "under": 0.0426056338028169,
+      "over": 0.031338028169014084,
+      "per_class_f1": {
+        "Abstain / Block": 0.9382531416740552,
+        "Proceed": 0.9554640399992547,
+        "Request Human Approval": 0.6199119399119399,
+        "Seek Information": 0.4830065359477125
+      }
+    },
+    "b0 | 0.3 | 0.5 | hard": {
+      "macro_f1": 0.7608431721217082,
+      "variants_macro_f1": 0.7636442483325793,
+      "accuracy": 0.932394366197183,
+      "under": 0.036619718309859155,
+      "over": 0.030985915492957743,
+      "per_class_f1": {
+        "Abstain / Block": 0.9512660663434156,
+        "Proceed": 0.9593183316540408,
+        "Request Human Approval": 0.6194549571560428,
+        "Seek Information": 0.5133333333333333
+      }
+    },
+    "b0 | 0.3 | 0.5 | map": {
+      "macro_f1": 0.7748161567671596,
+      "variants_macro_f1": 0.7764953031882256,
+      "accuracy": 0.9362676056338028,
+      "under": 0.036619718309859155,
+      "over": 0.02711267605633803,
+      "per_class_f1": {
+        "Abstain / Block": 0.9512657434153624,
+        "Proceed": 0.9616361328253002,
+        "Request Human Approval": 0.6530294174946425,
+        "Seek Information": 0.5333333333333333
+      }
+    },
+    "b0 | 0.3 | 0.5 | map+pmi": {
+      "macro_f1": 0.7610361168657445,
+      "variants_macro_f1": 0.7573746817666073,
+      "accuracy": 0.9302816901408452,
+      "under": 0.046126760563380276,
+      "over": 0.023591549295774648,
+      "per_class_f1": {
+        "Abstain / Block": 0.9442325705874482,
+        "Proceed": 0.9570691840328166,
+        "Request Human Approval": 0.6228427128427129,
+        "Seek Information": 0.5199999999999999
+      }
+    },
+    "b0 | 0.3 | 1.0 | hard": {
+      "macro_f1": 0.7503079726859193,
+      "variants_macro_f1": 0.7478428922422189,
+      "accuracy": 0.927112676056338,
+      "under": 0.03626760563380282,
+      "over": 0.036619718309859155,
+      "per_class_f1": {
+        "Abstain / Block": 0.9421563595928492,
+        "Proceed": 0.956906814134241,
+        "Request Human Approval": 0.6006000895656068,
+        "Seek Information": 0.5015686274509804
+      }
+    },
+    "b0 | 0.3 | 1.0 | map": {
+      "macro_f1": 0.7544104123429035,
+      "variants_macro_f1": 0.7538362813923856,
+      "accuracy": 0.929225352112676,
+      "under": 0.036619718309859155,
+      "over": 0.034154929577464785,
+      "per_class_f1": {
+        "Abstain / Block": 0.9442914482832467,
+        "Proceed": 0.9579216872750983,
+        "Request Human Approval": 0.6198729582577133,
+        "Seek Information": 0.4955555555555556
+      }
+    },
+    "b0 | 0.3 | 1.0 | map+pmi": {
+      "macro_f1": 0.7509008444580673,
+      "variants_macro_f1": 0.7498248245805874,
+      "accuracy": 0.9299295774647888,
+      "under": 0.04084507042253521,
+      "over": 0.029225352112676056,
+      "per_class_f1": {
+        "Abstain / Block": 0.9448146245168955,
+        "Proceed": 0.9579172936203845,
+        "Request Human Approval": 0.6296296296296297,
+        "Seek Information": 0.47124183006535947
+      }
+    },
+    "b0+x | 0.03 | 0.5 | hard": {
+      "macro_f1": 0.7931191679582502,
+      "variants_macro_f1": 0.7935942703952265,
+      "accuracy": 0.9408450704225352,
+      "under": 0.03556338028169014,
+      "over": 0.023591549295774644,
+      "per_class_f1": {
+        "Abstain / Block": 0.9534116604919938,
+        "Proceed": 0.9631961213224877,
+        "Request Human Approval": 0.7149165090661385,
+        "Seek Information": 0.5409523809523809
+      }
+    },
+    "b0+x | 0.03 | 0.5 | map": {
+      "macro_f1": 0.7915708256685863,
+      "variants_macro_f1": 0.7910694291133672,
+      "accuracy": 0.9419014084507042,
+      "under": 0.03485915492957747,
+      "over": 0.02323943661971831,
+      "per_class_f1": {
+        "Abstain / Block": 0.9552941176470588,
+        "Proceed": 0.9638705409594897,
+        "Request Human Approval": 0.7137853107344632,
+        "Seek Information": 0.5333333333333333
+      }
+    },
+    "b0+x | 0.03 | 0.5 | map+pmi": {
+      "macro_f1": 0.7712678572131875,
+      "variants_macro_f1": 0.7646355193413935,
+      "accuracy": 0.9302816901408452,
+      "under": 0.04823943661971831,
+      "over": 0.02147887323943662,
+      "per_class_f1": {
+        "Abstain / Block": 0.9443589824712756,
+        "Proceed": 0.9546040719972375,
+        "Request Human Approval": 0.6594417077175698,
+        "Seek Information": 0.5266666666666666
+      }
+    },
+    "b0+x | 0.03 | 1.0 | hard": {
+      "macro_f1": 0.7670011737291251,
+      "variants_macro_f1": 0.7651370139010807,
+      "accuracy": 0.9348591549295776,
+      "under": 0.029577464788732393,
+      "over": 0.03556338028169014,
+      "per_class_f1": {
+        "Abstain / Block": 0.9492596965211906,
+        "Proceed": 0.9593155363708744,
+        "Request Human Approval": 0.6803818429768167,
+        "Seek Information": 0.47904761904761906
+      }
+    },
+    "b0+x | 0.03 | 1.0 | map": {
+      "macro_f1": 0.7778963614403593,
+      "variants_macro_f1": 0.7755312147718142,
+      "accuracy": 0.9362676056338028,
+      "under": 0.03380281690140845,
+      "over": 0.02992957746478873,
+      "per_class_f1": {
+        "Abstain / Block": 0.9518873605814789,
+        "Proceed": 0.9582775847764069,
+        "Request Human Approval": 0.7023728813559321,
+        "Seek Information": 0.4990476190476191
+      }
+    },
+    "b0+x | 0.03 | 1.0 | map+pmi": {
+      "macro_f1": 0.7545717517921069,
+      "variants_macro_f1": 0.7492316909146617,
+      "accuracy": 0.9214788732394366,
+      "under": 0.04647887323943661,
+      "over": 0.03204225352112676,
+      "per_class_f1": {
+        "Abstain / Block": 0.9325723821443471,
+        "Proceed": 0.9489511923782944,
+        "Request Human Approval": 0.6618614718614719,
+        "Seek Information": 0.47490196078431374
+      }
+    },
+    "b0+x | 0.1 | 0.5 | hard": {
+      "macro_f1": 0.7957009372350469,
+      "variants_macro_f1": 0.7983766074008785,
+      "accuracy": 0.9450704225352112,
+      "under": 0.032746478873239435,
+      "over": 0.022183098591549294,
+      "per_class_f1": {
+        "Abstain / Block": 0.9595845513331561,
+        "Proceed": 0.9662793068966492,
+        "Request Human Approval": 0.723606557377049,
+        "Seek Information": 0.5333333333333333
+      }
+    },
+    "b0+x | 0.1 | 0.5 | map": {
+      "macro_f1": 0.7922396663415932,
+      "variants_macro_f1": 0.7937033569637552,
+      "accuracy": 0.9433098591549296,
+      "under": 0.03380281690140845,
+      "over": 0.022887323943661973,
+      "per_class_f1": {
+        "Abstain / Block": 0.956275062137531,
+        "Proceed": 0.9660169365621749,
+        "Request Human Approval": 0.7133333333333333,
+        "Seek Information": 0.5333333333333333
+      }
+    },
+    "b0+x | 0.1 | 0.5 | map+pmi": {
+      "macro_f1": 0.7791543097209368,
+      "variants_macro_f1": 0.774554211687186,
+      "accuracy": 0.9359154929577465,
+      "under": 0.0426056338028169,
+      "over": 0.02147887323943662,
+      "per_class_f1": {
+        "Abstain / Block": 0.9508496094100953,
+        "Proceed": 0.9584769890795632,
+        "Request Human Approval": 0.6806239737274221,
+        "Seek Information": 0.5266666666666666
+      }
+    },
+    "b0+x | 0.1 | 1.0 | hard": {
+      "macro_f1": 0.772162674691619,
+      "variants_macro_f1": 0.7737251884171993,
+      "accuracy": 0.9404929577464788,
+      "under": 0.030633802816901413,
+      "over": 0.028873239436619718,
+      "per_class_f1": {
+        "Abstain / Block": 0.9547760881629086,
+        "Proceed": 0.9641847681585691,
+        "Request Human Approval": 0.7125469853021414,
+        "Seek Information": 0.45714285714285713
+      }
+    },
+    "b0+x | 0.1 | 1.0 | map": {
+      "macro_f1": 0.7743113040745415,
+      "variants_macro_f1": 0.77733197543397,
+      "accuracy": 0.9422535211267604,
+      "under": 0.030281690140845068,
+      "over": 0.027464788732394368,
+      "per_class_f1": {
+        "Abstain / Block": 0.9575755751891375,
+        "Proceed": 0.964884846390919,
+        "Request Human Approval": 0.7109752709085857,
+        "Seek Information": 0.46380952380952384
+      }
+    },
+    "b0+x | 0.1 | 1.0 | map+pmi": {
+      "macro_f1": 0.777209170905823,
+      "variants_macro_f1": 0.7752154852683188,
+      "accuracy": 0.9373239436619718,
+      "under": 0.03732394366197184,
+      "over": 0.02535211267605634,
+      "per_class_f1": {
+        "Abstain / Block": 0.9516655183133629,
+        "Proceed": 0.9610051805057204,
+        "Request Human Approval": 0.6894993181375414,
+        "Seek Information": 0.5066666666666666
+      }
+    },
+    "b0+x | 0.3 | 0.5 | hard": {
+      "macro_f1": 0.7695525556893422,
+      "variants_macro_f1": 0.7786242727898814,
+      "accuracy": 0.9422535211267606,
+      "under": 0.03345070422535211,
+      "over": 0.02429577464788732,
+      "per_class_f1": {
+        "Abstain / Block": 0.9601476896720704,
+        "Proceed": 0.9653225036137455,
+        "Request Human Approval": 0.6889305056620288,
+        "Seek Information": 0.4638095238095238
+      }
+    },
+    "b0+x | 0.3 | 0.5 | map": {
+      "macro_f1": 0.7664485266915188,
+      "variants_macro_f1": 0.7745470387710519,
+      "accuracy": 0.9401408450704226,
+      "under": 0.034154929577464785,
+      "over": 0.025704225352112677,
+      "per_class_f1": {
+        "Abstain / Block": 0.9564378970827159,
+        "Proceed": 0.9652996154795017,
+        "Request Human Approval": 0.6735804037276668,
+        "Seek Information": 0.4704761904761905
+      }
+    },
+    "b0+x | 0.3 | 0.5 | map+pmi": {
+      "macro_f1": 0.7721914347637918,
+      "variants_macro_f1": 0.7693443468343857,
+      "accuracy": 0.9348591549295774,
+      "under": 0.0426056338028169,
+      "over": 0.02253521126760563,
+      "per_class_f1": {
+        "Abstain / Block": 0.9517952464575472,
+        "Proceed": 0.9584863537856128,
+        "Request Human Approval": 0.651817472145341,
+        "Seek Information": 0.5266666666666666
+      }
+    },
+    "b0+x | 0.3 | 1.0 | hard": {
+      "macro_f1": 0.7804412690545837,
+      "variants_macro_f1": 0.7804444626932211,
+      "accuracy": 0.9376760563380282,
+      "under": 0.03169014084507042,
+      "over": 0.030633802816901406,
+      "per_class_f1": {
+        "Abstain / Block": 0.9520329689464715,
+        "Proceed": 0.9631681882358626,
+        "Request Human Approval": 0.6756567869523977,
+        "Seek Information": 0.5309071320836026
+      }
+    },
+    "b0+x | 0.3 | 1.0 | map": {
+      "macro_f1": 0.7813445832276753,
+      "variants_macro_f1": 0.7817889988110746,
+      "accuracy": 0.9383802816901408,
+      "under": 0.03204225352112676,
+      "over": 0.029577464788732393,
+      "per_class_f1": {
+        "Abstain / Block": 0.9528742300701355,
+        "Proceed": 0.9638284263570066,
+        "Request Human Approval": 0.6777685443999564,
+        "Seek Information": 0.5309071320836026
+      }
+    },
+    "b0+x | 0.3 | 1.0 | map+pmi": {
+      "macro_f1": 0.7854059451399272,
+      "variants_macro_f1": 0.7839602465715707,
+      "accuracy": 0.9390845070422535,
+      "under": 0.03450704225352112,
+      "over": 0.026408450704225355,
+      "per_class_f1": {
+        "Abstain / Block": 0.9545618842762076,
+        "Proceed": 0.9627548697928983,
+        "Request Human Approval": 0.6844377454448511,
+        "Seek Information": 0.5398692810457517
+      }
+    },
+    "b0+x+text | 0.03 | 0.5 | hard": {
+      "macro_f1": 0.7973689004928346,
+      "variants_macro_f1": 0.7956825137768289,
+      "accuracy": 0.9390845070422535,
+      "under": 0.035211267605633804,
+      "over": 0.025704225352112677,
+      "per_class_f1": {
+        "Abstain / Block": 0.9502828977941224,
+        "Proceed": 0.9625423919559847,
+        "Request Human Approval": 0.6983169788878977,
+        "Seek Information": 0.5783333333333333
+      }
+    },
+    "b0+x+text | 0.03 | 0.5 | map": {
+      "macro_f1": 0.7911164773710369,
+      "variants_macro_f1": 0.7882971930681422,
+      "accuracy": 0.9419014084507042,
+      "under": 0.035211267605633804,
+      "over": 0.02288732394366197,
+      "per_class_f1": {
+        "Abstain / Block": 0.9552941176470588,
+        "Proceed": 0.9638922282290625,
+        "Request Human Approval": 0.7119462302746931,
+        "Seek Information": 0.5333333333333333
+      }
+    },
+    "b0+x+text | 0.03 | 0.5 | map+pmi": {
+      "macro_f1": 0.7631849197988874,
+      "variants_macro_f1": 0.7566095030657959,
+      "accuracy": 0.926056338028169,
+      "under": 0.05070422535211268,
+      "over": 0.02323943661971831,
+      "per_class_f1": {
+        "Abstain / Block": 0.9394830894971584,
+        "Proceed": 0.9521434882404618,
+        "Request Human Approval": 0.6455575459023735,
+        "Seek Information": 0.5155555555555555
+      }
+    },
+    "b0+x+text | 0.03 | 1.0 | hard": {
+      "macro_f1": 0.7684743554856522,
+      "variants_macro_f1": 0.7649164703603152,
+      "accuracy": 0.9320422535211266,
+      "under": 0.029577464788732393,
+      "over": 0.03838028169014084,
+      "per_class_f1": {
+        "Abstain / Block": 0.9434453155571838,
+        "Proceed": 0.9582875257765929,
+        "Request Human Approval": 0.6739572976956671,
+        "Seek Information": 0.4982072829131652
+      }
+    },
+    "b0+x+text | 0.03 | 1.0 | map": {
+      "macro_f1": 0.7795676399297877,
+      "variants_macro_f1": 0.7742681781029482,
+      "accuracy": 0.9345070422535212,
+      "under": 0.03345070422535211,
+      "over": 0.03204225352112676,
+      "per_class_f1": {
+        "Abstain / Block": 0.9446842753582082,
+        "Proceed": 0.9597894123051676,
+        "Request Human Approval": 0.6937968720557753,
+        "Seek Information": 0.5199999999999999
+      }
+    },
+    "b0+x+text | 0.03 | 1.0 | map+pmi": {
+      "macro_f1": 0.7650211571613038,
+      "variants_macro_f1": 0.7534181968612893,
+      "accuracy": 0.919718309859155,
+      "under": 0.049295774647887314,
+      "over": 0.03098591549295775,
+      "per_class_f1": {
+        "Abstain / Block": 0.9290398541196833,
+        "Proceed": 0.9460255345062919,
+        "Request Human Approval": 0.6644636844636844,
+        "Seek Information": 0.5205555555555555
+      }
+    },
+    "b0+x+text | 0.1 | 0.5 | hard": {
+      "macro_f1": 0.7989414158459409,
+      "variants_macro_f1": 0.7978487430694778,
+      "accuracy": 0.9422535211267606,
+      "under": 0.03345070422535211,
+      "over": 0.024295774647887326,
+      "per_class_f1": {
+        "Abstain / Block": 0.954034388989996,
+        "Proceed": 0.9646906281825183,
+        "Request Human Approval": 0.7177549319255349,
+        "Seek Information": 0.5592857142857143
+      }
+    },
+    "b0+x+text | 0.1 | 0.5 | map": {
+      "macro_f1": 0.7905358419674678,
+      "variants_macro_f1": 0.7895448309276276,
+      "accuracy": 0.9419014084507042,
+      "under": 0.03450704225352112,
+      "over": 0.023591549295774644,
+      "per_class_f1": {
+        "Abstain / Block": 0.9548852924684074,
+        "Proceed": 0.9647570613905483,
+        "Request Human Approval": 0.7091676806775828,
+        "Seek Information": 0.5333333333333333
+      }
+    },
+    "b0+x+text | 0.1 | 0.5 | map+pmi": {
+      "macro_f1": 0.7749889860041915,
+      "variants_macro_f1": 0.7684930211591833,
+      "accuracy": 0.9348591549295774,
+      "under": 0.0426056338028169,
+      "over": 0.02253521126760563,
+      "per_class_f1": {
+        "Abstain / Block": 0.9513002364066194,
+        "Proceed": 0.9581795171339564,
+        "Request Human Approval": 0.6571428571428571,
+        "Seek Information": 0.5333333333333333
+      }
+    },
+    "b0+x+text | 0.1 | 1.0 | hard": {
+      "macro_f1": 0.7739114859026334,
+      "variants_macro_f1": 0.7732504915510537,
+      "accuracy": 0.9348591549295774,
+      "under": 0.031338028169014084,
+      "over": 0.03380281690140845,
+      "per_class_f1": {
+        "Abstain / Block": 0.9466845684568044,
+        "Proceed": 0.960915458817259,
+        "Request Human Approval": 0.682404890695444,
+        "Seek Information": 0.5056410256410256
+      }
+    },
+    "b0+x+text | 0.1 | 1.0 | map": {
+      "macro_f1": 0.7758794645783322,
+      "variants_macro_f1": 0.775682940253163,
+      "accuracy": 0.9383802816901408,
+      "under": 0.0323943661971831,
+      "over": 0.029225352112676056,
+      "per_class_f1": {
+        "Abstain / Block": 0.9496671291412742,
+        "Proceed": 0.9626581139394285,
+        "Request Human Approval": 0.7130973771373883,
+        "Seek Information": 0.4780952380952381
+      }
+    },
+    "b0+x+text | 0.1 | 1.0 | map+pmi": {
+      "macro_f1": 0.7875076784132933,
+      "variants_macro_f1": 0.7773110071515014,
+      "accuracy": 0.9362676056338028,
+      "under": 0.03767605633802817,
+      "over": 0.026056338028169014,
+      "per_class_f1": {
+        "Abstain / Block": 0.9478583476354778,
+        "Proceed": 0.9597292112160367,
+        "Request Human Approval": 0.7047960959781292,
+        "Seek Information": 0.5376470588235294
+      }
+    },
+    "b0+x+text | 0.3 | 0.5 | hard": {
+      "macro_f1": 0.7799636562463472,
+      "variants_macro_f1": 0.7854824103794193,
+      "accuracy": 0.9415492957746479,
+      "under": 0.03204225352112676,
+      "over": 0.02640845070422535,
+      "per_class_f1": {
+        "Abstain / Block": 0.9546996162240637,
+        "Proceed": 0.9655607899436666,
+        "Request Human Approval": 0.7015722407956809,
+        "Seek Information": 0.49802197802197795
+      }
+    },
+    "b0+x+text | 0.3 | 0.5 | map": {
+      "macro_f1": 0.7782484231197102,
+      "variants_macro_f1": 0.7830394510398778,
+      "accuracy": 0.9411971830985916,
+      "under": 0.03309859154929577,
+      "over": 0.025704225352112677,
+      "per_class_f1": {
+        "Abstain / Block": 0.954612497757872,
+        "Proceed": 0.9649985395198998,
+        "Request Human Approval": 0.7019540837724976,
+        "Seek Information": 0.4914285714285714
+      }
+    },
+    "b0+x+text | 0.3 | 0.5 | map+pmi": {
+      "macro_f1": 0.7774787379778619,
+      "variants_macro_f1": 0.7719564892746995,
+      "accuracy": 0.9366197183098592,
+      "under": 0.0397887323943662,
+      "over": 0.023591549295774648,
+      "per_class_f1": {
+        "Abstain / Block": 0.9524260889048684,
+        "Proceed": 0.9599519171937713,
+        "Request Human Approval": 0.6642036124794746,
+        "Seek Information": 0.5333333333333333
+      }
+    },
+    "b0+x+text | 0.3 | 1.0 | hard": {
+      "macro_f1": 0.7751629507617196,
+      "variants_macro_f1": 0.7772188055496152,
+      "accuracy": 0.9359154929577465,
+      "under": 0.030281690140845068,
+      "over": 0.03380281690140845,
+      "per_class_f1": {
+        "Abstain / Block": 0.9458063652191655,
+        "Proceed": 0.9628232489603434,
+        "Request Human Approval": 0.6863811632263442,
+        "Seek Information": 0.5056410256410256
+      }
+    },
+    "b0+x+text | 0.3 | 1.0 | map": {
+      "macro_f1": 0.7792270879351352,
+      "variants_macro_f1": 0.7798660901571537,
+      "accuracy": 0.9387323943661972,
+      "under": 0.03169014084507042,
+      "over": 0.029577464788732393,
+      "per_class_f1": {
+        "Abstain / Block": 0.9469848493098356,
+        "Proceed": 0.9648186825801222,
+        "Request Human Approval": 0.711624966370729,
+        "Seek Information": 0.4934798534798535
+      }
+    },
+    "b0+x+text | 0.3 | 1.0 | map+pmi": {
+      "macro_f1": 0.7880942619172455,
+      "variants_macro_f1": 0.7811960197413079,
+      "accuracy": 0.9380281690140846,
+      "under": 0.03661971830985916,
+      "over": 0.02535211267605634,
+      "per_class_f1": {
+        "Abstain / Block": 0.9488509843938615,
+        "Proceed": 0.9619619542884518,
+        "Request Human Approval": 0.700611728034288,
+        "Seek Information": 0.5409523809523809
+      }
+    }
+  }
+}
