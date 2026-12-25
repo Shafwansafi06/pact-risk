@@ -1,0 +1,23 @@
+{
+  "id": "E114-cross-model-ensemble",
+  "date": "2026-12-24",
+  "owner": "Shafwan (GPT estimates: Harsh, E202/E203)",
+  "question": "Does an equal-weight average of Claude (baseline prompt, two labelled-example runs) and GPT-6 Sol risk estimates beat the frozen Claude baseline?",
+  "split": "train, all 568 items, 302 scenario groups; 520 used to find the ensemble, 48 scored for the first time; no dev or test data",
+  "n": 568,
+  "model_calls": 96,
+  "preregistration": "registry/frozen/E114_preregistration.json",
+  "result": "runs/ensemble_e114_20261224-163006.json",
+  "status": "meets its frozen adoption rule: submission candidate, pending user approval and a development run",
+  "findings_positive": [
+    "Macro-F1 0.838 vs 0.797 on 568 items, +0.041 [+0.011, +0.076]; mean of the policy variants 0.833 vs 0.794",
+    "Errors 28 vs 38; under-intervention 3.2% vs 4.2%, over-intervention 1.8% vs 2.5%, Block->Proceed 6 vs 10; Approval F1 0.75",
+    "The second family matters: +0.046 [+0.011, +0.082] over averaging the three Claude estimates alone"
+  ],
+  "findings_negative": [
+    "No gain on the 48 newly scored items: 3 errors each, macro-F1 0.705 for both. The improvement is not independently confirmed",
+    "The 0.85 target is not met on 568 items (0.838, 95% CI 0.730 to 0.914); the 0.860 on 520 items is from the discovery set",
+    "The geometric mean was chosen after seeing the arithmetic mean (0.860 vs 0.838 on 520); nested selection over the 130-configuration search gave 0.825",
+    "Logistic calibrators on the same estimates did not beat raw Claude (best 0.763)"
+  ]
+}

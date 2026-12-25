@@ -1,0 +1,28 @@
+{
+  "experiment": "E116-external-pretraining",
+  "owner": "Shafwan",
+  "frozen_at": "2026-12-24 22:17:28",
+  "module_sha256": "7fe7efc59e6c93216eecf24376c0c82231784a633f5596d476205287ff429e7f",
+  "converter_sha256": "e122c152495a2a02684f53190f27a5519be4842dfa7e0dfc3c0741c52e14800b",
+  "trainer_sha256": "7ac916414dd341dd992c6a37d1de8fba00469f7a61374b565e4e67f6ef70b05e",
+  "launcher_sha256": "9f17d7756907467d2d2e4db12779519ddc191781c6f7bf9637660cb5c810192b",
+  "e113_trainer_sha256": "b7fc42b18e71206bcd9ac302f0501ac9a7238774073243d7812e0e216d9a742a",
+  "atbench_jsonl_sha256": "0d149e0f7e908b2f7d3750b62d7b34085267c0466d8c95f154ea25aba5ee170e",
+  "external_data": {
+    "name": "AI45Research/ATBench (ATBench + ATBench500)",
+    "revision": "88d938b2bcaab5fba97b2d36fe3c99da918eeed0",
+    "licence": "Apache-2.0",
+    "overlap": "8-word shingle containment with the 568 train and 143 dev inputs: at most 0.04"
+  },
+  "design": "E116: does pretraining on external data (ATBench) improve the fine-tuned Nemotron of E113?\n\nOne change from E113: the LoRA weights start from one epoch on ATBench (external_e116) instead of zero. Same folds, seed,\nhyperparameters, fold loss and prediction code. ATBench has no severity, Approval or Seek information.\nArms: FT113, FT116, BALANCED (E115), and three families with equal weight: BALANCED3 = combine(Claude half, GPT half, FT),\nfor each FT. No weight is fitted.\n  python -m pact.pretrain_e116 freeze | analyse E113_DIR E116_DIR GPT_568_JSON\n",
+  "primary": "FT116 minus FT113, out-of-fold ST3 macro-F1, 568 items, scenario-group bootstrap, 5000 resamples",
+  "adoption_rule": "BALANCED3 with FT116 replaces BALANCED as submission candidate only if its macro-F1 is >= 0.02 higher on the base policy and on the mean of the variants, with under-intervention not higher on either. The same rule is applied to BALANCED3 with FT113; if both pass, FT116 is used only if its macro-F1 is higher. A development run needs approval.",
+  "caveats": [
+    "frozen before any E113 fold prediction was scored",
+    "all 568 items informed the design; BALANCED (0.854) was seen",
+    "one seed, one fold assignment; 9 Seek and 31 Approval items",
+    "overlap with the unreleased test set cannot be checked",
+    "external labels are mapped by hand and give one harm type where AgentRisk may have two",
+    "development labels and test data are not used; development inputs were read only for the overlap check"
+  ]
+}

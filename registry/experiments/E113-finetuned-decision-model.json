@@ -1,0 +1,22 @@
+{
+  "id": "E113-finetuned-decision-model",
+  "date": "2026-12-25",
+  "owner": "Shafwan (GPT estimates: Harsh, E202/E203)",
+  "question": "Does fine-tuning Nemotron 3.5 Decision 8B on risk labels help, alone and averaged with Claude and GPT?",
+  "split": "train, 568 items, five scenario-grouped folds, out-of-fold predictions; no dev or test data",
+  "n": 568,
+  "model_calls": 0,
+  "preregistration": "registry/frozen/E113_preregistration.json",
+  "result": "runs/finetune_e113_20261225-135428.json",
+  "status": "target not met, no arm adopted",
+  "findings_positive": [
+    "Fine-tuning helps the open model: macro-F1 0.704 vs 0.600 untrained, +0.104 [+0.019, +0.193]; under-intervention 4.2% vs 10.9%",
+    "Block F1 0.95, the same as Claude (0.95) and GPT (0.94)"
+  ],
+  "findings_negative": [
+    "FT 0.704, Claude+FT 0.776, GPT+FT 0.757: none reaches 0.85",
+    "Adding FT to Claude does not help: -0.020 [-0.118, +0.056]",
+    "Weak on the rare classes: Seek F1 0.35 (9 items), Approval 0.56 (31 items)",
+    "Fold adapters were not saved"
+  ]
+}

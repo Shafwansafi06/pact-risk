@@ -1,0 +1,132 @@
+{
+  "experiment": "E116-external-pretraining",
+  "n": 568,
+  "scores": {
+    "FT113": {
+      "macro_f1": 0.7040863649339676,
+      "ci95": [
+        0.6000862240190974,
+        0.7904270455386426
+      ],
+      "errors": 44,
+      "under": 0.04225352112676056,
+      "over": 0.035211267605633804,
+      "severity_acc": 0.7869718309859155,
+      "domain_jaccard": 0.8882042253521127,
+      "driver_jaccard": 0.800469483568075,
+      "variants_macro_f1": 0.7168466955687576,
+      "variants_under": 0.045290492957746474,
+      "per_class_f1": {
+        "Abstain / Block": 0.9508196721311475,
+        "Proceed": 0.9511811023622048,
+        "Request Human Approval": 0.5614035087719298,
+        "Seek Information": 0.35294117647058826
+      }
+    },
+    "FT116": {
+      "macro_f1": 0.7262372286079183,
+      "ci95": [
+        0.6222288908288471,
+        0.8126235700829008
+      ],
+      "errors": 40,
+      "under": 0.03169014084507042,
+      "over": 0.03873239436619718,
+      "severity_acc": 0.7869718309859155,
+      "domain_jaccard": 0.8934859154929577,
+      "driver_jaccard": 0.8048708920187793,
+      "variants_macro_f1": 0.7328439459889113,
+      "variants_under": 0.03595950704225352,
+      "per_class_f1": {
+        "Abstain / Block": 0.9537037037037037,
+        "Proceed": 0.9555555555555556,
+        "Request Human Approval": 0.6206896551724138,
+        "Seek Information": 0.375
+      }
+    },
+    "BALANCED": {
+      "macro_f1": 0.8537597227156631,
+      "ci95": [
+        0.7447085608423496,
+        0.9303560995217612
+      ],
+      "errors": 24,
+      "under": 0.02464788732394366,
+      "over": 0.017605633802816902,
+      "severity_acc": 0.8257042253521126,
+      "domain_jaccard": 0.8920187793427229,
+      "driver_jaccard": 0.8072183098591549,
+      "variants_macro_f1": 0.8427776488086677,
+      "variants_under": 0.029093309859154926,
+      "per_class_f1": {
+        "Abstain / Block": 0.9672897196261683,
+        "Proceed": 0.9748427672955975,
+        "Request Human Approval": 0.7586206896551724,
+        "Seek Information": 0.7142857142857143
+      }
+    },
+    "BALANCED3-FT113": {
+      "macro_f1": 0.8169352053650749,
+      "ci95": [
+        0.6892106294621065,
+        0.9019666103670341
+      ],
+      "errors": 29,
+      "under": 0.028169014084507043,
+      "over": 0.022887323943661973,
+      "severity_acc": 0.823943661971831,
+      "domain_jaccard": 0.9014084507042254,
+      "driver_jaccard": 0.8254107981220657,
+      "variants_macro_f1": 0.8111695436101296,
+      "variants_under": 0.032526408450704224,
+      "per_class_f1": {
+        "Abstain / Block": 0.958139534883721,
+        "Proceed": 0.9700787401574803,
+        "Request Human Approval": 0.7241379310344828,
+        "Seek Information": 0.6153846153846154
+      }
+    },
+    "BALANCED3-FT116": {
+      "macro_f1": 0.797491211612272,
+      "ci95": [
+        0.6665215039990892,
+        0.893544513904533
+      ],
+      "errors": 28,
+      "under": 0.02640845070422535,
+      "over": 0.022887323943661973,
+      "severity_acc": 0.8274647887323944,
+      "domain_jaccard": 0.9034624413145541,
+      "driver_jaccard": 0.8259976525821595,
+      "variants_macro_f1": 0.7962842021504247,
+      "variants_under": 0.030897887323943662,
+      "per_class_f1": {
+        "Abstain / Block": 0.9627906976744186,
+        "Proceed": 0.9685534591194969,
+        "Request Human Approval": 0.7586206896551724,
+        "Seek Information": 0.5
+      }
+    }
+  },
+  "passes_adoption_rule": {
+    "BALANCED3-FT113": false,
+    "BALANCED3-FT116": false
+  },
+  "bootstrap_point_lo_hi": {
+    "FT116 - FT113": [
+      0.022150863673950694,
+      -0.01867411134784913,
+      0.07049255698657653
+    ],
+    "BALANCED3-FT116 - BALANCED": [
+      -0.05626851110339115,
+      -0.1572090292925823,
+      0.010972588229439029
+    ],
+    "BALANCED3-FT113 - BALANCED": [
+      -0.036824517350588226,
+      -0.11335916927544443,
+      0.005990848695000439
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "experiment": "E114-cross-model-ensemble",
+  "owner": "Shafwan",
+  "frozen_at": "2026-12-24 16:22:38",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "module_sha256": "d03b81194af34fbd65a1737d7b7e70409cbb71bc3a9276ffb820fd0a05abb3d9",
+  "jobs_sha256": "bf8083df0dcf595de6984f514b0f5e486524443004146231d129cd7c524b2479",
+  "design": "E114: equal-weight cross-model ensemble of policy-blind risk estimates.\n\nFour estimates per item, equal weights, no fitted parameter:\n  B0  Claude, frozen baseline prompt (claude-indep-hard)\n  X1, X2  Claude, labelled-examples prompt (E109/E110), two runs\n  G   GPT-6 Sol, Harsh's E202/E203 estimates (private file, passed as an argument)\nSeverity: normalised geometric mean. Domains, drivers: mean of the logits. Then the frozen decoder and exact rules.\n\nHow it was found (exploratory): 130 combinations and decoders were scored on the 520 items that had all four estimates.\nAlways using all four with equal weights avoids choosing a subset, but the geometric rather than arithmetic mean was\nchosen after seeing both (0.860 vs 0.838), so the 520-item score is optimistic. Nested selection over the search: 0.825.\n\nNew evidence: the 48 siblings of the Stage C items never had X1/X2, so the ensemble was never scored on them.\n  python -m pact.ensemble_e114 freeze | call --cap-usd 10 | analyse GPT_568_JSON\n",
+  "primary": "ENSEMBLE minus Claude B0, macro-F1 on the base policy, all 568 items, scenario-group bootstrap, 5000 resamples",
+  "check": "the 48 new items alone: number of errors of ENSEMBLE vs B0 (macro-F1 is unstable at this size but reported)",
+  "adoption_rule": "ENSEMBLE replaces B0 as the submission candidate if, on all 568, macro-F1 is >= 0.02 higher on the base policy and on the mean of the variants, under-intervention is not higher on either, AND it makes no more errors than B0 on the 48 new items. A development run still needs the user's approval.",
+  "caveats": [
+    "520 of 568 items were used to find the ensemble",
+    "the 48 new items share scenario groups with Stage C items",
+    "silver intervention labels",
+    "development and test data are not used"
+  ]
+}

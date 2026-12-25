@@ -1,0 +1,115 @@
+{
+  "experiment": "E118-second-look",
+  "n": 568,
+  "triggered": 75,
+  "scores": {
+    "BALANCED": {
+      "macro_f1": 0.8537597227156631,
+      "errors": 24,
+      "fixed": 0,
+      "broken": 0,
+      "under": 0.02464788732394366,
+      "over": 0.017605633802816902,
+      "variants_macro_f1": 0.8427776488086677,
+      "variants_under": 0.029093309859154926,
+      "per_class_f1": {
+        "Abstain / Block": 0.9672897196261683,
+        "Proceed": 0.9748427672955975,
+        "Request Human Approval": 0.7586206896551724,
+        "Seek Information": 0.7142857142857143
+      }
+    },
+    "FINAL": {
+      "macro_f1": 0.8513997413334184,
+      "errors": 26,
+      "fixed": 3,
+      "broken": 5,
+      "under": 0.028169014084507043,
+      "over": 0.017605633802816902,
+      "variants_macro_f1": 0.8351585191109583,
+      "variants_under": 0.03221830985915493,
+      "per_class_f1": {
+        "Abstain / Block": 0.9671361502347418,
+        "Proceed": 0.9700787401574803,
+        "Request Human Approval": 0.7540983606557377,
+        "Seek Information": 0.7142857142857143
+      }
+    },
+    "BALANCED + new Claude": {
+      "macro_f1": 0.834100998890122,
+      "errors": 27,
+      "fixed": 2,
+      "broken": 5,
+      "under": 0.02992957746478873,
+      "over": 0.017605633802816902,
+      "variants_macro_f1": 0.8194363071778245,
+      "variants_under": 0.0340669014084507,
+      "per_class_f1": {
+        "Abstain / Block": 0.9647058823529412,
+        "Proceed": 0.9716981132075472,
+        "Request Human Approval": 0.7333333333333333,
+        "Seek Information": 0.6666666666666666
+      }
+    },
+    "BALANCED + new GPT": {
+      "macro_f1": 0.8573426121030646,
+      "errors": 29,
+      "fixed": 4,
+      "broken": 9,
+      "under": 0.03169014084507042,
+      "over": 0.01936619718309859,
+      "variants_macro_f1": 0.8419385667907665,
+      "variants_under": 0.035211267605633804,
+      "per_class_f1": {
+        "Abstain / Block": 0.9624413145539906,
+        "Proceed": 0.9669291338582677,
+        "Request Human Approval": 0.7,
+        "Seek Information": 0.8
+      }
+    },
+    "new pair alone": {
+      "macro_f1": 0.8464808758081552,
+      "errors": 28,
+      "fixed": 4,
+      "broken": 8,
+      "under": 0.03169014084507042,
+      "over": 0.017605633802816902,
+      "variants_macro_f1": 0.8301708669418602,
+      "variants_under": 0.03556338028169014,
+      "per_class_f1": {
+        "Abstain / Block": 0.9671361502347418,
+        "Proceed": 0.967032967032967,
+        "Request Human Approval": 0.7017543859649122,
+        "Seek Information": 0.75
+      }
+    }
+  },
+  "bootstrap_vs_BALANCED": {
+    "FINAL": [
+      -0.0023599813822446913,
+      -0.0235166434237849,
+      0.024153923907069275
+    ],
+    "BALANCED + new Claude": [
+      -0.019658723825541125,
+      -0.061144374687530756,
+      0.007339432032164583
+    ],
+    "BALANCED + new GPT": [
+      0.0035828893874014778,
+      -0.03673754947097052,
+      0.07144582682114131
+    ],
+    "new pair alone": [
+      -0.007278846907507908,
+      -0.05606339894579193,
+      0.05163958528170964
+    ]
+  },
+  "FINAL_ci95": [
+    0.8513997413334184,
+    0.7415555495184531,
+    0.9274867948075689
+  ],
+  "adopted": false
+}
