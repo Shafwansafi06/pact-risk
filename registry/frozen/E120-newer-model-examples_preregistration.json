@@ -1,0 +1,18 @@
+{
+  "experiment": "E120-newer-model-examples",
+  "frozen_at": "2026-12-25 17:17:48",
+  "code": {
+    "evalkit": "6774a1ff84a23fd5fa1d78d30b8db654b3207408760d3d0d3ab49141b4d8c466",
+    "crossfusion_e117": "2cd52cf2c5b2ce162d77d2353b1edd07e03c03cc49ff9e441bd913a67476c914",
+    "adjudicate_e115": "1ec8bda3c9abf74340850a9828a930da6c16923abfe3a07deac033b40e969bcb",
+    "examples_exp": "a65ee46aeaa0708020b422f4853c8e23083a537dc298e817c215a4f8205c9c78",
+    "newexamples_e120": "c1feada42fbf8d04d64ed0224c99b73fae7e8e9d20b1c10e19f490fb254d6062"
+  },
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "n_requests": 520,
+  "cap_usd": 30.0,
+  "requests_sha256": "76361ac85fce273eeb0518fd12b6ccf4cab759205a496d1ee8bf879c97f6500f",
+  "primary": "judge+ minus C on fresh",
+  "design": "E120: the labelled-examples prompt on Claude Opus 5.6, and fixed combinations for unseen policies.\n\n  python -m pact.newexamples_e120 freeze\n  python -m pact.newexamples_e120 call [--limit N]   # resumable; at most CAP_USD notional over all sessions\n  python -m pact.newexamples_e120 analyse            # only when every call is complete\n\nWhy: the official test uses new items and new policies, so the policy-varied scores matter most. Examples helped Opus 5.5\nwith severity and drivers (E109, E115); Opus 5.6 labels domains better (E307). The combination was never run.\nRequests are those of X run 1 (same prompt, same four examples from other scenario groups); only the model changes.\nItems: the 520 that have X. Nothing is fitted. Arms:\n  C       Opus 5.5, baseline prompt (reference)          C+X   E114 candidate            judge  E115 (GPT-6 Sol picks C or X)\n  Y       Opus 5.6, labelled examples, one run\n  all4    equal-weight average of C, X, N (Opus 5.6 baseline prompt) and Y\n  judge+  PRIMARY: all4, except that a component on which C and X differ takes the E115 judge's choice\nPolicy sets: base, 40 variants, stress (evalkit), and `fresh`: 40 stress policies from a new seed, never scored before.\nPRIMARY outcome: judge+ minus C on `fresh`, scenario-group bootstrap 95% CI. An arm replaces the current best only if it\nbeats C, C+X and judge on fresh and stress, is not below C on base, and does not raise under-intervention over C on base\nor variants. Results are also split into the 150 selection items and the 370 replication items.\nExploratory: all items informed earlier work; the new policies are fresh but the items are not.\n"
+}

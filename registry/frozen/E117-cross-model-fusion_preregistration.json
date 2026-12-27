@@ -1,0 +1,18 @@
+{
+  "experiment": "E117-cross-model-fusion",
+  "frozen_at": "2026-12-25 12:09:41",
+  "code": {
+    "evalkit": "6774a1ff84a23fd5fa1d78d30b8db654b3207408760d3d0d3ab49141b4d8c466",
+    "crossfusion_e117": "2cd52cf2c5b2ce162d77d2353b1edd07e03c03cc49ff9e441bd913a67476c914"
+  },
+  "primary_arm": "C+X+N hard",
+  "reference": "C hard",
+  "mixes": [
+    "C",
+    "C+X",
+    "C+N",
+    "X+N",
+    "C+X+N"
+  ],
+  "design": "E117: equal-weight averaging across prompts AND models, and a decoder that targets macro-F1 (no model calls).\n\n  python -m pact.crossfusion_e117 freeze\n  python -m pact.crossfusion_e117 run\n\nSources (policy-blind marginals, all cached):\n  C  Claude Opus 5.5, baseline prompt (frozen baseline)      X  Claude Opus 5.5, labelled examples, two-run mean\n  N  Claude Opus 5.6, baseline prompt (E307)\nAverages have equal weights. Decoders:\n  hard  the frozen decoder, then the policy\n  soft  P(y|x) = probability mass of all risk states the policy maps to y; take the largest\n  emf   from the same P(y|x), the assignment that maximises EXPECTED macro-F1 over the item set (local\n        search from `soft`). It uses the unlabelled batch, never a gold label, and has no parameters.\nPRIMARY: C+X+N with the hard decoder, minus C hard. Every other arm is secondary.\nResults are also split into the 150 items on which X was selected (E109) and the 370 replication items (E110):\na gain that exists only on the 150 is selection, not improvement.\nCandidate rule: evalkit's (+0.02 on base and variants, no loss on stress, under-intervention not higher), and in\naddition a base-policy gain >= 0 on the 370 items. The nested choice is the number to quote for a best arm.\nKnown before freezing: C, X, N, C+X and C+N hard scores (E109, E110, E307, E114). All items informed earlier work.\n"
+}

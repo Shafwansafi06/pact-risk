@@ -1,0 +1,12 @@
+{
+  "experiment": "E119-domain-set-size",
+  "frozen_at": "2026-12-25 12:11:15",
+  "code": {
+    "evalkit": "6774a1ff84a23fd5fa1d78d30b8db654b3207408760d3d0d3ab49141b4d8c466",
+    "crossfusion_e117": "2cd52cf2c5b2ce162d77d2353b1edd07e03c03cc49ff9e441bd913a67476c914",
+    "setsize_e119": "ab232db632282d09bc058c0cf528eb7a03ff1b84d15c532618df75011a0fa7f9"
+  },
+  "primary_arm": "C+X size",
+  "reference": "C+X",
+  "design": "E119: correct the decoder's bias towards single harm domains with one prevalence-matched parameter (no model calls).\n\n  python -m pact.setsize_e119 freeze\n  python -m pact.setsize_e119 run\n\nObservation (C+X, all 520 items, gold labels used): 21 of 28 intervention errors miss a gold domain, 1 only adds one;\ntwo domains are predicted for 76 items, annotated for 112. The frozen decoder maximises expected Jaccard, which hedges\ntowards one label. This observation motivated the design, so any gain is exploratory.\n  size  add b to the log-probability of every two-domain set and take the most probable set; b is the value at which the\n        share of two-domain predictions on the OTHER scenario groups equals their annotated share (5 grouped folds x 5\n        repeats). One parameter, fitted to prevalence only: no policy, no intervention, no label identity.\n  map   most probable domain set, b = 0: no parameter (control for the change of decoder)\nSeverity and drivers keep the frozen decoder. Applied to C and to C+X.\nPRIMARY: C+X size minus C+X. It replaces C+X only with gains >= 0.02 on base and variants, >= 0 on stress and on the\n370 replication items, and under-intervention not higher. Mean over repeats is quoted; repeat 0 gives the intervals.\n"
+}

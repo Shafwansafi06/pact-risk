@@ -18,3 +18,7 @@ runs/oracle_dev/
 # Paper sources (LaTeX, bib, figures) are kept outside GitHub
 paper/
 runs/e112_exchange/
+
+# E115/E116: hold trajectories, quotes or gold labels
+e116_data.jsonl
+runs/adjudicate_e115_*.jsonl

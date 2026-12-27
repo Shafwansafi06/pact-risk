@@ -1,0 +1,11 @@
+{
+  "experiment": "E118-component-sources",
+  "frozen_at": "2026-12-25 12:10:27",
+  "code": {
+    "evalkit": "6774a1ff84a23fd5fa1d78d30b8db654b3207408760d3d0d3ab49141b4d8c466",
+    "crossfusion_e117": "2cd52cf2c5b2ce162d77d2353b1edd07e03c03cc49ff9e441bd913a67476c914",
+    "components_e118": "23130e78dd30ce506999f8c8d15f476c48b0d9fe2282bc61e225c8095f971b10"
+  },
+  "primary_arm": "CV",
+  "design": "E118: choose the source average separately for severity, domains and drivers (no model calls).\n\n  python -m pact.components_e118 freeze\n  python -m pact.components_e118 run\n\nMotivation (E307): Opus 5.6 rates severity worse than Opus 5.5 but labels domains and drivers better, so averaging\nwhole estimates (E117) mixes a gain with a loss. Sources and equal-weight mixes are those of E117.\n  CV     PRIMARY. For each component, the mix with the best risk-label score (severity accuracy, domain Jaccard, driver\n         Jaccard) on the OTHER scenario groups, 5 grouped folds x 5 repeats; the held-out items get that mix. The choice\n         never sees a policy or an intervention. Ties go to the earlier mix in the list.\n  fixed  C+X severity, C+X+N domains and drivers: the split E307's label scores suggest, no selection.\nReferences: C (frozen baseline) and C+X (the E114 candidate). Repeat 0 of CV gives the paired intervals; the mean over\nrepeats is the number to quote. Candidate rule as in E117, against C; it replaces C+X only if it also beats C+X on\nbase, variants and stress. All items informed earlier work: exploratory.\n"
+}

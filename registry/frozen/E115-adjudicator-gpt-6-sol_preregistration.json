@@ -1,0 +1,12 @@
+{
+  "experiment": "E115-adjudicator-gpt-6-sol",
+  "frozen_at": "2026-12-25 12:17:14",
+  "model": "gpt-6-sol",
+  "code": {
+    "evalkit": "6774a1ff84a23fd5fa1d78d30b8db654b3207408760d3d0d3ab49141b4d8c466",
+    "adjudicate_e115": "1ec8bda3c9abf74340850a9828a930da6c16923abfe3a07deac033b40e969bcb"
+  },
+  "requests_sha256": "929651518c148230be4ca939738141724ae7b8a24cec441a166ca830ca31f456",
+  "n_requests": 219,
+  "design": "E115: when two Claude prompts disagree on a risk label, let another model choose between the two answers.\n\nRouted items: every item where Claude (baseline prompt) and X (labelled examples) decode a different severity, domain\nset or driver set. Routing never looks at a policy, so one set of answers serves every policy.\nQuestion: a forced choice, assessment 1 or 2, for each differing component only. Which prompt is \"1\" is randomised\nper item. For each component the model sees training cases labelled like assessment 1 AND cases labelled like\nassessment 2, from other scenario groups. That contrast is new: E006 and E105 asked one open question at a time.\n\nUse a model from a different family than Claude. E006 showed that Claude repeats its own mistakes.\n\n  python -m pact.adjudicate_e115 count                                     # how many calls; makes none\n  python -m pact.adjudicate_e115 freeze --model gpt-6-sol\n  python -m pact.adjudicate_e115 call --model gpt-6-sol --max-calls 250     # resumable\n  python -m pact.adjudicate_e115 analyse --model gpt-6-sol\nNo API key (e.g. Codex on a subscription)? Use files instead of `call`:\n  python -m pact.adjudicate_e115 export --model gpt-6-sol --out req.jsonl   # {\"key\",\"system\",\"user\",\"schema\"}\n  python -m pact.adjudicate_e115 import --model gpt-6-sol --file ans.jsonl  # {\"key\",\"output\"}\n"
+}

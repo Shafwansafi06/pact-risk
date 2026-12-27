@@ -1,0 +1,9 @@
+{
+  "experiment": "E114-fixed-rule-fusion",
+  "frozen_at": "2026-12-25 12:03:26",
+  "code": {
+    "evalkit": "6774a1ff84a23fd5fa1d78d30b8db654b3207408760d3d0d3ab49141b4d8c466",
+    "fusion_e114": "d670fb7fa31060a3d757a18a1e472e74dbed32ad0f55032727b79614a1d46cfd"
+  },
+  "design": "E114: can the estimates we already have beat Claude alone, using fixed rules only?\n\nNothing is fitted. Learned combinations (E111, the logistic calibrators) lost to the baseline because 40 rare-class\nitems cannot support them; equal weights and tie-breaks have no parameters to overfit.\n\nArms (each decoded with the frozen decoder, then the policy):\n  Claude            frozen baseline\n  X                 labelled-examples prompt, two-run mean (E109/E110)\n  avg:Claude+X      equal-weight average of the marginals\n  avg:Claude+X+J    the same with a judge J (GPT-6 Sol, or a fine-tuned model once its folds are finished)\n  tie:J             where Claude and X decode a component (severity, domain set, driver set) differently, take the\n                    version J finds more likely; where they agree, keep it. J can never introduce a third answer.\n  vote:J            component-wise majority of Claude, X and J; Claude's component when all three differ\n\n  python -m pact.fusion_e114 fill --cap-usd 9          # optional: X on the 48 items it was never run on (96 calls)\n  python -m pact.fusion_e114 freeze\n  python -m pact.fusion_e114 run --gpt GPT_568.json [--ft runs/e113_out]\nWithout `fill`, everything is scored on the 520 items that have X.\n"
+}

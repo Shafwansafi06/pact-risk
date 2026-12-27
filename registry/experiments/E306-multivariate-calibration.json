@@ -1,0 +1,29 @@
+{
+  "id": "E306-multivariate-calibration",
+  "date": "2026-12-24",
+  "owner": "Dishank",
+  "question": "Can policy-blind calibration of the cached Claude estimates raise ST3 macro-F1, and is 0.92 reachable from them?",
+  "estimator": "Cached Claude Opus 5.5 estimates (B0, and the E109/E110 labelled-examples runs X); logistic regression per risk label, optional TF-IDF/SVD text features",
+  "split": "train, all 568 items, 302 scenario groups; 5-fold GroupKFold x 5 repeats, configuration chosen by 4-fold inner grouped CV; no dev or test data",
+  "n": 568,
+  "model_calls": 0,
+  "status": "not adopted; the baseline decoder stays",
+  "findings_positive": [
+    "Where the baseline fails: of 38 wrong interventions, correcting the domain set alone fixes 20, severity alone 12, drivers alone 3",
+    "Accuracy rises slightly (0.933 -> 0.939) and under-intervention falls (4.2% -> 3.6%) under nested calibration"
+  ],
+  "findings_negative": [
+    "PRIMARY nested - B0 = -0.008 [-0.078, +0.035]: macro-F1 0.788 vs 0.797; variants 0.788 vs 0.794",
+    "Seek Information F1 falls from 0.62 to 0.54; the best of 54 fixed configurations, picked afterwards, reaches only 0.799",
+    "Oracle upper bound: choosing the right answer whenever any cached Claude run has it gives 0.879, so no selection or voting among these runs' interventions reaches 0.92",
+    "18 items are wrong in every cached run; 14 of them unanimously across two or more runs",
+    "Macro-F1 0.92 needs about 16 errors or fewer (97% accuracy); the baseline makes 38"
+  ],
+  "caveats": [
+    "Not preregistered; all 568 items informed earlier experiments",
+    "X alone scores 0.824 and the B0/X mean 0.820 on all 568, but this pools the E109 selection items; on the 370 replication items X was below B0 (E110)",
+    "48 items have no X estimate and use B0; X prompts contain example labels from other scenario groups, possibly in the test fold",
+    "On 143-item samples drawn by scenario group the baseline's macro-F1 ranges from 0.63 to 0.92 (5th to 95th percentile), so one dev score cannot establish that a target was met"
+  ],
+  "artifacts": ["scripts/e306_calibration.py", "scripts/e306_ceiling.py", "runs/e306/calibration.json", "runs/e306/ceiling.json"]
+}
